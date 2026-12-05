@@ -68,12 +68,24 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .ce{margin:auto;text-align:center;color:var(--m)}
 .cv{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:50vh;overflow:auto}.cvl{padding:8px 10px;border-radius:10px;background:#ffffff0a}.cvl.fl{border:1px solid #fff;background:#ffffff1c}
 @media(max-width:760px){.chat{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:calc(100vh - 130px)}.cl{flex-direction:row;overflow-x:auto;padding:8px}.cl h4{display:none}.cl p{display:none}.chd{padding:8px 12px}.cnote{font-size:11px;padding:4px 12px;line-height:1.3}.cin{padding:8px;gap:6px}.cl a{white-space:nowrap;border:1px solid var(--b)}}
-.clk{margin-left:auto;display:flex;gap:6px}
-#call,#ring{position:fixed;right:12px;bottom:12px;z-index:20;width:min(360px,calc(100vw - 24px));background:#111;border:1px solid #fff3;border-radius:16px;padding:12px;box-shadow:0 20px 60px #000}
-#ring{z-index:21;text-align:center}#call{max-height:75vh;overflow:auto}.clh{display:flex;justify-content:space-between;gap:8px;font-size:13px}
-.clg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.clt{position:relative;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#1c1c1c;border-radius:12px;overflow:hidden}
-.clt video{position:absolute;width:1px;height:1px;opacity:0}.clt.cam video{position:static;width:100%;height:130px;opacity:1;object-fit:cover}.clt.cam .av{display:none}.clt small{font-size:12px;padding-bottom:4px}
-.clb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.clk{margin-left:auto;display:flex;gap:8px}.clk button{width:42px;height:42px;border-radius:50%;border:1px solid #fff2;background:#ffffff14;font-size:18px;cursor:pointer;transition:.2s}.clk button:hover{background:#fff3;transform:scale(1.1)}.clk button:active{transform:scale(.92)}
+#call{position:fixed;inset:0;z-index:23;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 20%,#17332c,#050807 70%);color:#fff;animation:cin .3s}
+.clh{display:flex;align-items:center;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}#clmin{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:22px;cursor:pointer}
+.cli{flex:1;text-align:center;margin-right:40px;display:flex;flex-direction:column}.cli b{font-size:20px}.cli span{font-size:14px;color:#b9c9c3;font-variant-numeric:tabular-nums}
+.clg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;padding:8px 14px;width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}.clg[data-n="1"]{grid-template-columns:1fr}.clg[data-n="2"]{grid-template-columns:1fr}
+@media(min-width:761px){.clg[data-n="2"]{grid-template-columns:1fr 1fr}.clg[data-n="5"],.clg[data-n="6"]{grid-template-columns:1fr 1fr 1fr}}
+.clt{position:relative;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ffffff0d;border:2px solid #ffffff14;border-radius:20px;transition:border-color .2s,box-shadow .2s}
+.clt.talk{border-color:#25d366;box-shadow:0 0 22px #25d36688}.clt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.clt.cam video{opacity:1}.clt.cam .av{visibility:hidden}.clt.mine.cam video{transform:scaleX(-1)}.clt.mine.back video{transform:none}
+.clt small{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:20px;background:#000a;font-size:12px}
+.clt.wait .av,#ring .av{animation:ping 1.6s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 #25d36699}100%{box-shadow:0 0 0 28px #25d36600}}
+.clc{display:flex;justify-content:center;gap:18px;padding:14px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.cbt{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:12px;cursor:pointer}.cbt i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:25px;background:#ffffff1f;transition:.2s}.cbt:hover i{transform:translateY(-3px)}.cbt:active i{transform:scale(.9)}.cbt.off i{background:#fff}.cbt.end i{background:#ea3943;rotate:135deg}
+#call.min{inset:10px 10px auto auto;width:min(340px,calc(100vw - 20px));flex-direction:row;align-items:center;border-radius:40px;border:1px solid #25d366;background:#0f201b;box-shadow:0 12px 40px #000;cursor:pointer;z-index:21}
+#call.min .clh{flex:1;min-width:0;padding:8px 16px}#call.min #clmin,#call.min .cbt span,#call.min #clv,#call.min #clsw{display:none}#call.min .cli{margin:0;text-align:left}#call.min .cli b{font-size:14px}#call.min .cli span{font-size:12px}
+#call.min .clg{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;padding:0}#call.min .clc{padding:8px;gap:8px}#call.min .cbt i{width:40px;height:40px;font-size:18px}
+#ring{position:fixed;inset:0;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 30%,#17332c,#050807 70%);color:#fff;text-align:center;padding:24px;animation:cin .3s}
+#ring h2{margin:10px 0 0;font-size:28px}#ring p{color:#b9c9c3}#ring .clc{gap:70px;margin-top:50px}#rga i{background:#25d366;animation:shk 1s infinite}@keyframes shk{0%,60%,100%{rotate:0deg}10%,30%,50%{rotate:-15deg}20%,40%{rotate:15deg}}
+#t{z-index:40}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -339,7 +351,7 @@ async function callStart(room,fid,video,answering){const u=cur();if(!u||JOINING)
   callUI();C.iv=setInterval(callTick,1500);callTick()
  }catch(e){stream&&stream.getTracks().forEach(t=>t.stop());CAL=null;toast('Não foi possível iniciar a call.')}finally{JOINING=0}}
 
-function callEnd(msg){const C=CAL;if(!C)return;CAL=null;clearInterval(C.iv);for(const id of Object.keys(C.peers))C.peers[id].pc.close();C.stream.getTracks().forEach(t=>t.stop());
+function callEnd(msg){const C=CAL;if(!C)return;CAL=null;clearInterval(C.iv);clearInterval(C.lv);clearInterval(C.tm);C.ac&&C.ac.close().catch(()=>{});for(const id of Object.keys(C.peers))C.peers[id].pc.close();C.stream.getTracks().forEach(t=>t.stop());
  jsend('DELETE','call/'+C.room+'/p/'+C.me).catch(()=>{});jsend('DELETE','call/'+C.room+'/s/'+C.me).catch(()=>{});
  if(C.fid&&!C.had)jsend('DELETE','ring/'+C.fid).catch(()=>{});
  const el=$('#call');el&&el.remove();msg&&toast(msg)}
@@ -376,33 +388,62 @@ async function callTick(){const C=CAL;if(!C||C.busy)return;const u=cur();if(!u||
  }catch(e){console.warn(e)}finally{C.busy=0}}
 
 function callUI(){const C=CAL,el=document.createElement('div');el.id='call';
- el.innerHTML=`<div class="clh"><b></b><span></span></div><div class="clg"></div><div class="clb"><button class="btn s o" id="clm">🎤 Mutar</button>${C.video?'<button class="btn s o" id="clv">📷 Desligar câmera</button>':''}<button class="btn s" id="clx">📵 Sair</button></div>`;
- document.body.appendChild(el);el.querySelector('.clh b').textContent=C.fid?'Call com '+uname(C.fid):'Call do Chat Global';
- $('#clx').onclick=()=>callEnd();
- $('#clm').onclick=e=>{const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;e.target.textContent=t.enabled?'🎤 Mutar':'🔇 Ativar microfone'};
- C.video&&($('#clv').onclick=e=>{const t=C.stream.getVideoTracks()[0];t.enabled=!t.enabled;e.target.textContent=t.enabled?'📷 Desligar câmera':'📷 Ligar câmera'});
- callTiles()}
+ const btn=(id,ico,txt,cls='')=>`<button type="button" class="cbt ${cls}" id="${id}" aria-label="${txt}"><i>${ico}</i><span>${txt}</span></button>`;
+ el.innerHTML=`<div class="clh"><button type="button" id="clmin" aria-label="Minimizar call">⌄</button><div class="cli"><b></b><span></span></div></div><div class="clg"></div><div class="clc">${btn('clm','🎤','Mutar')}${C.video?btn('clv','📷','Câmera')+btn('clsw','🔄','Virar'):''}${btn('clx','📞','Sair','end')}</div>`;
+ document.body.appendChild(el);el.querySelector('.cli b').textContent=C.fid?uname(C.fid):'Chat Global';
+ const min=v=>el.classList.toggle('min',v);
+ $('#clmin').onclick=e=>{e.stopPropagation();min(true)};el.onclick=()=>el.classList.contains('min')&&min(false);
+ $('#clx').onclick=e=>{e.stopPropagation();callEnd()};
+ const flip=(b,off,ico,txt)=>{b.classList.toggle('off',off);b.querySelector('i').textContent=ico;b.querySelector('span').textContent=txt;b.setAttribute('aria-label',txt)};
+ $('#clm').onclick=e=>{e.stopPropagation();const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;flip($('#clm'),!t.enabled,t.enabled?'🎤':'🔇',t.enabled?'Mutar':'Mutado');callTiles()};
+ if(C.video){$('#clv').onclick=e=>{e.stopPropagation();const t=C.stream.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;flip($('#clv'),!t.enabled,t.enabled?'📷':'🚫',t.enabled?'Câmera':'Desligada');callTiles()};
+  $('#clsw').onclick=e=>{e.stopPropagation();camSwitch(C)}}
+ // brilho em quem está falando
+ try{C.ac=new(window.AudioContext||window.webkitAudioContext)();C.ac.resume();const an={},buf=new Uint8Array(256);
+  C.lv=setInterval(()=>{for(const t of el.querySelectorAll('.clt')){const id=t.dataset.id,ms=id==C.me?C.stream:C.peers[id]&&C.peers[id].ms,tr=ms&&ms.getAudioTracks()[0];if(!tr)continue;
+    if(!an[id]||an[id].tr!=tr){const a=C.ac.createAnalyser();a.fftSize=256;C.ac.createMediaStreamSource(new MediaStream([tr])).connect(a);an[id]={a,tr}}
+    an[id].a.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)**2;t.classList.toggle('talk',tr.enabled&&Math.sqrt(s/buf.length)>6)}},200)}catch(e){}
+ C.tm=setInterval(callStatus,1000);callTiles()}
+
+async function camSwitch(C){if(C.sw)return;const old=C.stream.getVideoTracks()[0];if(!old)return;C.sw=1;
+ const face=C.face=='environment'?'user':'environment';
+ const get=f=>navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:480}}}).then(s=>s.getVideoTracks()[0]);
+ let nt;old.stop();try{nt=await get(face);C.face=face}catch(e){toast('Não foi possível virar a câmera.');try{nt=await get(C.face||'user')}catch(x){}}
+ if(nt){if(CAL!==C){nt.stop();return}nt.enabled=old.enabled;
+  for(const p of Object.values(C.peers))for(const t of p.pc.getTransceivers())if(t.sender.track===old)t.sender.replaceTrack(nt).catch(()=>{});
+  C.stream.removeTrack(old);C.stream.addTrack(nt);const el=$('#call .clt.mine video');if(el){el.srcObject=null}callTiles()}
+ C.sw=0}
+
+function callStatus(){const C=CAL,el=$('#call .cli span');if(!C||!el)return;const ps=Object.values(C.peers),on=ps.some(p=>p.pc.connectionState=='connected');
+ if(on&&!C.t0)C.t0=Date.now();
+ const s=C.t0?Math.floor((Date.now()-C.t0)/1000):0,tm=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ el.textContent=ps.length?(on?tm+(C.fid?'':' • '+(ps.length+1)+' na call'):'Conectando...'):C.fid?'Chamando...':'Esperando alguém entrar...';
+ $('#call').classList.toggle('waiting',!ps.length)}
 
 function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[String(C.me),...Object.keys(C.peers)];
+ // na chamada para um amigo, mostra a foto dele enquanto toca
+ if(C.fid&&ids.length==1)ids.push('w'+C.fid);
  for(const el of[...g.children])if(!ids.includes(el.dataset.id))el.remove();
- for(const id of ids){let el=[...g.children].find(x=>x.dataset.id==id);const mine=id==C.me,p=C.peers[id];
-  if(!el){el=document.createElement('div');el.className='clt';el.dataset.id=id;const x=DB.u.find(y=>y.id==id);el.innerHTML=`${x?av(x,56):''}<video autoplay playsinline></video><small></small>`;g.appendChild(el)}
+ for(const id of ids){let el=[...g.children].find(x=>x.dataset.id==id);const mine=id==C.me,wait=id[0]=='w',uid=wait?id.slice(1):id,p=C.peers[id];
+  if(!el){el=document.createElement('div');el.className='clt'+(mine?' mine':'')+(wait?' wait':'');el.dataset.id=id;const x=DB.u.find(y=>y.id==uid);el.innerHTML=`${x?av(x,88):''}<video autoplay playsinline></video><small></small>`;g.appendChild(el)}
+  if(wait){el.querySelector('small').textContent=uname(uid);continue}
   const v=el.querySelector('video'),ms=mine?C.stream:p.ms;v.muted=mine;if(v.srcObject!==ms)v.srcObject=ms;if(v.paused&&ms.getTracks().length)v.play().catch(()=>{});
-  const vt=ms.getVideoTracks()[0];el.classList.toggle('cam',!!vt&&!vt.muted);if(vt)vt.onunmute=vt.onmute=callTiles;
-  el.querySelector('small').textContent=mine?'Você':uname(id)+(p.pc.connectionState=='connected'?'':' (conectando...)')}
- $('#call .clh span').textContent=ids.length>1?ids.length+' na call':C.fid?'Chamando...':'Esperando alguém entrar...'}
+  const vt=ms.getVideoTracks()[0];el.classList.toggle('back',mine&&C.face=='environment');el.classList.toggle('cam',!!vt&&!vt.muted&&vt.enabled);if(vt)vt.onunmute=vt.onmute=callTiles;
+  const mt=mine&&!C.stream.getAudioTracks()[0].enabled;
+  el.querySelector('small').textContent=(mine?'Você':uname(id))+(mt?' 🔇':'')+(!mine&&p.pc.connectionState!='connected'?' (conectando...)':'')}
+ g.dataset.n=ids.length;callStatus()}
 
 function ringClose(){RG=null;const el=$('#ring');el&&el.remove()}
 async function ringTick(){const u=cur();if(!FBU||!u){ringClose();return}if(RGB)return;RGB=1;
  try{if(!CLOCKED){await cclock('g',u.id);CLOCKED=1}
   const r=await jget('ring/'+u.id),f=r&&rel(u.id,r.from),ok=r&&f&&f.s=='ok'&&cnow()-r.at<40000&&!CAL&&!JOINING;
   if(!ok)ringClose();
-  else if(!RG||RG.at!=r.at){ringClose();RG=r;const el=document.createElement('div');el.id='ring';el.innerHTML=`<p></p><div class="clb"><button class="btn s" id="rga">📞 Atender</button><button class="btn s o" id="rgn">Recusar</button></div>`;document.body.appendChild(el);
-   el.querySelector('p').textContent=(r.video?'📹 ':'📞 ')+uname(r.from)+' está te ligando';
+  else if(!RG||RG.at!=r.at){ringClose();RG=r;const el=document.createElement('div');el.id='ring';const x=DB.u.find(y=>y.id==r.from);el.innerHTML=`${x?av(x,120):''}<h2></h2><p>${r.video?'Chamada de vídeo':'Chamada de voz'} recebida</p><div class="clc"><button type="button" class="cbt end" id="rgn"><i>📞</i><span>Recusar</span></button><button type="button" class="cbt" id="rga"><i>${r.video?'📹':'📞'}</i><span>Atender</span></button></div>`;document.body.appendChild(el);
+   el.querySelector('h2').textContent=uname(r.from);
    const room=rk(u.id,r.from),done=()=>{ringClose();return jsend('DELETE','ring/'+u.id).catch(()=>{})};
    $('#rga').onclick=()=>{done();callStart(room,r.from,r.video,true)};
    $('#rgn').onclick=()=>{jsend('PUT','call/'+room+'/no',u.id).catch(()=>{});done()}}
-  if(RG)S.note();
+  if(RG){S.note();navigator.vibrate&&navigator.vibrate([300,150,300])}
   // aviso de call aberta no chat que está na tela
   const info=$('#clinfo');if(info&&CH.room){const n=live(await jget('call/'+CH.room+'/p')).length;info.textContent=n&&!(CAL&&CAL.room==CH.room)?'🟢 '+n+' em call. Toque em 📞 ou 📹 para entrar.':''}
  }catch(e){}finally{RGB=0}}
