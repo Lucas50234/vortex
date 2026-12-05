@@ -341,13 +341,14 @@ const live=p=>Object.entries(p||{}).filter(([k,v])=>v&&cnow()-v.t<12000);
 const beat=C=>jsend('PUT','call/'+C.room+'/p/'+C.me,{sid:C.sid,t:{'.sv':'timestamp'}});
 
 const mediaErr=(e,d)=>({NotAllowedError:'O acesso a '+d+' está bloqueado no navegador ou no sistema.',NotFoundError:'Nenhum dispositivo de '+d+' foi encontrado.',NotReadableError:'Não deu para abrir: '+d+'. Feche outros programas que estejam usando.'}[e&&e.name]||'Erro ao abrir '+d+' ('+((e&&e.name)||'desconhecido')+').');
+const MIC={echoCancellation:true,noiseSuppression:true,autoGainControl:true,voiceIsolation:true,channelCount:1};
 async function callStart(room,fid,video,answering){const u=cur();if(!u||JOINING)return;if(CAL)return toast('Você já está em uma call.');if(room=='adm'&&!isAdm(u))return toast('Só a administração pode usar essa call.');
  if(!FBU||!navigator.mediaDevices||!window.RTCPeerConnection)return toast('Seu navegador não permite call aqui. Use o site com https.');
  JOINING=1;let stream,C;
- try{try{stream=await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user',width:{ideal:480}}:false})}catch(e){
+ try{try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC,video:video?{facingMode:'user',width:{ideal:480}}:false})}catch(e){
    if(!video)return toast(mediaErr(e,'microfone'));
    // câmera falhou: tenta entrar só com o microfone
-   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){return toast(mediaErr(e2,'microfone'))}
+   try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC})}catch(e2){return toast(mediaErr(e2,'microfone'))}
    video=false;setTimeout(()=>toast(mediaErr(e,'câmera')+' Você entrou só com voz.'),600)}
   await cclock(room,u.id);
   const others=live(await jget('call/'+room+'/p')).filter(([k])=>k!=u.id);
