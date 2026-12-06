@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VØRTEX</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 70% 25%,#232323,#000 60%);color:#fff;font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px}
+h1{font-size:clamp(40px,10vw,90px);letter-spacing:.12em;font-weight:900;text-shadow:1px 1px 0 #777,2px 2px 0 #666,3px 3px 0 #555,4px 4px 0 #444,5px 5px 0 #333,0 14px 30px #000}
+p{color:#8c8c8c;max-width:420px}
+.rg{width:44px;height:44px;border:2px solid #333;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+button{background:#fff;color:#000;border:0;border-radius:10px;padding:11px 22px;font:600 14px inherit;cursor:pointer}
+</style></head>
+<body>
+<h1>VØRTEX</h1>
+<div class="rg"></div>
+<h2 style="font-size:22px">Sem conexão com a internet</h2>
+<p>O VØRTEX só funciona online. Conecte-se à internet e o aplicativo abrirá automaticamente.</p>
+<button onclick="location.reload()">Tentar novamente</button>
+<script>
+addEventListener('online',()=>location.reload());
+setInterval(()=>{fetch('./manifest.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(r.ok)location.reload()}).catch(()=>{})},4000);
+</script>
+</body></html>
