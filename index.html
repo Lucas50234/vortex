@@ -306,7 +306,7 @@ const PA=f=>async(...a)=>{try{const u=cur();if(!u)throw new Error('Faça login.'
 const pf={nick:PA(async u=>{const r=await dlg({i:'✏️',t:'Alterar nickname',ok:'Salvar',f:[{k:'n',l:'Novo nickname (3 a 15 caracteres, sem emoji)',v:u.nick||u.name,max:15,req:1}],chk:v=>{try{nickOk(v.n,u.id)}catch(e){return e.message}}});if(!r)throw new Error('Cancelado.');const v=nickOk(r.n,u.id),o=u.nick||u.name;if(v==o)return;u.nick=v;nkchg(u,o,v);log(u.name,`Nick alterado: ${o} → ${v}`)}),
 bio:PA(async u=>{const r=await dlg({i:'💬',t:'Sua bio',ok:'Salvar',f:[{k:'b',l:'Bio (até 160 caracteres)',v:u.bio||'',ta:1,max:160}]});if(!r)throw new Error('Cancelado.');u.bio=r.b.replace(/[<>]/g,'').trim().slice(0,160)}),
 rep:PA(async(u,id)=>{const x=DB.u.find(y=>y.id==id);if(!x||x.id==u.id)throw new Error('Denúncia inválida.');if(DB.r.some(r=>r.by==u.id&&r.uid==id&&r.s=='aberta'))throw new Error('Você já tem uma denúncia aberta sobre este membro.');const r=await dlg({i:'🚩',t:`Denunciar ${x.nick||x.name}`,s:'A administração vai analisar sua denúncia.',ok:'Enviar denúncia',f:[{k:'m',l:'Motivo',ta:1,max:200,req:1,p:'Explique o que aconteceu (mínimo 5 caracteres)'}],chk:v=>v.m.length<5?'Descreva o motivo (5 a 200 caracteres).':''});if(!r)throw new Error('Cancelado.');DB.r.push({id:nid(),by:String(u.id),uid:String(id),r:r.m,at:now(),s:'aberta'});log(u.name,`Denúncia enviada contra ${x.name}`)})};
-function fnt(u){const k='vxf'+u.id,n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length,o=localStorage[k];localStorage[k]=n;if(o!=null&&n>+o)toast('Nova solicitação de amizade!')}
+function fnt(u){const k='vxf'+u.id,n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length,o=localStorage[k];localStorage[k]=n;if(o!=null&&n>+o){toast('Nova solicitação de amizade!');vxFocus()||vxNotify('VØRTEX','Nova solicitação de amizade!',{tag:'friend',hash:'#friends'})}}
 setInterval(()=>{if(document.hidden)return;const u=cur();if(u){u.last=now();FBU?pres(u):sv()}(location.hash||'#home')=='#home'&&go(1)},2e4);
 const av=(u,z=84)=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u.av||'')?`<img class="av" alt="" src="${u.av}" style="width:${z}px;height:${z}px">`:`<div class="av" style="width:${z}px;height:${z}px;font-size:${Math.round(z*.4)}px">${E((u.nick||u.name||'?')[0].toUpperCase())}</div>`;
 let EP={av:''};
@@ -405,8 +405,56 @@ P.app=()=>{
  else if(window.vxDP)box=`<div class="c" style="text-align:center;padding:30px 20px"><div style="font-size:54px">📲</div><h3 style="margin:10px 0 6px">Pronto para instalar</h3><p class="m" style="margin-bottom:18px">Um toque e o VØRTEX vira um app no seu aparelho.</p><button class="btn" style="font-size:16px;padding:14px 28px" onclick="vxInstall()">Instalar o app agora</button></div>`;
  else if(vxIOS)box=`<div class="c"><h3>📲 Instalar no iPhone / iPad</h3>${vxSAF?'':`<p class="m" style="margin:8px 0">⚠️ Abra este site no <b>Safari</b>. Nos outros navegadores do iPhone a instalação não aparece.</p>`}<ol style="margin-top:8px">${st('Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).')}${st('Role e toque em <b>Adicionar à Tela de Início</b>.')}${st('Toque em <b>Adicionar</b>. Pronto!')}</ol></div>`;
  else box=`<div class="c"><h3>📲 Instalar o app</h3>${vxIAB?`<p class="m" style="margin:8px 0">⚠️ Você abriu o link dentro de outro aplicativo (WhatsApp, Instagram etc.). Toque em <b>⋮</b> ou <b>Abrir no navegador</b> e abra no <b>Chrome</b> ou <b>Edge</b>.</p>`:`<p class="m" style="margin:8px 0">O botão de instalar automático ainda não ficou disponível neste navegador. Isso acontece se o app já estiver instalado ou se o navegador não for compatível.</p>`}<ol style="margin-top:8px">${st('Use o <b>Chrome</b> ou o <b>Edge</b> atualizado'+(vxAND?'.':' (no computador).'))}${st('Se o app já estiver instalado, abra pelo ícone '+(vxAND?'na tela inicial.':'na Área de Trabalho ou no menu Iniciar.'))}${st(vxAND?'Se não estiver: menu <b>⋮</b> → <b>Instalar app</b>.':'Se não estiver: ícone de instalar na barra de endereço, ou menu <b>⋯</b> → <b>Aplicativos → Instalar este site como um aplicativo</b>.')}</ol></div>`;
- return`${PH('Aplicativo','Baixar o app','Instale o VØRTEX no celular ou no computador. Sem loja e sem arquivo para baixar.')}<br>${box}<h3 class="sec">Por que instalar?</h3><div class="g"><div class="c"><h3>⚡ Acesso rápido</h3><p class="m">Ícone próprio e abre em tela cheia, como um app de verdade.</p></div><div class="c"><h3>🔄 Sempre atualizado</h3><p class="m">Quando o clã ganhar novidades, o app atualiza sozinho.</p></div><div class="c"><h3>🌐 Só online</h3><p class="m">Precisa de internet para funcionar, assim tudo fica em tempo real.</p></div></div>`};
+ const np=vxCan()?Notification.permission:'unsupported',ng=(()=>{try{return localStorage.vxng=='1'}catch(e){return false}})();
+ const nbox=`<h3 class="sec">Avisos</h3><div class="c"><h3>🔔 Avisos de mensagens e chamadas</h3><p class="m" style="margin:6px 0 12px">${np=='granted'?'✅ Ativados. Você recebe aviso de mensagens privadas, avisos da administração e chamadas.':np=='denied'?'🚫 Bloqueados. Libere nas configurações do navegador (cadeado ao lado do endereço) e recarregue.':np=='unsupported'?(vxIOS?'No iPhone, primeiro instale o app (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone. Precisa do iOS 16.4 ou mais novo.':'Este navegador não suporta avisos.'):'Receba aviso no aparelho quando alguém mandar mensagem ou ligar.'}</p>${np=='default'?'<button class="btn" onclick="vxAsk()">Ativar avisos</button>':''}${np=='granted'?`<div class="row"><button class="btn s o" onclick="vxNotify('VØRTEX','Aviso de teste 🔔',{tag:'test',hash:'#app'})">Testar aviso</button><button class="btn s o" onclick="try{localStorage.vxng=${ng?0:1}}catch(e){};go(1)">${ng?'✅ Avisar do Chat Global':'Avisar também do Chat Global'}</button></div>`:''}</div>`;
+ return`${PH('Aplicativo','Baixar o app','Instale o VØRTEX no celular ou no computador. Sem loja e sem arquivo para baixar.')}<br>${box}${nbox}<h3 class="sec">Por que instalar?</h3><div class="g"><div class="c"><h3>⚡ Acesso rápido</h3><p class="m">Ícone próprio e abre em tela cheia, como um app de verdade.</p></div><div class="c"><h3>🔄 Sempre atualizado</h3><p class="m">Quando o clã ganhar novidades, o app atualiza sozinho.</p></div><div class="c"><h3>🌐 Só online</h3><p class="m">Precisa de internet para funcionar, assim tudo fica em tempo real.</p></div></div>`};
 async function vxInstall(){const d=window.vxDP;if(!d)return go(1);try{d.prompt();const r=await d.userChoice;window.vxDP=null;if(r&&r.outcome=='accepted')toast('Instalando o app...');else toast('Tudo bem, você pode instalar depois.')}catch(e){}go(1)}
+
+// ===== AVISOS (mensagens, chamadas, solicitações) =====
+const vxCan=()=>'Notification' in window&&'serviceWorker' in navigator;
+const vxFocus=()=>document.visibilityState=='visible'&&document.hasFocus();
+async function vxNotify(title,body,o){o=o||{};
+ try{if(!vxCan()||Notification.permission!='granted')return;
+  const opt={body:body,icon:'icon-192.png',badge:'badge-96.png',tag:o.tag,renotify:!!o.tag,vibrate:o.vibrate||[200,100,200],requireInteraction:!!o.sticky,silent:false,data:{hash:o.hash||''}};
+  const reg=await navigator.serviceWorker.getRegistration();
+  if(reg)await reg.showNotification(title,opt);else new Notification(title,opt)}catch(e){}}
+async function vxCloseN(tag){try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;(await reg.getNotifications({tag:tag})).forEach(n=>n.close())}catch(e){}}
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const h=e.data&&e.data.hash;if(typeof h=='string'){h?location.hash=h:go(1)}});
+async function vxAsk(){if(!vxCan())return toast('Este navegador não suporta avisos.');
+ try{const r=await Notification.requestPermission();if(r=='granted'){toast('Avisos ativados!');vxNotify('VØRTEX','Avisos funcionando! 🎉',{tag:'test',hash:'#app'})}else if(r=='denied')toast('Avisos bloqueados. Libere nas configurações do navegador.')}catch(e){}
+ const b=$('#vxnb');b&&b.remove();if(location.hash=='#app')go(1)}
+function vxBanner(){if(!vxCan()||Notification.permission!='default'||!cur()||$('#vxnb'))return;
+ try{if(+localStorage.vxnd>Date.now())return}catch(e){}
+ const b=document.createElement('div');b.id='vxnb';
+ b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#fff;color:#000;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);box-shadow:0 10px 40px #000a;font-weight:600;font-size:14px';
+ b.innerHTML='<span>🔔 Receber avisos de mensagens e chamadas?</span><button class="btn s" style="background:#000;color:#fff" id="vxny">Ativar</button><button class="btn s o" style="color:#000;border-color:#999" id="vxnn">Agora não</button>';
+ document.body.appendChild(b);$('#vxny').onclick=vxAsk;$('#vxnn').onclick=()=>{try{localStorage.vxnd=Date.now()+3*864e5}catch(e){}b.remove()}}
+setInterval(vxBanner,4000);
+// vigia as conversas (amigos + avisos da administração) e dispara o aviso
+const VXS={};let VXB=0;
+async function vxWatch(){const u=cur();if(!u||!FBU||VXB||!vxCan()||Notification.permission!='granted')return;VXB=1;
+ try{const rooms=['adm'];try{if(localStorage.vxng=='1')rooms.push('g')}catch(e){}
+  DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).slice(0,20).forEach(f=>rooms.push(rk(u.id,f.a==u.id?f.b:f.a)));
+  for(const room of rooms){
+   try{const x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&limitToLast=5');if(!x.ok)continue;const d=(await x.json())||{};
+    const ks=Object.keys(d).sort(),last=ks[ks.length-1];
+    if(!(room in VXS)){VXS[room]=last||'';continue}
+    const fresh=ks.filter(k=>k>VXS[room]&&d[k]&&String(d[k].u)!=String(u.id)&&typeof d[k].t=='string');
+    if(last&&last>VXS[room])VXS[room]=last;
+    if(!fresh.length)continue;
+    const m=d[fresh[fresh.length-1]],n=fresh.length,viewing=vxFocus()&&CH.room==room;
+    if(viewing)continue;
+    let title,hash;
+    if(room=='adm'){title='📢 Aviso da administração';hash='#chat/adm'}
+    else if(room=='g'){title='Chat Global • '+uname(m.u);hash='#chat/g'}
+    else{title=uname(m.u);hash='#chat/'+m.u}
+    const body=n>1?n+' novas mensagens':String(m.t).slice(0,120);
+    if(vxFocus())toast((room=='adm'?'📢 ':'💬 ')+title+': '+body);
+    else vxNotify(title,body,{tag:'msg-'+room,hash:hash,vibrate:[200,100,200]})
+   }catch(e){}
+  }
+ }finally{VXB=0}}
+setInterval(vxWatch,7000);
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==sessionStorage.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
@@ -560,13 +608,13 @@ function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[S
   el.querySelector('small').textContent=(mine?'Você':uname(id))+(mt?' 🔇':'')+(!mine&&p.pc.connectionState!='connected'?' (conectando...)':'')}
  g.dataset.n=ids.length;callStatus()}
 
-function ringClose(){RG=null;const el=$('#ring');el&&el.remove()}
+function ringClose(){const had=RG;RG=null;const el=$('#ring');el&&el.remove();had&&vxCloseN('call')}
 async function ringTick(){const u=cur();if(!FBU||!u){ringClose();return}if(RGB)return;RGB=1;
  try{if(!CLOCKED){await cclock('g',u.id);CLOCKED=1}
   const r=await jget('ring/'+u.id),f=r&&rel(u.id,r.from),ok=r&&f&&f.s=='ok'&&cnow()-r.at<40000&&!CAL&&!JOINING;
   if(!ok)ringClose();
   else if(!RG||RG.at!=r.at){ringClose();RG=r;const el=document.createElement('div');el.id='ring';const x=DB.u.find(y=>y.id==r.from);el.innerHTML=`${x?av(x,120):''}<h2></h2><p>${r.video?'Chamada de vídeo':'Chamada de voz'} recebida</p><div class="clc"><button type="button" class="cbt end" id="rgn"><i>📞</i><span>Recusar</span></button><button type="button" class="cbt" id="rga"><i>${r.video?'📹':'📞'}</i><span>Atender</span></button></div>`;document.body.appendChild(el);
-   el.querySelector('h2').textContent=uname(r.from);
+   el.querySelector('h2').textContent=uname(r.from);if(!vxFocus())vxNotify('📞 '+uname(r.from),r.video?'Chamada de vídeo recebida':'Chamada de voz recebida',{tag:'call',sticky:true,vibrate:[500,250,500,250,500,250,500],hash:''});
    const room=rk(u.id,r.from),done=()=>{ringClose();return jsend('DELETE','ring/'+u.id).catch(()=>{})};
    $('#rga').onclick=()=>{done();callStart(room,r.from,r.video,true)};
    $('#rgn').onclick=()=>{jsend('PUT','call/'+room+'/no',u.id).catch(()=>{});done()}}
