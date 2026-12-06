@@ -4,8 +4,8 @@ window.vxDP=null;window.vxDone=false;
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.vxDP=e;try{typeof go=='function'&&location.hash=='#app'&&go(1)}catch(x){}});
 addEventListener('appinstalled',function(){window.vxDP=null;window.vxDone=true;try{typeof toast=='function'&&toast('App instalado! Abra pelo ícone do VØRTEX.');typeof go=='function'&&go(1)}catch(x){}});
 </script>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=3"><meta name="theme-color" content="#000000">
+<link rel="icon" href="vx-192.png"><link rel="apple-touch-icon" href="vx-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>VØRTEX</title>
 <style>
 :root{--bg:#000;--s:#111;--s2:#1a1a1a;--b:#2a2a2a;--m:#8c8c8c;--t:#fff}
@@ -415,7 +415,7 @@ const vxCan=()=>'Notification' in window&&'serviceWorker' in navigator;
 const vxFocus=()=>document.visibilityState=='visible'&&document.hasFocus();
 async function vxNotify(title,body,o){o=o||{};
  try{if(!vxCan()||Notification.permission!='granted')return;
-  const opt={body:body,icon:'icon-192.png',badge:'badge-96.png',tag:o.tag,renotify:!!o.tag,vibrate:o.vibrate||[200,100,200],requireInteraction:!!o.sticky,silent:false,data:{hash:o.hash||''}};
+  const opt={body:body,icon:'vx-192.png',badge:'badge-96.png',tag:o.tag,renotify:!!o.tag,vibrate:o.vibrate||[200,100,200],requireInteraction:!!o.sticky,silent:false,data:{hash:o.hash||''}};
   const reg=await navigator.serviceWorker.getRegistration();
   if(reg)await reg.showNotification(title,opt);else new Notification(title,opt)}catch(e){}}
 async function vxCloseN(tag){try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;(await reg.getNotifications({tag:tag})).forEach(n=>n.close())}catch(e){}}
