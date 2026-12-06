@@ -1,7 +1,7 @@
 // VØRTEX - Service Worker (SOMENTE ONLINE + AVISOS)
 // Não guarda o app em cache: sem internet, mostra a tela "Sem conexão".
-const CACHE = 'vortex-offline-v2';
-const OFFLINE_FILES = ['offline.html', 'icon-192.png'];
+const CACHE = 'vortex-offline-v3';
+const OFFLINE_FILES = ['offline.html', 'vx-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(OFFLINE_FILES)).then(() => self.skipWaiting()));
