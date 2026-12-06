@@ -1,4 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+window.vxDP=null;window.vxDone=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.vxDP=e;try{typeof go=='function'&&location.hash=='#app'&&go(1)}catch(x){}});
+addEventListener('appinstalled',function(){window.vxDP=null;window.vxDone=true;try{typeof toast=='function'&&toast('App instalado! Abra pelo ícone do VØRTEX.');typeof go=='function'&&go(1)}catch(x){}});
+</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>VØRTEX</title>
@@ -390,6 +395,18 @@ async function chatRep(k){const C=CH,m=C.msgs.find(x=>x.k==k),me=cur();if(!m||!m
  const snap=C.msgs.slice(-30).map(x=>{const y=DB.u.find(z=>z.id==x.u);return{k:x.k,u:x.u,n:y?y.nick||y.name:'?',t:x.t,at:x.at}});
  DB.cr.push({id:nid(),by:String(me.id),fu:String(m.u),ft:m.t,room:C.room,rn:C.fid?'Conversa privada':'Chat global',fk:k,reason:r.r,at:now(),s:'aberta',m:snap});log(me.name,'Chat denunciado: '+(au?au.name:'?'));sv();toast('Denúncia enviada para a administração.')}
 const PRIV={rank:1,miss:1,prof:1,admin:1,friends:1,chat:1};
+
+const vxStd=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true;
+const vxUA=navigator.userAgent,vxIOS=/iphone|ipad|ipod/i.test(vxUA)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),vxAND=/android/i.test(vxUA),vxIAB=/FBAN|FBAV|Instagram|WhatsApp|TikTok|Snapchat|Line\/|; wv\)/i.test(vxUA),vxSAF=/safari/i.test(vxUA)&&!/crios|fxios|edgios|chrome|android/i.test(vxUA);
+P.app=()=>{
+ const st=n=>`<li style="margin:8px 0 8px 20px;color:#ddd">${n}</li>`;
+ let box;
+ if(vxStd()||window.vxDone)box=`<div class="c"><h3>✅ ${window.vxDone&&!vxStd()?'App instalado':'Você já está no app'}</h3><p class="m" style="margin-top:6px">${window.vxDone&&!vxStd()?'Abra o VØRTEX pelo ícone na sua tela inicial ou no menu Iniciar.':'Tudo certo! Você está usando o aplicativo do VØRTEX.'}</p></div>`;
+ else if(window.vxDP)box=`<div class="c" style="text-align:center;padding:30px 20px"><div style="font-size:54px">📲</div><h3 style="margin:10px 0 6px">Pronto para instalar</h3><p class="m" style="margin-bottom:18px">Um toque e o VØRTEX vira um app no seu aparelho.</p><button class="btn" style="font-size:16px;padding:14px 28px" onclick="vxInstall()">Instalar o app agora</button></div>`;
+ else if(vxIOS)box=`<div class="c"><h3>📲 Instalar no iPhone / iPad</h3>${vxSAF?'':`<p class="m" style="margin:8px 0">⚠️ Abra este site no <b>Safari</b>. Nos outros navegadores do iPhone a instalação não aparece.</p>`}<ol style="margin-top:8px">${st('Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).')}${st('Role e toque em <b>Adicionar à Tela de Início</b>.')}${st('Toque em <b>Adicionar</b>. Pronto!')}</ol></div>`;
+ else box=`<div class="c"><h3>📲 Instalar o app</h3>${vxIAB?`<p class="m" style="margin:8px 0">⚠️ Você abriu o link dentro de outro aplicativo (WhatsApp, Instagram etc.). Toque em <b>⋮</b> ou <b>Abrir no navegador</b> e abra no <b>Chrome</b> ou <b>Edge</b>.</p>`:`<p class="m" style="margin:8px 0">O botão de instalar automático ainda não ficou disponível neste navegador. Isso acontece se o app já estiver instalado ou se o navegador não for compatível.</p>`}<ol style="margin-top:8px">${st('Use o <b>Chrome</b> ou o <b>Edge</b> atualizado'+(vxAND?'.':' (no computador).'))}${st('Se o app já estiver instalado, abra pelo ícone '+(vxAND?'na tela inicial.':'na Área de Trabalho ou no menu Iniciar.'))}${st(vxAND?'Se não estiver: menu <b>⋮</b> → <b>Instalar app</b>.':'Se não estiver: ícone de instalar na barra de endereço, ou menu <b>⋯</b> → <b>Aplicativos → Instalar este site como um aplicativo</b>.')}</ol></div>`;
+ return`${PH('Aplicativo','Baixar o app','Instale o VØRTEX no celular ou no computador. Sem loja e sem arquivo para baixar.')}<br>${box}<h3 class="sec">Por que instalar?</h3><div class="g"><div class="c"><h3>⚡ Acesso rápido</h3><p class="m">Ícone próprio e abre em tela cheia, como um app de verdade.</p></div><div class="c"><h3>🔄 Sempre atualizado</h3><p class="m">Quando o clã ganhar novidades, o app atualiza sozinho.</p></div><div class="c"><h3>🌐 Só online</h3><p class="m">Precisa de internet para funcionar, assim tudo fica em tempo real.</p></div></div>`};
+async function vxInstall(){const d=window.vxDP;if(!d)return go(1);try{d.prompt();const r=await d.userChoice;window.vxDP=null;if(r&&r.outcome=='accepted')toast('Instalando o app...');else toast('Tudo bem, você pode instalar depois.')}catch(e){}go(1)}
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==sessionStorage.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
@@ -401,7 +418,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
  ensureM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
  $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
- const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento']];
+ const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento']];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'])}else L.push(['login','Login'],['reg','Cadastro']);
  $('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');u&&(fxm(u),fnt(u))}
 addEventListener('hashchange',()=>go());
