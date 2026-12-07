@@ -430,7 +430,7 @@ async function vxNotify(title,body,o){o=o||{};
   const reg=await navigator.serviceWorker.getRegistration();
   if(reg)await reg.showNotification(title,opt);else new Notification(title,opt)}catch(e){}}
 async function vxCloseN(tag){try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;(await reg.getNotifications({tag:tag})).forEach(n=>n.close())}catch(e){}}
-navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.call){const a=window.vxRA;a&&a[d.call]&&a[d.call](true);return}if(typeof d.hash=='string'){d.hash?location.hash=d.hash:go(1)}});
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.call){const a=window.vxRA;a&&a[d.call]&&a[d.call](true);return}if(d.hash=='#upd'){vxUpdateNow();return}if(typeof d.hash=='string'){d.hash?location.hash=d.hash:go(1)}});
 async function vxAsk(){if(!vxCan())return toast('Este navegador não suporta avisos.');
  try{const r=await Notification.requestPermission();if(r=='granted'){toast('Avisos ativados!');vxNotify('VØRTEX','Avisos funcionando! 🎉',{tag:'test',hash:'#app'})}else if(r=='denied')toast('Avisos bloqueados. Libere nas configurações do navegador.')}catch(e){}
  const b=$('#vxnb');b&&b.remove();if(location.hash=='#app')go(1)}
@@ -487,6 +487,29 @@ function vxBlip(kind){if(vxMuted())return;const a=vxAC();if(!a||a.state!='runnin
  if(kind=='up'){vxBeep(880,t,.1,.14,a.destination);vxBeep(1175,t+.12,.14,.14,a.destination)}
  else{vxBeep(660,t,.12,.14,a.destination);vxBeep(440,t+.15,.18,.14,a.destination)}}
 window.vxRA=null;
+
+// ===== ATUALIZAÇÃO AUTOMÁTICA (avisa quando sai versão nova no GitHub) =====
+const VXU={h:null,t:0,shown:false,snooze:0};
+async function vxSig(){const q='?_='+Date.now(),g=f=>fetch(f+q,{cache:'no-store'}).then(r=>r.ok?r.text():'');
+ const[a,b]=await Promise.all([g('index.html'),g('sw.js').catch(()=>'')]);if(!a)throw 0;const s=a+'\u0000'+b;
+ if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+ let n=5381;for(let i=0;i<s.length;i++)n=((n<<5)+n+s.charCodeAt(i))|0;return n+':'+s.length}
+async function vxCheckUpd(first){if(VXU.shown||Date.now()<VXU.snooze||(!first&&Date.now()-VXU.t<60000))return;VXU.t=Date.now();
+ try{const s=await vxSig();if(VXU.h===null){VXU.h=s;return}if(s!==VXU.h){VXU.shown=true;vxUpdBanner()}}catch(e){}}
+function vxUpdBanner(){if($('#vxup'))return;const b=document.createElement('div');b.id='vxup';b.setAttribute('role','alert');
+ b.style.cssText='position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:55;background:#fff;color:#000;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px);box-shadow:0 14px 44px #000b;font-size:14px;animation:vxdrop .4s cubic-bezier(.2,1.2,.3,1)';
+ b.innerHTML='<span>🔄 <b>Nova versão do VØRTEX</b> disponível</span><button class="btn s" style="background:#000;color:#fff" id="vxupy">Atualizar</button><button class="btn s o" style="color:#000;border-color:#999" id="vxupn">Depois</button>';
+ document.body.appendChild(b);$('#vxupy').onclick=vxUpdateNow;
+ $('#vxupn').onclick=()=>{b.remove();VXU.shown=false;VXU.snooze=Date.now()+30*60000};
+ if(!vxFocus())vxNotify('🔄 Nova versão do VØRTEX','Toque para atualizar o app.',{tag:'update',hash:'#upd',vibrate:[150,80,150]})}
+async function vxUpdateNow(){if(CAL)return toast('Termine a call antes de atualizar.');
+ const b=$('#vxupy');if(b){b.disabled=true;b.textContent='Atualizando...'}
+ try{const reg=await navigator.serviceWorker.getRegistration();reg&&await reg.update().catch(()=>{});
+  await Promise.all([location.href.split('#')[0],'sw.js','manifest.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})))}catch(e){}
+ vxCloseN('update');location.reload()}
+setTimeout(()=>vxCheckUpd(true),4000);setInterval(()=>vxCheckUpd(),180000);
+addEventListener('focus',()=>vxCheckUpd());addEventListener('online',()=>vxCheckUpd());
+document.addEventListener('visibilitychange',()=>{document.hidden||vxCheckUpd()});
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==sessionStorage.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
