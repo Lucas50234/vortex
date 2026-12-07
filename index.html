@@ -234,6 +234,7 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .mn{background:#ffffff26;border-radius:5px;padding:0 3px;font-weight:700}.mn.mm{background:#fff;color:#000}.cb.mine .mn{background:#00000022}.cb.mine .mn.mm{background:#000;color:#fff}
 .sug{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-top:1px solid #ffffff0d;max-height:220px;overflow:auto}.sug[hidden]{display:none}.sug button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:8px 10px;border-radius:10px;font:inherit;cursor:pointer;text-align:left}.sug button:hover,.sug button:first-child{background:#ffffff14}
 .tk{margin-left:5px;font-weight:800;letter-spacing:-3px;color:var(--m);font-size:11px}.tk.rd{color:#53bdeb}.seen{font-size:11px;color:#53bdeb;margin:2px 4px 0;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:right}.seen:hover{text-decoration:underline}
+body[data-nc] #app,body[data-nc] #app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body[data-nc] #app input,body[data-nc] #app textarea{-webkit-user-select:text;user-select:text}body[data-nc] #app img{-webkit-user-drag:none;pointer-events:none}@media print{body[data-nc] #app{display:none!important}}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -716,10 +717,11 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
  ensureM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
- $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
+ $('#app').innerHTML=P[p](a);document.body.toggleAttribute('data-nc',['rules','chat','home','rank','miss','app','login','reg'].includes(p));S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento']];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'])}else L.push(['login','Login'],['reg','Cadastro']);
  $('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');u&&(fxm(u),fnt(u))}
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(e=>document.addEventListener(e,x=>{const t=x.target.nodeType==1?x.target:x.target.parentElement;if(document.body.hasAttribute('data-nc')&&t&&t.closest('#app')&&!t.closest('input,textarea'))x.preventDefault()},true));
 addEventListener('hashchange',()=>go());
 let PB=0,PQ=0,SYNCED=0,LV=null,HT=false,SNAP={};
 const COLL=['u','h','m','l','p','fr','r','cr','bd'],SING=['t','mt','cfg'];
