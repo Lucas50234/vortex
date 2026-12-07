@@ -607,7 +607,13 @@ const lget=r=>{try{return JSON.parse(localStorage['vxc_'+r]||'{}')}catch(e){retu
 const isAdm=u=>!!u&&(u.role=='OWNER'||!!u.adm);
 const rk=(a,b)=>'dm_'+Math.min(a,b)+'_'+Math.max(a,b);
 const chatRoom=(u,a)=>{if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
-async function cfbf(r){if(FBU){const x=await fbf(CHR(r)+'.json');if(!x.ok)throw 0;return(await x.json())||{}}return lget(r)}
+const CMC={};
+// Chat econômico: lista só as chaves (shallow), baixa apenas mensagens novas (imagens inclusas) e guarda em cache
+async function cfbf(r){if(FBU){const b=CHR(r),g=async p=>{const x=await fbf(b+p);if(!x.ok)throw 0;return x.json()};
+const[ks,t,rd]=await Promise.all([g('/m.json?shallow=true'),g('/t.json'),g('/r.json')]);
+const C=CMC[r]||(CMC[r]={m:{}}),have=C.m,keys=ks?Object.keys(ks):[],miss=keys.filter(k=>!(k in have));
+if(miss.length){if(miss.length<=5){await Promise.all(miss.map(async k=>{try{const v=await g('/m/'+encodeURIComponent(k)+'.json');if(v!=null)have[k]=v}catch(e){}}))}else{const all=(await g('/m.json'))||{};Object.assign(have,all)}}
+const m={};keys.forEach(k=>{if(have[k]!=null)m[k]=have[k]});C.m=m;return{m,t:t||{},r:rd||{}}}return lget(r)}
 const ctmo=()=>{try{return AbortSignal.timeout(20000)}catch(e){}};
 async function cpost(r,m){{const{_x,...mm}=m;m=mm}if(FBU){const go1=()=>fbf(CHR(r)+'/m.json',{method:'POST',signal:ctmo(),body:JSON.stringify({...m,at:{'.sv':'timestamp'}})}),bad=(st,t)=>{const e=new Error('HTTP '+st+' '+(t||''));e.status=st;e.detail=t||'';return e};let x;try{x=await go1()}catch(e){throw bad(0,'rede')}if(x.status==401&&AU){AU.ex=0;try{x=await go1()}catch(e){throw bad(0,'rede')}}if(!x.ok){let t='';try{t=(await x.text()).slice(0,200)}catch(e){}throw bad(x.status,t)}}else{const d=lget(r);(d.m=d.m||{})['k'+m.at+Math.random().toString(36).slice(2,6)]=m;lset(r,d)}}
 function cdel(r,k){if(FBU)fbf(CHR(r)+'/m/'+k+'.json',{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.m&&delete d.m[k];lset(r,d)}}
@@ -647,7 +653,7 @@ function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a
  $('#sfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>stEdit(r.result);r.readAsDataURL(f)};
  $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>300)return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
  tx.value=CRAS[C.me+C.room]||'';if(tx.value){tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px'}
- cclock(C.room,C.me).then(()=>{C===CH&&ctick()});C.iv=setInterval(()=>{document.hidden||ctick()},1200);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
+ cclock(C.room,C.me).then(()=>{C===CH&&ctick()});C.iv=setInterval(()=>{document.hidden||ctick()},1500);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
 function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearInterval(C.iv2);clearTimeout(C.tt);ctyp(C.room,C.me,0);CH={room:null}}
 async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(C.room!='adm'){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
  const t=d.t||{};for(const[k,v]of Object.entries(t)){if(!(k in C.seen)){C.seen[k]=v;C.ts[k]=0}else if(C.seen[k]!==v){C.seen[k]=v;C.ts[k]=Date.now()}}for(const k of Object.keys(C.seen))if(!(k in t)){delete C.seen[k];delete C.ts[k]}
@@ -742,7 +748,7 @@ async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
  try{const rooms=['adm','g'];let gOn=0,ch=0;try{gOn=localStorage.vxng=='1'}catch(e){}
   DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).slice(0,20).forEach(f=>rooms.push(rk(u.id,f.a==u.id?f.b:f.a)));
   for(const room of rooms){
-   try{const x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&limitToLast=5');if(!x.ok)continue;const d=(await x.json())||{};
+   try{const sk=VXS[room],x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&'+(sk?'startAt=%22'+encodeURIComponent(sk)+'-%22':'limitToLast=5'));if(!x.ok)continue;const d=(await x.json())||{};
     const ks=Object.keys(d).sort(),last=ks[ks.length-1];
     if(!(room in VXS)){VXS[room]=last||'';ch=1;continue}
     const fresh=ks.filter(k=>k>VXS[room]&&d[k]&&String(d[k].u)!=String(u.id)&&typeof d[k].t=='string'&&(room!='g'||gOn||ment(d[k].t,u)));
@@ -763,7 +769,7 @@ async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
   }
   if(ch){vxLS('vxs'+u.id,VXS);vxLS('vxu'+u.id,VXQ)}vxBadge()
  }finally{VXB=0}}
-setInterval(vxWatch,7000);
+{let vw=0;setInterval(()=>{const g=document.hidden?25e3:1e4;if(Date.now()-vw<g-500)return;vw=Date.now();vxWatch()},5e3)}
 
 // ===== SOM DE CHAMADA (toque + "chamando") =====
 const VXR={ac:null,iv:null,kind:null,master:null,cyc:null};
@@ -805,7 +811,7 @@ async function vxUpdateNow(){if(CAL)return toast('Termine a call antes de atuali
  try{const reg=await navigator.serviceWorker.getRegistration();reg&&await reg.update().catch(()=>{});
   await Promise.all([location.href.split('#')[0],'sw.js','manifest.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})))}catch(e){}
  vxCloseN('update');location.reload()}
-setTimeout(()=>vxCheckUpd(true),4000);setInterval(()=>vxCheckUpd(),180000);
+setTimeout(()=>vxCheckUpd(true),4000);setInterval(()=>vxCheckUpd(),600000);
 addEventListener('focus',()=>vxCheckUpd());addEventListener('online',()=>vxCheckUpd());
 document.addEventListener('visibilitychange',()=>{document.hidden||vxCheckUpd()});
 // ===== SUPORTE (dúvidas, sugestões, problemas e denúncias) =====
@@ -908,7 +914,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
  const nsl=$('#nav').scrollLeft;$('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');{const nv=$('#nav'),on=nv.querySelector('a.on');nv.scrollLeft=keep?nsl:on?Math.max(0,on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2):0}u&&(fxm(u),fnt(u))}
 addEventListener('hashchange',()=>go());
-let PB=0,PQ=0,SYNCED=0,LV=null,HT=false,SNAP={};
+let PB=0,PQ=0,SYNCED=0,LV=null,HT=false,SNAP={},PRT=0,LAI=Date.now();['pointerdown','keydown','touchstart','scroll'].forEach(e=>addEventListener(e,()=>{LAI=Date.now()},{passive:true,capture:true}));const idle=()=>Date.now()-LAI;
 const COLL=['u','h','m','l','p','fr','r','cr','bd','sp'],SING=['t','mt','cfg'];
 const pk=(c,r)=>c=='fr'?Math.min(r.a,r.b)+'_'+Math.max(r.a,r.b):c=='sp'?String(r.by)+'/'+r.id:String(r.id);
 const cl=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x)),sj=x=>JSON.stringify(x)??'null';
@@ -931,10 +937,10 @@ async function applyPr(){if(!AU)return;try{const r=await fbf(FBU+'/pr.json');if(
 async function reload(){const d=norm(await pull());DB=d;await applyPr();SNAP=mksnap();SYNCED=1}
 function push(){if(FBU&&!SYNCED){toast('Sem sincronia com o servidor. Nada foi salvo. Recarregue a página.');return}if(!AU){toast('Entre na sua conta para salvar.');return}if(PB){PQ=1;return}PB=1;(async()=>{try{const up={...mkup(),...EXTRA};EXTRA={};if(Object.keys(up).length){const nx=mksnap();up.ver={'.sv':'timestamp'};const r=await fbf(FBU+'/vx.json',{method:'PATCH',body:JSON.stringify(up)});if(r.ok)SNAP=nx;else{NOEM=Date.now()+6e4;await reload();go(1);toast(r.status==401||r.status==403?'O servidor recusou a ação (sem permissão). Os dados foram recarregados.':'Erro ao salvar no servidor ('+r.status+').')}}}catch(e){toast('Sem conexão com o servidor.')}PB=0;if(PQ){PQ=0;push()}})()}
 const pres=u=>fbf(FBU+'/pr/'+u.id+'.json',{method:'PUT',body:JSON.stringify(u.last)}).catch(()=>{});
-async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();ch=1}await applyPr();const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!/^#chat/.test(location.hash)||lockNow()))go(1)}catch(e){}}
+async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();ch=1}if(ch||Date.now()-PRT>3e4){PRT=Date.now();await applyPr()}const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!/^#chat/.test(location.hash)||lockNow()))go(1)}catch(e){}}
 (async()=>{try{AU=JSON.parse(SS.vxa||'null')}catch(e){AU=null}if(AU){try{await tokp()}catch(e){}}
  try{await reload()}catch(e){toast('Sem conexão com o servidor. Modo somente leitura: nada será salvo.')}
- go();setInterval(poll,1500);document.addEventListener('visibilitychange',()=>{document.hidden||poll()})})();
+ go();(function lp(){poll().finally(()=>setTimeout(lp,document.hidden?3e4:CH.room||(typeof CAL!='undefined'&&CAL)?2500:idle()>3e5?3e4:idle()>6e4?15e3:4e3))})();document.addEventListener('visibilitychange',()=>{document.hidden||poll()})})();
 </script>
 <script>
 // ===== CALL (voz e vídeo, WebRTC) =====
@@ -1069,7 +1075,7 @@ async function ringTick(){const u=cur();if(!FBU||!u){ringClose();return}if(RGB)r
   // aviso de call aberta no chat que está na tela
   const info=$('#clinfo');if(info&&CH.room&&(CH.room!='adm'||isAdm(u))){const n=live(await jget('call/'+CH.room+'/p')).length;info.textContent=n&&!(CAL&&CAL.room==CH.room)?'🟢 '+n+' em call. Toque em 📞 ou 📹 para entrar.':''}
  }catch(e){}finally{RGB=0}}
-setInterval(ringTick,1200);
+(function rl(){ringTick().finally(()=>setTimeout(rl,document.hidden?8e3:2500))})();
 addEventListener('pagehide',()=>callEnd());
 </script>
 <style>.cbt.off i{color:#000}.cbt i .ic,.lki .ic,.mi .ic{width:1em;height:1em}</style>
@@ -1190,7 +1196,7 @@ P.badge=function(id){const back=`<button class="btn s o" onclick="history.length
   }
   addEventListener('offline',function(){show(1)});
   addEventListener('online',chk);
-  setInterval(chk,8000);chk();
+  setInterval(function(){if(!document.hidden)chk()},20000);chk();
 })();
 </script>
 </body></html>
