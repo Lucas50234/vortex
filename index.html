@@ -210,6 +210,9 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .tl{position:relative;padding-left:22px}.tl::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:#ffffff22}.tli{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}.tli::before{content:'';position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff}
 .ep h2{font-size:26px}.ep label{display:block;font-size:13px;font-weight:600;color:var(--m);margin-top:6px}
 @media(max-width:760px){.pbody{padding:0 20px 22px}.pcov{height:96px}}
+/* ===== contador de não lidas ===== */
+@keyframes nbp{from{transform:scale(.4);opacity:0}}
+.nbn,.cl .nb{animation:nbp .3s cubic-bezier(.2,1.4,.3,1)}.nbn{margin-left:7px;vertical-align:middle}.cl a .nb{margin-left:auto}.cl a.on .nb{display:none}
 /* ===== barras de rolagem ===== */
 html{color-scheme:dark}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-corner{background:transparent}
@@ -563,7 +566,7 @@ async function cpost(r,m){{const{_x,...mm}=m;m=mm}if(FBU){const go1=()=>fbf(CHR(
 function cdel(r,k){if(FBU)fbf(CHR(r)+'/m/'+k+'.json',{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.m&&delete d.m[k];lset(r,d)}}
 function ctyp(r,u,on){if(FBU)fbf(CHR(r)+'/t/'+u+'.json',on?{method:'PUT',body:String(Date.now())}:{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.t=d.t||{};on?d.t[u]=Date.now():delete d.t[u];lset(r,d)}}
 P.chat=a=>{const u=cur(),R=chatRoom(u,a),fr=DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).map(f=>DB.u.find(x=>x.id==(f.a==u.id?f.b:f.a))).filter(x=>x&&x.st=='ok'),f=R.fid&&DB.u.find(x=>x.id==R.fid),on=DB.u.filter(x=>x.st=='ok'&&st(x)[1]=='Online').length;
-return`<div class="chat"><aside class="cl"><h4>GERAL</h4><a href="#chat/g" class="${R.room=='g'?'on':''}"><i class="ri">G</i><span>Chat Global</span></a><a href="#chat/adm" class="${R.room=='adm'?'on':''}"><i class="ri">A</i><span>Avisos</span></a><h4>AMIGOS (${fr.length})</h4>${fr.map(x=>`<a href="#chat/${x.id}" class="${R.fid==x.id?'on':''}">${av(x,28)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis">${E(x.nick||x.name)}</span>${st(x)[0]}</a>`).join('')||'<p class="m" style="padding:8px">Adicione amigos para conversar em privado.</p>'}</aside><section class="cm"><div class="chd">${f?av(f,38)+`<div><h3>${E(f.nick||f.name)}</h3><div class="m">${st(f)[0]} ${st(f)[1]} • conversa privada</div></div>`:R.room=='adm'?`<i class="ri big">A</i><div><h3>Avisos</h3><div class="m">Comunicados da administração</div></div>`:`<i class="ri big">G</i><div><h3>Chat Global</h3><div class="m"><span class="dot"></span>${on} online • todo mundo fala aqui</div></div>`}<div class="clk" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn s o" type="button" title="Call de voz" aria-label="Call de voz" onclick="callStart('${R.room}',${R.fid},false)">📞</button><button class="btn s o" type="button" title="Call de vídeo" aria-label="Call de vídeo" onclick="callStart('${R.room}',${R.fid},true)">📹</button></div></div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${R.room=='adm'?(isAdm(u)?'Os avisos ficam salvos. Só a administração escreve e entra na call daqui.':'Só a administração pode escrever aqui.'):'As mensagens não ficam salvas e somem em 30 minutos. Só são guardadas para a administração se alguém denunciar.'}</div><div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stg" id="stp" hidden></div><div class="cin" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar imagem">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" ${R.room=='adm'?'placeholder="Escreva um aviso..."':'maxlength="300" placeholder="Digite uma mensagem..."'}></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`};
+return`<div class="chat"><aside class="cl"><h4>GERAL</h4><a href="#chat/g" data-r="g" class="${R.room=='g'?'on':''}"><i class="ri">G</i><span>Chat Global</span></a><a href="#chat/adm" data-r="adm" class="${R.room=='adm'?'on':''}"><i class="ri">A</i><span>Avisos</span></a><h4>AMIGOS (${fr.length})</h4>${fr.map(x=>`<a href="#chat/${x.id}" data-r="${rk(u.id,x.id)}" class="${R.fid==x.id?'on':''}">${av(x,28)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis">${E(x.nick||x.name)}</span>${st(x)[0]}</a>`).join('')||'<p class="m" style="padding:8px">Adicione amigos para conversar em privado.</p>'}</aside><section class="cm"><div class="chd">${f?av(f,38)+`<div><h3>${E(f.nick||f.name)}</h3><div class="m">${st(f)[0]} ${st(f)[1]} • conversa privada</div></div>`:R.room=='adm'?`<i class="ri big">A</i><div><h3>Avisos</h3><div class="m">Comunicados da administração</div></div>`:`<i class="ri big">G</i><div><h3>Chat Global</h3><div class="m"><span class="dot"></span>${on} online • todo mundo fala aqui</div></div>`}<div class="clk" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn s o" type="button" title="Call de voz" aria-label="Call de voz" onclick="callStart('${R.room}',${R.fid},false)">📞</button><button class="btn s o" type="button" title="Call de vídeo" aria-label="Call de vídeo" onclick="callStart('${R.room}',${R.fid},true)">📹</button></div></div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${R.room=='adm'?(isAdm(u)?'Os avisos ficam salvos. Só a administração escreve e entra na call daqui.':'Só a administração pode escrever aqui.'):'As mensagens não ficam salvas e somem em 30 minutos. Só são guardadas para a administração se alguém denunciar.'}</div><div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stg" id="stp" hidden></div><div class="cin" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar imagem">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" ${R.room=='adm'?'placeholder="Escreva um aviso..."':'maxlength="300" placeholder="Digite uma mensagem..."'}></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`};
 const CIMX=130000,CIMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const cmi=m=>typeof m.i=='string'&&m.i.length<2e5&&CIMG.test(m.i)?`<img class="cimg${m.s?' st':''}" alt="" loading="lazy" src="${m.i}" onclick="cimgv('${m.k||m.c}')">`:'';
 function cimgProc(f){return new Promise((ok,no)=>{if(f.type&&!/^image\//.test(f.type))return no(new Error('Escolha um arquivo de imagem.'));if(f.size>3e7)return no(new Error('Imagem muito grande (máx. 30 MB).'));const url=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('Não consegui abrir essa imagem. Use PNG, JPG ou WebP.'))};im.onload=()=>{URL.revokeObjectURL(url);const out=[];for(const m of[720,540,400,280]){const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);let d=f.type=='image/png'?c.toDataURL('image/png'):'';if(!d||d.length>CIMX){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.7)}if(d.length<=CIMX&&!out.includes(d))out.push(d);if(out.length>=3)break}out.length?ok(out):no(new Error('Imagem muito pesada mesmo depois de comprimir.'))};im.src=url})}
@@ -675,28 +678,43 @@ function vxBanner(){if(!vxCan()||Notification.permission!='default'||!cur()||$('
  document.body.appendChild(b);$('#vxny').onclick=vxAsk;$('#vxnn').onclick=()=>{try{localStorage.vxnd=Date.now()+3*864e5}catch(e){}b.remove()}}
 setInterval(vxBanner,4000);
 // vigia as conversas (amigos + avisos da administração) e dispara o aviso
-const VXS={};let VXB=0;
-async function vxWatch(){const u=cur();if(!u||!FBU||VXB||!vxCan()||Notification.permission!='granted')return;VXB=1;
- try{const rooms=['adm','g'];let gOn=0;try{gOn=localStorage.vxng=='1'}catch(e){}
+const VXS={};let VXB=0,VXQ={},VXQid=null;
+const vxLS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[k]||'null');localStorage[k]=JSON.stringify(v)}catch(e){return null}};
+function vxLoad(u){if(VXQid==u.id)return;VXQid=u.id;for(const k in VXS)delete VXS[k];Object.assign(VXS,vxLS('vxs'+u.id)||{});VXQ=vxLS('vxu'+u.id)||{}}
+const vxCount=()=>Object.values(VXQ).reduce((a,b)=>a+b,0),vxN=n=>n>99?'99+':n;
+const vxNb=()=>{const n=vxCount();return n?`<span class="nb nbn">${vxN(n)}</span>`:''};
+// contador "1" no app: menu Chat, lista de conversas, título da aba e ícone do app instalado
+function vxBadge(){const n=vxCount(),t=(n?'('+vxN(n)+') ':'')+'VØRTEX';if(document.title!=t){document.title=t;try{n?navigator.setAppBadge&&navigator.setAppBadge(n):navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}}
+ const a=document.querySelector('#nav a[href="#chat"]');if(a){const h='Chat'+vxNb();if(a.innerHTML!=h)a.innerHTML=h}
+ document.querySelectorAll('.cl a[data-r]').forEach(el=>{const c=VXQ[el.dataset.r]||0;let x=el.querySelector('.nb');if(!c){x&&x.remove();return}if(!x){x=document.createElement('span');x.className='nb';el.appendChild(x)}const v=String(vxN(c));if(x.textContent!=v)x.textContent=v})}
+function vxClear(){const r=CH.room;if(!r||!VXQ[r]||!vxFocus())return;delete VXQ[r];const u=cur();u&&vxLS('vxu'+u.id,VXQ);vxCloseN('msg-'+r);vxBadge()}
+setInterval(()=>{vxClear();vxBadge()},1000);addEventListener('focus',vxClear);document.addEventListener('visibilitychange',vxClear);
+function vxPing(){if(vxMuted())return;const a=vxAC();if(!a||a.state!='running')return;const t=a.currentTime+.02;vxBell(1318.5,t,.25,a.destination);vxBell(1760,t+.16,.25,a.destination)}
+// vigia as conversas (amigos + avisos da administração), conta as não lidas, toca som e avisa
+async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
+ try{const rooms=['adm','g'];let gOn=0,ch=0;try{gOn=localStorage.vxng=='1'}catch(e){}
   DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).slice(0,20).forEach(f=>rooms.push(rk(u.id,f.a==u.id?f.b:f.a)));
   for(const room of rooms){
    try{const x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&limitToLast=5');if(!x.ok)continue;const d=(await x.json())||{};
     const ks=Object.keys(d).sort(),last=ks[ks.length-1];
-    if(!(room in VXS)){VXS[room]=last||'';continue}
+    if(!(room in VXS)){VXS[room]=last||'';ch=1;continue}
     const fresh=ks.filter(k=>k>VXS[room]&&d[k]&&String(d[k].u)!=String(u.id)&&typeof d[k].t=='string'&&(room!='g'||gOn||ment(d[k].t,u)));
-    if(last&&last>VXS[room])VXS[room]=last;
+    if(last&&last>VXS[room]){VXS[room]=last;ch=1}
     if(!fresh.length)continue;
     const m=d[fresh[fresh.length-1]],n=fresh.length,viewing=vxFocus()&&CH.room==room;
     if(viewing)continue;
+    VXQ[room]=(VXQ[room]||0)+n;ch=1;
     let title,hash;
     if(room=='adm'){title='📢 Aviso da administração';hash='#chat/adm'}
     else if(room=='g'){title=ment(m.t,u)?'🔔 '+uname(m.u)+' mencionou você':'Chat Global • '+uname(m.u);hash='#chat/g'}
     else{title=uname(m.u);hash='#chat/'+m.u}
     const body=n>1?n+' novas mensagens':String(m.t).slice(0,120);
-    if(vxFocus())toast((room=='adm'?'📢 ':'💬 ')+title+': '+body);
-    else vxNotify(title,body,{tag:'msg-'+room,hash:hash,vibrate:[200,100,200]})
+    if(vxFocus()){toast((room=='adm'?'📢 ':'💬 ')+title+': '+body);vxPing()}
+    else if(vxCan()&&Notification.permission=='granted')vxNotify(title,body,{tag:'msg-'+room,hash:hash,vibrate:[200,100,200]});
+    else vxPing()
    }catch(e){}
   }
+  if(ch){vxLS('vxs'+u.id,VXS);vxLS('vxu'+u.id,VXQ)}vxBadge()
  }finally{VXB=0}}
 setInterval(vxWatch,7000);
 
@@ -755,7 +773,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  ensureM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
  $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento']];vxStd()||L.push(['app','📲 Baixar app']);
- if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'])}else L.push(['login','Login'],['reg','Cadastro']);
+ if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'])}else L.push(['login','Login'],['reg','Cadastro']);
  $('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');u&&(fxm(u),fnt(u))}
 addEventListener('hashchange',()=>go());
 let PB=0,PQ=0,SYNCED=0,LV=null,HT=false,SNAP={};
