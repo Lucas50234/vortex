@@ -67,6 +67,7 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .cav{width:34px;flex:none}.cav .av{border-width:1px}
 .cn{font-size:12px;color:var(--m);margin:0 4px 3px;font-weight:600}.cb.mine .cn{text-align:right}
 .ct{position:relative;background:#ffffff12;border:1px solid #ffffff14;padding:8px 13px;border-radius:16px 16px 16px 4px;overflow-wrap:anywhere;font-size:15px}.cb>div:last-child{min-width:0;display:flex;flex-direction:column;align-items:flex-start}.cb.mine>div:last-child{align-items:flex-end}.chora{font-size:11px;color:var(--m);margin:2px 4px 0}.cb.mine .ct{background:#fff;color:#000;border-radius:16px 16px 4px 16px}
+.cb.pd .ct{opacity:.62}.pdi{display:inline-block;vertical-align:-2px;margin-right:3px}.pdh{transform-origin:12px 12px;animation:pdr 2s linear infinite}@keyframes pdr{to{transform:rotate(360deg)}}
 .cb.nw{animation:cin .25s cubic-bezier(.2,.9,.3,1.2)}@keyframes cin{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .crp{position:absolute;right:-28px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;opacity:0;transition:.2s;font-size:14px}.ct:hover .crp,.crp:focus{opacity:.85}
 .ctyp{height:26px;padding:0 20px;font-size:13px;color:var(--m);display:flex;align-items:center;gap:6px}
@@ -396,7 +397,8 @@ const isAdm=u=>!!u&&(u.role=='OWNER'||!!u.adm);
 const rk=(a,b)=>'dm_'+Math.min(a,b)+'_'+Math.max(a,b);
 const chatRoom=(u,a)=>{if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
 async function cfbf(r){if(FBU){const x=await fbf(CHR(r)+'.json');if(!x.ok)throw 0;return(await x.json())||{}}return lget(r)}
-async function cpost(r,m){if(FBU){const go1=()=>fbf(CHR(r)+'/m.json',{method:'POST',body:JSON.stringify({...m,at:{'.sv':'timestamp'}})}),bad=(st,t)=>{const e=new Error('HTTP '+st+' '+(t||''));e.status=st;e.detail=t||'';return e};let x;try{x=await go1()}catch(e){throw bad(0,'rede')}if(x.status==401&&AU){AU.ex=0;try{x=await go1()}catch(e){throw bad(0,'rede')}}if(!x.ok){let t='';try{t=(await x.text()).slice(0,200)}catch(e){}throw bad(x.status,t)}}else{const d=lget(r);(d.m=d.m||{})['k'+m.at+Math.random().toString(36).slice(2,6)]=m;lset(r,d)}}
+const ctmo=()=>{try{return AbortSignal.timeout(20000)}catch(e){}};
+async function cpost(r,m){{const{_x,...mm}=m;m=mm}if(FBU){const go1=()=>fbf(CHR(r)+'/m.json',{method:'POST',signal:ctmo(),body:JSON.stringify({...m,at:{'.sv':'timestamp'}})}),bad=(st,t)=>{const e=new Error('HTTP '+st+' '+(t||''));e.status=st;e.detail=t||'';return e};let x;try{x=await go1()}catch(e){throw bad(0,'rede')}if(x.status==401&&AU){AU.ex=0;try{x=await go1()}catch(e){throw bad(0,'rede')}}if(!x.ok){let t='';try{t=(await x.text()).slice(0,200)}catch(e){}throw bad(x.status,t)}}else{const d=lget(r);(d.m=d.m||{})['k'+m.at+Math.random().toString(36).slice(2,6)]=m;lset(r,d)}}
 function cdel(r,k){if(FBU)fbf(CHR(r)+'/m/'+k+'.json',{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.m&&delete d.m[k];lset(r,d)}}
 function ctyp(r,u,on){if(FBU)fbf(CHR(r)+'/t/'+u+'.json',on?{method:'PUT',body:String(Date.now())}:{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.t=d.t||{};on?d.t[u]=Date.now():delete d.t[u];lset(r,d)}}
 P.chat=a=>{const u=cur(),R=chatRoom(u,a),fr=DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).map(f=>DB.u.find(x=>x.id==(f.a==u.id?f.b:f.a))).filter(x=>x&&x.st=='ok'),f=R.fid&&DB.u.find(x=>x.id==R.fid),on=DB.u.filter(x=>x.st=='ok'&&st(x)[1]=='Online').length;
@@ -405,7 +407,7 @@ const CIMX=130000,CIMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const cmi=m=>typeof m.i=='string'&&m.i.length<2e5&&CIMG.test(m.i)?`<img class="cimg${m.s?' st':''}" alt="" loading="lazy" src="${m.i}" onclick="cimgv('${m.k||m.c}')">`:'';
 function cimgProc(f){return new Promise((ok,no)=>{if(f.type&&!/^image\//.test(f.type))return no(new Error('Escolha um arquivo de imagem.'));if(f.size>3e7)return no(new Error('Imagem muito grande (máx. 30 MB).'));const url=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('Não consegui abrir essa imagem. Use PNG, JPG ou WebP.'))};im.onload=()=>{URL.revokeObjectURL(url);const out=[];for(const m of[720,540,400,280]){const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);let d=f.type=='image/png'?c.toDataURL('image/png'):'';if(!d||d.length>CIMX){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.7)}if(d.length<=CIMX&&!out.includes(d))out.push(d);if(out.length>=3)break}out.length?ok(out):no(new Error('Imagem muito pesada mesmo depois de comprimir.'))};im.src=url})}
 const imgErr=e=>{const c=e&&e.status;if(c===0)return'Sem conexão. Verifique a internet e tente de novo.';if(c==401||c==403)return'O servidor recusou a imagem (erro '+c+'). As regras do Firebase precisam liberar o campo "i" no chat.';if(c==413)return'Imagem pesada demais para o servidor.';return'Não foi possível enviar a imagem'+(c?' (erro '+c+')':'')+'.'};
-async function csendImg(d,s){const C=CH,L=(Array.isArray(d)?d:[d]).filter(v=>CIMG.test(v||''));if(!C.room||!L.length)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma de cada vez.');C.ls=n;const m={u:String(C.me),t:s?'🏷️ Figurinha':'🖼️ Imagem',i:L[0],at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};if(s)m.s=1;C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);let err=null;for(const v of L){m.i=v;try{await cpost(C.room,m);err=null;break}catch(e){err=e;if(![400,401,403,413].includes(e&&e.status))break}}if(err){console.error('Falha ao enviar imagem:',err);C.pend=C.pend.filter(x=>x!==m);if(C===CH){C.sig=null;crender()}return toast(imgErr(err))}try{await ctick()}catch(e){}}
+async function csendImg(d,s){const C=CH,L=(Array.isArray(d)?d:[d]).filter(v=>CIMG.test(v||''));if(!C.room||!L.length)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma de cada vez.');C.ls=n;const m={u:String(C.me),t:s?'🏷️ Figurinha':'🖼️ Imagem',i:L[0],at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};if(s)m.s=1;m._x={snd:0,w:0,t0:Date.now(),L};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 const stGet=()=>{try{return JSON.parse(localStorage['vxst_'+cur().id]||'[]').filter(x=>CIMG.test(x))}catch(e){return[]}};
 const stSet=l=>{try{localStorage['vxst_'+cur().id]=JSON.stringify(l.slice(0,30));return 1}catch(e){toast('Sem espaço para salvar.')}};
 const stAdd=d=>{const l=stGet().filter(x=>x!=d);l.unshift(d);stSet(l)&&toast('Figurinha salva!');stRender()};
@@ -439,14 +441,28 @@ function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearInterv
 async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(C.room!='adm'){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
  const t=d.t||{};for(const[k,v]of Object.entries(t)){if(!(k in C.seen)){C.seen[k]=v;C.ts[k]=0}else if(C.seen[k]!==v){C.seen[k]=v;C.ts[k]=Date.now()}}for(const k of Object.keys(C.seen))if(!(k in t)){delete C.seen[k];delete C.ts[k]}
  C.msgs=ms;crender();ctypr()}catch(e){}finally{C.busy=0}}
-function crender(){const C=CH,box=$('#cmsg');if(!box||!C.room)return;const all=[...C.msgs];C.pend=C.pend.filter(p=>!C.msgs.some(m=>m.u==p.u&&m.c==p.c));all.push(...C.pend);all.sort((a,b)=>a.at-b.at);const sig=all.map(m=>m.k||m.c).join();if(sig==C.sig)return;C.sig=sig;
+function crender(){const C=CH,box=$('#cmsg');if(!box||!C.room)return;const all=[...C.msgs];C.pend=C.pend.filter(p=>!C.msgs.some(m=>m.u==p.u&&m.c==p.c));all.push(...C.pend);all.sort((a,b)=>a.at-b.at);const sig=all.map(m=>(m.k||m.c)+(m._x?(m._x.w?'!':'~'):'')).join();if(sig==C.sig)return;C.sig=sig;
  const near=box.scrollHeight-box.scrollTop-box.clientHeight<90,oc=all.filter(m=>m.u!=C.me).length;let prev=null,h='';
  for(const m of all){const own=m.u==C.me,us=DB.u.find(x=>x.id==m.u),key=m.c||m.k,grp=prev&&prev.u==m.u&&m.at-prev.at<12e4,nw=!C.first&&!C.rend.has(key),hora=new Date(m.at).toLocaleString('pt-BR',C.room=='adm'?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
-  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${hora}</div></div></div>`;prev=m;C.rend.add(key)}
+  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}</div></div></div>`;prev=m;C.rend.add(key)}
  box.innerHTML=h||'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>';
  if(!C.first&&oc>C.oc)S.note();C.oc=oc;if(near||C.first||(all.length&&all[all.length-1].u==C.me))box.scrollTop=box.scrollHeight;C.first=0}
 function ctypr(){const C=CH,el=$('#ctyp');if(!el||!C.room)return;const n=Date.now(),ns=Object.keys(C.seen).filter(k=>k!=C.me&&C.ts[k]&&n-C.ts[k]<4000).map(k=>{const x=DB.u.find(y=>y.id==k);return x?x.nick||x.name:null}).filter(Boolean);el.innerHTML=ns.length?`<span class="dots"><i></i><i></i><i></i></span><span><b>${ns.length>2?'Várias pessoas':ns.map(E).join(' e ')}</b> ${ns.length>1?'estão':'está'} digitando...</span>`:'&nbsp;'}
-async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);try{await cpost(C.room,m);await ctick()}catch(e){C.pend=C.pend.filter(x=>x!==m);if(C===CH){C.sig=null;crender();if(!tx.value){tx.value=t;tx.oninput()}}toast('Não foi possível enviar a mensagem.')}}
+
+// ===== ENVIO COM FILA (estilo WhatsApp): relógio enquanto envia / sem internet, reenvia sozinho =====
+const PDI='<svg class="pdi" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="pdh" d="M12 6.5V12l3.5 2"/></svg>';
+const cnet=e=>{const s=e&&e.status;return s===undefined||s===0||s===408||s===429||s>=500};
+const CHQ=new Set();
+async function cdeliver(C,m){const X=m._x;if(!X||X.snd)return;X.snd=1;
+ try{if(!C.msgs.some(x=>x.u==m.u&&x.c==m.c)){let err=null;for(const v of X.L||[null]){if(v)m.i=v;try{await cpost(C.room,m);err=null;break}catch(e){err=e;if(![400,401,403,413].includes(e&&e.status))break}}if(err)throw err}
+  X.snd=0;X.w=0;if(C===CH){try{await ctick()}catch(e){}}}
+ catch(e){X.snd=0;
+  if(cnet(e)&&Date.now()-X.t0<6e5){X.w=1;CHQ.add(C);clearTimeout(C.rt);C.rt=setTimeout(()=>cflush(C),3000);if(C===CH){C.sig=null;crender()}return}
+  C.pend=C.pend.filter(x=>x!==m);if(C===CH){C.sig=null;crender();const tx=$('#ctx');if(tx&&!tx.value&&X.txt){tx.value=X.txt;tx.oninput()}}
+  toast(X.L?imgErr(e):'Não foi possível enviar a mensagem.')}}
+async function cflush(C){clearTimeout(C.rt);const L=C.pend.filter(m=>m._x&&m._x.w&&!m._x.snd);for(const m of L){m._x.w=0;await cdeliver(C,m);if(m._x.w)break}if(!C.pend.some(m=>m._x&&m._x.w))CHQ.delete(C)}
+addEventListener('online',()=>CHQ.forEach(cflush));document.addEventListener('visibilitychange',()=>{document.hidden||CHQ.forEach(cflush)});
+async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 function admDel(k){const C=CH;if(C.room!='adm'||!isAdm(cur()))return;if(confirm('Apagar este aviso?')){cdel('adm',k);setTimeout(ctick,600)}}
 async function chatRep(k){const C=CH,m=C.msgs.find(x=>x.k==k),me=cur();if(!m||!me)return toast('Essa mensagem já expirou.');if(DB.cr.some(x=>x.by==me.id&&x.fk==k))return toast('Você já denunciou essa mensagem.');const au=DB.u.find(x=>x.id==m.u);
  const r=await dlg({i:'🚩',t:'Denunciar mensagem',s:`Mensagem de ${au?au.nick||au.name:'?'}: “${m.t.slice(0,80)}”. Só neste caso a conversa é salva para a administração analisar.`,ok:'Enviar denúncia',f:[{k:'r',l:'Motivo',ta:1,max:200,req:1,p:'O que há de errado nessa mensagem?',q:['Ofensa','Spam','Ameaça','Conteúdo impróprio']}]});if(!r)return;
@@ -601,7 +617,9 @@ async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await 
 </script>
 <script>
 // ===== CALL (voz e vídeo, WebRTC) =====
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]},CMX=6;
+// TURN público gratuito (reserva quando a conexão direta falha, comum em 4G). Para ficar estável, crie uma conta grátis em metered.ca ou Cloudflare e troque aqui.
+const TURN_USER='openrelayproject',TURN_PASS='openrelayproject';
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:80?transport=tcp','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:TURN_USER,credential:TURN_PASS}],iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;
 let CAL=null,RG=null,RGB=0,JOINING=0,CLOCKED=0;
 const jget=async p=>{const x=await fbf(FBU+'/'+p+'.json');if(!x.ok)throw 0;return x.json()};
 const jsend=async(m,p,b)=>{const x=await fbf(FBU+'/'+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b),keepalive:m=='DELETE'});if(!x.ok)throw 0};
@@ -614,18 +632,17 @@ const MIC={echoCancellation:true,noiseSuppression:true,autoGainControl:true,voic
 async function callStart(room,fid,video,answering,mini){const u=cur();if(!u||JOINING)return;if(CAL)return toast('Você já está em uma call.');if(room=='adm'&&!isAdm(u))return toast('Só a administração pode usar essa call.');
  if(!FBU||!navigator.mediaDevices||!window.RTCPeerConnection)return toast('Seu navegador não permite call aqui. Use o site com https.');
  JOINING=1;let stream,C;
- try{try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC,video:video?{facingMode:'user',width:{ideal:480}}:false})}catch(e){
+ try{try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC,video:video?{facingMode:'user',width:{ideal:320},frameRate:{ideal:15,max:20}}:false})}catch(e){
    if(!video)return toast(mediaErr(e,'microfone'));
    // câmera falhou: tenta entrar só com o microfone
    try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC})}catch(e2){return toast(mediaErr(e2,'microfone'))}
    video=false;setTimeout(()=>toast(mediaErr(e,'câmera')+' Você entrou só com voz.'),600)}
-  await cclock(room,u.id);
-  const others=live(await jget('call/'+room+'/p')).filter(([k])=>k!=u.id);
+  CLOCKED||await cclock(room,u.id);
+  const[pp]=await Promise.all([jget('call/'+room+'/p'),jsend('DELETE','call/'+room+'/s/'+u.id),jsend('DELETE','call/'+room+'/no')]);const others=live(pp).filter(([k])=>k!=u.id);
   if(others.length>=CMX){stream.getTracks().forEach(t=>t.stop());return toast('A call está cheia ('+CMX+' pessoas).')}
   C=CAL={room,fid,me:u.id,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),stream,video,peers:{},had:0,start:Date.now(),busy:0,ans:!!answering,mini:!!mini};
-  await jsend('DELETE','call/'+room+'/s/'+u.id);await jsend('DELETE','call/'+room+'/no');await beat(C);
-  if(fid&&!answering&&!others.length)await jsend('PUT','ring/'+fid,{from:String(u.id),video:!!video,at:{'.sv':'timestamp'}});
-  callUI();C.iv=setInterval(callTick,1500);callTick()
+  await Promise.all([beat(C),(fid&&!answering&&!others.length)?jsend('PUT','ring/'+fid,{from:String(u.id),video:!!video,at:{'.sv':'timestamp'}}):0]);
+  callUI();C.iv=setInterval(callTick,500);callTick()
  }catch(e){stream&&stream.getTracks().forEach(t=>t.stop());CAL=null;toast('Não foi possível iniciar a call.')}finally{JOINING=0}}
 
 function callEnd(msg){const C=CAL;if(!C)return;CAL=null;vxStopRing();C.fid&&vxBlip('down');clearInterval(C.iv);clearInterval(C.lv);clearInterval(C.tm);C.ac&&C.ac.close().catch(()=>{});for(const id of Object.keys(C.peers))C.peers[id].pc.close();C.stream.getTracks().forEach(t=>t.stop());
@@ -633,30 +650,33 @@ function callEnd(msg){const C=CAL;if(!C)return;CAL=null;vxStopRing();C.fid&&vxBl
  if(C.fid&&!C.had)jsend('DELETE','ring/'+C.fid).catch(()=>{});
  const el=$('#call');el&&el.remove();msg&&toast(msg)}
 
+// áudio/vídeo leves: Opus ~24 kbps com FEC/DTX e vídeo limitado a ~250 kbps / 15 fps
+async function vxLow(pr){const d=await pr;try{const m=d.sdp.match(/a=rtpmap:(\d+) opus\/48000/);if(m)d.sdp=d.sdp.replace(new RegExp('(a=fmtp:'+m[1]+' )([^\\r\\n]*)'),(a,p,q)=>p+q.replace(/;?(maxaveragebitrate|usedtx|useinbandfec|stereo|cbr)=\d+/g,'')+';maxaveragebitrate=24000;useinbandfec=1;usedtx=1;stereo=0;cbr=0')}catch(e){}return{type:d.type,sdp:d.sdp}}
+function vxTune(pc){try{pc.getSenders().forEach(x=>{if(!x.track)return;const q=x.getParameters();if(!q.encodings||!q.encodings.length)q.encodings=[{}];if(x.track.kind=='video'){q.encodings[0].maxBitrate=250000;q.encodings[0].maxFramerate=15}else q.encodings[0].maxBitrate=32000;x.setParameters(q).catch(()=>{})})}catch(e){}}
 function peer(C,id,sid){const pc=new RTCPeerConnection(ICE),P_={pc,sid,at:Date.now()};C.peers[id]=P_;
  C.stream.getTracks().forEach(t=>pc.addTrack(t,C.stream));
  // quem liga só com voz também precisa receber o vídeo dos outros
  P_.ms=new MediaStream();pc.ontrack=e=>{P_.ms.addTrack(e.track);callTiles()};
- pc.onconnectionstatechange=()=>{if(CAL===C)callTiles()};return P_}
+ pc.onconnectionstatechange=()=>{if(CAL===C){if(pc.connectionState=='connected')vxTune(pc);callTiles()}};return P_}
 function drop(C,id){const p=C.peers[id];if(p){p.pc.close();delete C.peers[id]}}
-const iceDone=pc=>new Promise(ok=>{if(pc.iceGatheringState=='complete')return ok();const t=setTimeout(ok,3000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);ok()}})});
+const iceDone=pc=>new Promise(ok=>{if(pc.iceGatheringState=='complete')return ok();let f=0,t2;const end=()=>{if(f)return;f=1;clearTimeout(t);clearTimeout(t2);ok()},t=setTimeout(end,1500);pc.addEventListener('icecandidate',e=>{if(!e.candidate)return end();if(!t2&&/ typ (srflx|relay) /.test(e.candidate.candidate))t2=setTimeout(end,350)});pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete')end()})});
 async function signal(C,to,pc,toSid){await iceDone(pc);if(CAL!==C)return;await jsend('POST','call/'+C.room+'/s/'+to,{from:String(C.me),sid:C.sid,to:toSid,type:pc.localDescription.type,sdp:pc.localDescription.sdp})}
 
-async function callTick(){const C=CAL;if(!C||C.busy)return;const u=cur();if(!u||u.id!=C.me)return callEnd();if(C.room=='adm'&&!isAdm(u))return callEnd('Só a administração pode usar essa call.');
+async function callTick(){const C=CAL;if(!C||C.busy)return;{const ps=Object.values(C.peers);if(ps.length&&ps.every(p=>p.pc.connectionState=='connected')&&(C.k=(C.k||0)+1)%3)return}const u=cur();if(!u||u.id!=C.me)return callEnd();if(C.room=='adm'&&!isAdm(u))return callEnd('Só a administração pode usar essa call.');
  if(C.fid){const f=rel(C.me,C.fid);if(!f||f.s!='ok')return callEnd('Call encerrada.')}
- C.busy=1;try{await beat(C);const[dp,ds,dn]=await Promise.all([jget('call/'+C.room+'/p'),jget('call/'+C.room+'/s/'+C.me),jget('call/'+C.room+'/no')]),d={p:dp,s:{[C.me]:ds},no:dn};if(CAL!==C){jsend('DELETE','call/'+C.room+'/p/'+C.me).catch(()=>{});return}
+ C.busy=1;try{if(Date.now()-(C.lb||0)>3000){C.lb=Date.now();beat(C).catch(()=>{})}const[dp,ds,dn]=await Promise.all([jget('call/'+C.room+'/p'),jget('call/'+C.room+'/s/'+C.me),jget('call/'+C.room+'/no')]),d={p:dp,s:{[C.me]:ds},no:dn};if(CAL!==C){jsend('DELETE','call/'+C.room+'/p/'+C.me).catch(()=>{});return}
   const on={};for(const[k,v]of live(d.p))if(k!=C.me&&(!C.fid||k==C.fid)&&(C.room!='adm'||isAdm(DB.u.find(y=>y.id==k))))on[k]=v.sid;
   for(const id of Object.keys(C.peers))if(on[id]!==C.peers[id].sid)drop(C,id);
   // sinais recebidos
-  for(const[k,s]of Object.entries((d.s||{})[C.me]||{})){await jsend('DELETE','call/'+C.room+'/s/'+C.me+'/'+k);
+  C.sg=C.sg||{};for(const[k,s]of Object.entries((d.s||{})[C.me]||{})){if(C.sg[k])continue;C.sg[k]=1;jsend('DELETE','call/'+C.room+'/s/'+C.me+'/'+k).catch(()=>{});
    if(!s||s.to!=C.sid||on[s.from]!==s.sid)continue;
    if(s.type=='offer'){drop(C,s.from);const p=peer(C,s.from,s.sid);await p.pc.setRemoteDescription({type:'offer',sdp:s.sdp});
     // se eu não tenho câmera, ainda assim recebo a do outro
-    await p.pc.setLocalDescription(await p.pc.createAnswer());await signal(C,s.from,p.pc,s.sid)}
+    await p.pc.setLocalDescription(await vxLow(p.pc.createAnswer()));await signal(C,s.from,p.pc,s.sid)}
    else{const p=C.peers[s.from];if(p&&p.pc.signalingState=='have-local-offer')await p.pc.setRemoteDescription({type:'answer',sdp:s.sdp})}}
   // quem tem o menor código faz a oferta
-  for(const[id,sid]of Object.entries(on)){let p=C.peers[id];if(p&&(p.pc.connectionState=='failed'||(p.pc.connectionState!='connected'&&Date.now()-p.at>20000))&&C.sid<sid){drop(C,id);p=null}
-   if(!p&&C.sid<sid){p=peer(C,id,sid);if(!C.video)p.pc.addTransceiver('video',{direction:'recvonly'});await p.pc.setLocalDescription(await p.pc.createOffer());await signal(C,id,p.pc,sid)}}
+  for(const[id,sid]of Object.entries(on)){let p=C.peers[id];if(p&&(p.pc.connectionState=='failed'||(p.pc.connectionState!='connected'&&Date.now()-p.at>12000))&&C.sid<sid){drop(C,id);p=null}
+   if(!p&&C.sid<sid){p=peer(C,id,sid);if(!C.video)p.pc.addTransceiver('video',{direction:'recvonly'});await p.pc.setLocalDescription(await vxLow(p.pc.createOffer()));await signal(C,id,p.pc,sid)}}
   if(Object.keys(on).length)C.had=1;
   if(C.fid){if(d.no==C.fid)return callEnd(uname(C.fid)+' recusou a call.');
    if(C.had&&!on[C.fid])return callEnd('Call encerrada.');
@@ -684,7 +704,7 @@ function callUI(){const C=CAL,el=document.createElement('div');el.id='call';
 
 async function camSwitch(C){if(C.sw)return;const old=C.stream.getVideoTracks()[0];if(!old)return;C.sw=1;
  const face=C.face=='environment'?'user':'environment';
- const get=f=>navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:480}}}).then(s=>s.getVideoTracks()[0]);
+ const get=f=>navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:320},frameRate:{ideal:15,max:20}}}).then(s=>s.getVideoTracks()[0]);
  let nt;old.stop();try{nt=await get(face);C.face=face}catch(e){toast('Não foi possível virar a câmera.');try{nt=await get(C.face||'user')}catch(x){}}
  if(nt){if(CAL!==C){nt.stop();return}nt.enabled=old.enabled;
   for(const p of Object.values(C.peers))for(const t of p.pc.getTransceivers())if(t.sender.track===old)t.sender.replaceTrack(nt).catch(()=>{});
@@ -728,19 +748,19 @@ async function ringTick(){const u=cur();if(!FBU||!u){ringClose();return}if(RGB)r
   // aviso de call aberta no chat que está na tela
   const info=$('#clinfo');if(info&&CH.room&&(CH.room!='adm'||isAdm(u))){const n=live(await jget('call/'+CH.room+'/p')).length;info.textContent=n&&!(CAL&&CAL.room==CH.room)?'🟢 '+n+' em call. Toque em 📞 ou 📹 para entrar.':''}
  }catch(e){}finally{RGB=0}}
-setInterval(ringTick,2000);
+setInterval(ringTick,1200);
 addEventListener('pagehide',()=>callEnd());
 </script>
 <!-- PWA: registro do service worker + bloqueio SOMENTE ONLINE -->
-<div id="vx-off" style="position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;display:none;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;font-family:system-ui,Segoe UI,Roboto,sans-serif"><div style="font-size:clamp(40px,10vw,80px);font-weight:900;letter-spacing:.12em">VØRTEX</div><div style="font-size:22px;font-weight:700">Sem conexão com a internet</div><div style="color:#8c8c8c;max-width:420px">O VØRTEX só funciona online. Conecte-se e ele volta sozinho.</div></div>
+<div id="vx-off" role="status" style="position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#b00020;color:#fff;display:none;justify-content:center;align-items:center;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));font:600 13px system-ui,Segoe UI,Roboto,sans-serif">⚠️ Sem conexão ou internet lenta. Reconectando…</div>
 <script>
 (function(){
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
   var URLFB='https://vortex-a988b-default-rtdb.firebaseio.com/.json?shallow=true&limitToFirst=1',el=document.getElementById('vx-off'),bad=0;
-  function show(v){el.style.display=v?'grid':'none'}
+  function show(v){el.style.display=v?'flex':'none'}
   function chk(){
     if(!navigator.onLine){show(1);return}
-    var c=new AbortController(),t=setTimeout(function(){c.abort()},5000);
+    var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);
     fetch(URLFB,{cache:'no-store',signal:c.signal}).then(function(){bad=0;show(0)}).catch(function(){if(++bad>=2)show(1)}).finally(function(){clearTimeout(t)});
   }
   addEventListener('offline',function(){show(1)});
