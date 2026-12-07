@@ -169,6 +169,17 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .tl{position:relative;padding-left:22px}.tl::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:#ffffff22}.tli{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}.tli::before{content:'';position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff}
 .ep h2{font-size:26px}.ep label{display:block;font-size:13px;font-weight:600;color:var(--m);margin-top:6px}
 @media(max-width:760px){.pbody{padding:0 20px 22px}.pcov{height:96px}}
+
+#ring.hu{inset:max(10px,env(safe-area-inset-top)) auto auto 50%;transform:translateX(-50%);width:min(470px,calc(100vw - 20px));flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:24px;background:#0d1613f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #25d36699;box-shadow:0 18px 50px #000d,0 0 0 1px #0008;text-align:left;z-index:60;animation:vxdrop .4s cubic-bezier(.2,1.2,.3,1)}
+#ring.hu .who{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+#ring.hu .who b{display:block;font-size:17px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ring.hu .who small{color:#9fe3bd;font-size:13px}
+#ring.hu .clc{gap:10px;margin:0;padding:0}
+#ring.hu .cbt i{width:52px;height:52px;font-size:21px;background:#25d366}
+#ring.hu .cbt.end i{background:#ea3943}
+#ring.hu .cbt span{font-size:11px;color:#cfe}
+@keyframes vxdrop{from{opacity:0;transform:translate(-50%,-140%)}}
+@media(prefers-reduced-motion:reduce){#ring.hu{animation:none}}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -415,11 +426,11 @@ const vxCan=()=>'Notification' in window&&'serviceWorker' in navigator;
 const vxFocus=()=>document.visibilityState=='visible'&&document.hasFocus();
 async function vxNotify(title,body,o){o=o||{};
  try{if(!vxCan()||Notification.permission!='granted')return;
-  const opt={body:body,icon:'vx-192.png',badge:'badge-96.png',tag:o.tag,renotify:!!o.tag,vibrate:o.vibrate||[200,100,200],requireInteraction:!!o.sticky,silent:false,data:{hash:o.hash||''}};
+  const opt={body:body,icon:'vx-192.png',badge:'badge-96.png',tag:o.tag,renotify:!!o.tag,vibrate:o.vibrate||[200,100,200],requireInteraction:!!o.sticky,actions:o.actions,silent:false,data:{hash:o.hash||''}};
   const reg=await navigator.serviceWorker.getRegistration();
   if(reg)await reg.showNotification(title,opt);else new Notification(title,opt)}catch(e){}}
 async function vxCloseN(tag){try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;(await reg.getNotifications({tag:tag})).forEach(n=>n.close())}catch(e){}}
-navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const h=e.data&&e.data.hash;if(typeof h=='string'){h?location.hash=h:go(1)}});
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.call){const a=window.vxRA;a&&a[d.call]&&a[d.call](true);return}if(typeof d.hash=='string'){d.hash?location.hash=d.hash:go(1)}});
 async function vxAsk(){if(!vxCan())return toast('Este navegador não suporta avisos.');
  try{const r=await Notification.requestPermission();if(r=='granted'){toast('Avisos ativados!');vxNotify('VØRTEX','Avisos funcionando! 🎉',{tag:'test',hash:'#app'})}else if(r=='denied')toast('Avisos bloqueados. Libere nas configurações do navegador.')}catch(e){}
  const b=$('#vxnb');b&&b.remove();if(location.hash=='#app')go(1)}
@@ -455,6 +466,27 @@ async function vxWatch(){const u=cur();if(!u||!FBU||VXB||!vxCan()||Notification.
   }
  }finally{VXB=0}}
 setInterval(vxWatch,7000);
+
+// ===== SOM DE CHAMADA (toque + "chamando") =====
+const VXR={ac:null,iv:null,kind:null,master:null,cyc:null};
+function vxAC(){try{if(!VXR.ac)VXR.ac=new(window.AudioContext||window.webkitAudioContext)();if(VXR.ac.state!='running')VXR.ac.resume().catch(()=>{});return VXR.ac}catch(e){return null}}
+function vxUnlock(){const a=vxAC();if(a&&a.state=='running'&&VXR.kind&&VXR.cyc)VXR.cyc()}
+['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,vxUnlock,{passive:true}));
+const vxMuted=()=>{try{return typeof mu!='undefined'&&mu}catch(e){return false}};
+function vxBell(f,t,g,dst){const a=VXR.ac;[[f,g],[f*2,g*.35]].forEach(([fr,gg])=>{const o=a.createOscillator(),n=a.createGain();o.type='sine';o.frequency.value=fr;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(gg,t+.008);n.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(n);n.connect(dst);o.start(t);o.stop(t+.6)})}
+function vxBeep(f,t,d,g,dst){const a=VXR.ac,o=a.createOscillator(),n=a.createGain();o.type='sine';o.frequency.value=f;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g,t+.03);n.gain.setValueAtTime(g,t+d-.05);n.gain.linearRampToValueAtTime(0,t+d);o.connect(n);n.connect(dst);o.start(t);o.stop(t+d+.05)}
+function vxStopRing(kind){if(kind&&VXR.kind!=kind)return;clearInterval(VXR.iv);VXR.iv=null;VXR.kind=null;VXR.cyc=null;const m=VXR.master;VXR.master=null;if(m&&VXR.ac){try{m.gain.cancelScheduledValues(VXR.ac.currentTime);m.gain.setValueAtTime(0,VXR.ac.currentTime);setTimeout(()=>{try{m.disconnect()}catch(e){}},80)}catch(e){}}}
+function vxRing(kind){ // 'in' = toque de quem recebe | 'out' = "chamando" de quem liga
+ if(VXR.kind==kind)return;vxStopRing();if(!kind||vxMuted())return;const a=vxAC();if(!a)return;
+ VXR.kind=kind;VXR.master=a.createGain();VXR.master.gain.value=1;VXR.master.connect(a.destination);
+ const cyc=()=>{const a=VXR.ac;if(!a||a.state!='running'||!VXR.master||VXR.kind!=kind)return;const t=a.currentTime+.05,m=VXR.master;
+  if(kind=='in'){[[0,1046.5],[.2,1318.5],[.4,1568],[.6,1318.5],[1.2,1046.5],[1.4,1318.5],[1.6,1568],[1.8,1318.5]].forEach(([d,f])=>vxBell(f,t+d,.22,m))}
+  else{vxBeep(425,t,1,.16,m)}};
+ VXR.cyc=cyc;cyc();VXR.iv=setInterval(cyc,kind=='in'?3300:4000)}
+function vxBlip(kind){if(vxMuted())return;const a=vxAC();if(!a||a.state!='running')return;const t=a.currentTime+.02;
+ if(kind=='up'){vxBeep(880,t,.1,.14,a.destination);vxBeep(1175,t+.12,.14,.14,a.destination)}
+ else{vxBeep(660,t,.12,.14,a.destination);vxBeep(440,t+.15,.18,.14,a.destination)}}
+window.vxRA=null;
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==sessionStorage.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
@@ -509,7 +541,7 @@ const beat=C=>jsend('PUT','call/'+C.room+'/p/'+C.me,{sid:C.sid,t:{'.sv':'timesta
 
 const mediaErr=(e,d)=>({NotAllowedError:'O acesso a '+d+' está bloqueado no navegador ou no sistema.',NotFoundError:'Nenhum dispositivo de '+d+' foi encontrado.',NotReadableError:'Não deu para abrir: '+d+'. Feche outros programas que estejam usando.'}[e&&e.name]||'Erro ao abrir '+d+' ('+((e&&e.name)||'desconhecido')+').');
 const MIC={echoCancellation:true,noiseSuppression:true,autoGainControl:true,voiceIsolation:true,channelCount:1};
-async function callStart(room,fid,video,answering){const u=cur();if(!u||JOINING)return;if(CAL)return toast('Você já está em uma call.');if(room=='adm'&&!isAdm(u))return toast('Só a administração pode usar essa call.');
+async function callStart(room,fid,video,answering,mini){const u=cur();if(!u||JOINING)return;if(CAL)return toast('Você já está em uma call.');if(room=='adm'&&!isAdm(u))return toast('Só a administração pode usar essa call.');
  if(!FBU||!navigator.mediaDevices||!window.RTCPeerConnection)return toast('Seu navegador não permite call aqui. Use o site com https.');
  JOINING=1;let stream,C;
  try{try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC,video:video?{facingMode:'user',width:{ideal:480}}:false})}catch(e){
@@ -520,13 +552,13 @@ async function callStart(room,fid,video,answering){const u=cur();if(!u||JOINING)
   await cclock(room,u.id);
   const others=live(await jget('call/'+room+'/p')).filter(([k])=>k!=u.id);
   if(others.length>=CMX){stream.getTracks().forEach(t=>t.stop());return toast('A call está cheia ('+CMX+' pessoas).')}
-  C=CAL={room,fid,me:u.id,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),stream,video,peers:{},had:0,start:Date.now(),busy:0};
+  C=CAL={room,fid,me:u.id,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),stream,video,peers:{},had:0,start:Date.now(),busy:0,ans:!!answering,mini:!!mini};
   await jsend('DELETE','call/'+room+'/s/'+u.id);await jsend('DELETE','call/'+room+'/no');await beat(C);
   if(fid&&!answering&&!others.length)await jsend('PUT','ring/'+fid,{from:String(u.id),video:!!video,at:{'.sv':'timestamp'}});
   callUI();C.iv=setInterval(callTick,1500);callTick()
  }catch(e){stream&&stream.getTracks().forEach(t=>t.stop());CAL=null;toast('Não foi possível iniciar a call.')}finally{JOINING=0}}
 
-function callEnd(msg){const C=CAL;if(!C)return;CAL=null;clearInterval(C.iv);clearInterval(C.lv);clearInterval(C.tm);C.ac&&C.ac.close().catch(()=>{});for(const id of Object.keys(C.peers))C.peers[id].pc.close();C.stream.getTracks().forEach(t=>t.stop());
+function callEnd(msg){const C=CAL;if(!C)return;CAL=null;vxStopRing();C.fid&&vxBlip('down');clearInterval(C.iv);clearInterval(C.lv);clearInterval(C.tm);C.ac&&C.ac.close().catch(()=>{});for(const id of Object.keys(C.peers))C.peers[id].pc.close();C.stream.getTracks().forEach(t=>t.stop());
  jsend('DELETE','call/'+C.room+'/p/'+C.me).catch(()=>{});jsend('DELETE','call/'+C.room+'/s/'+C.me).catch(()=>{});
  if(C.fid&&!C.had)jsend('DELETE','ring/'+C.fid).catch(()=>{});
  const el=$('#call');el&&el.remove();msg&&toast(msg)}
@@ -567,7 +599,7 @@ function callUI(){const C=CAL,el=document.createElement('div');el.id='call';
  el.innerHTML=`<div class="clh"><button type="button" id="clmin" aria-label="Minimizar call">⌄</button><div class="cli"><b></b><span></span></div></div><div class="clg"></div><div class="clc">${btn('clm','🎤','Mutar')}${C.video?btn('clv','📷','Câmera')+btn('clsw','🔄','Virar'):''}${btn('clx','📞','Sair','end')}</div>`;
  document.body.appendChild(el);el.querySelector('.cli b').textContent=C.fid?uname(C.fid):C.room=='adm'?'Call da Administração':'Chat Global';
  const min=v=>el.classList.toggle('min',v);
- $('#clmin').onclick=e=>{e.stopPropagation();min(true)};el.onclick=()=>el.classList.contains('min')&&min(false);
+ $('#clmin').onclick=e=>{e.stopPropagation();min(true)};el.onclick=()=>el.classList.contains('min')&&min(false);C.mini&&min(true);
  $('#clx').onclick=e=>{e.stopPropagation();callEnd()};
  const flip=(b,off,ico,txt)=>{b.classList.toggle('off',off);b.querySelector('i').textContent=ico;b.querySelector('span').textContent=txt;b.setAttribute('aria-label',txt)};
  $('#clm').onclick=e=>{e.stopPropagation();const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;flip($('#clm'),!t.enabled,t.enabled?'🎤':'🔇',t.enabled?'Mutar':'Mutado');callTiles()};
@@ -590,7 +622,8 @@ async function camSwitch(C){if(C.sw)return;const old=C.stream.getVideoTracks()[0
  C.sw=0}
 
 function callStatus(){const C=CAL,el=$('#call .cli span');if(!C||!el)return;const ps=Object.values(C.peers),on=ps.some(p=>p.pc.connectionState=='connected');
- if(on&&!C.t0)C.t0=Date.now();
+ (C.fid&&!C.ans&&!C.had&&!ps.length)?vxRing('out'):vxStopRing('out');
+ if(on&&!C.t0){C.t0=Date.now();vxBlip('up')}
  const s=C.t0?Math.floor((Date.now()-C.t0)/1000):0,tm=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  el.textContent=ps.length?(on?tm+(C.fid?'':' • '+(ps.length+1)+' na call'):'Conectando...'):C.fid?'Chamando...':'Esperando alguém entrar...';
  $('#call').classList.toggle('waiting',!ps.length)}
@@ -608,17 +641,20 @@ function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[S
   el.querySelector('small').textContent=(mine?'Você':uname(id))+(mt?' 🔇':'')+(!mine&&p.pc.connectionState!='connected'?' (conectando...)':'')}
  g.dataset.n=ids.length;callStatus()}
 
-function ringClose(){const had=RG;RG=null;const el=$('#ring');el&&el.remove();had&&vxCloseN('call')}
+function ringClose(){const had=RG;RG=null;window.vxRA=null;const el=$('#ring');el&&el.remove();vxStopRing('in');if(had){vxCloseN('call');if(!had.h&&cur()){const m=uname(had.from)+' ligou para você';vxFocus()?toast('📵 Chamada perdida de '+uname(had.from)):vxNotify('📵 Chamada perdida',m,{tag:'missed',hash:'#chat/'+had.from})}}}
 async function ringTick(){const u=cur();if(!FBU||!u){ringClose();return}if(RGB)return;RGB=1;
  try{if(!CLOCKED){await cclock('g',u.id);CLOCKED=1}
   const r=await jget('ring/'+u.id),f=r&&rel(u.id,r.from),ok=r&&f&&f.s=='ok'&&cnow()-r.at<40000&&!CAL&&!JOINING;
   if(!ok)ringClose();
-  else if(!RG||RG.at!=r.at){ringClose();RG=r;const el=document.createElement('div');el.id='ring';const x=DB.u.find(y=>y.id==r.from);el.innerHTML=`${x?av(x,120):''}<h2></h2><p>${r.video?'Chamada de vídeo':'Chamada de voz'} recebida</p><div class="clc"><button type="button" class="cbt end" id="rgn"><i>📞</i><span>Recusar</span></button><button type="button" class="cbt" id="rga"><i>${r.video?'📹':'📞'}</i><span>Atender</span></button></div>`;document.body.appendChild(el);
-   el.querySelector('h2').textContent=uname(r.from);if(!vxFocus())vxNotify('📞 '+uname(r.from),r.video?'Chamada de vídeo recebida':'Chamada de voz recebida',{tag:'call',sticky:true,vibrate:[500,250,500,250,500,250,500],hash:''});
+  else if(!RG||RG.at!=r.at){ringClose();RG=r;const el=document.createElement('div');el.id='ring';el.className='hu';el.setAttribute('role','alertdialog');const x=DB.u.find(y=>y.id==r.from);
+   el.innerHTML=`<div class="who">${x?av(x,52):''}<div style="min-width:0"><b></b><small>${r.video?'📹 Chamada de vídeo':'📞 Chamada de voz'} • tocando...</small></div></div><div class="clc"><button type="button" class="cbt end" id="rgn" aria-label="Recusar"><i>📞</i><span>Recusar</span></button><button type="button" class="cbt" id="rga" aria-label="Atender"><i>${r.video?'📹':'📞'}</i><span>Atender</span></button></div>`;document.body.appendChild(el);
+   el.querySelector('b').textContent=uname(r.from);
    const room=rk(u.id,r.from),done=()=>{ringClose();return jsend('DELETE','ring/'+u.id).catch(()=>{})};
-   $('#rga').onclick=()=>{done();callStart(room,r.from,r.video,true)};
-   $('#rgn').onclick=()=>{jsend('PUT','call/'+room+'/no',u.id).catch(()=>{});done()}}
-  if(RG){S.note();navigator.vibrate&&navigator.vibrate([300,150,300])}
+   const act={accept(full){if(r.h)return;r.h=1;done();callStart(room,r.from,r.video,true,!full)},decline(){if(r.h)return;r.h=1;jsend('PUT','call/'+room+'/no',u.id).catch(()=>{});done()}};
+   window.vxRA=act;$('#rga').onclick=()=>act.accept(false);$('#rgn').onclick=()=>act.decline();
+   vxRing('in');
+   if(!vxFocus())vxNotify('📞 '+uname(r.from),r.video?'Chamada de vídeo recebida':'Chamada de voz recebida',{tag:'call',sticky:true,vibrate:[500,250,500,250,500,250,500],hash:'',actions:[{action:'accept',title:'✅ Atender'},{action:'decline',title:'❌ Recusar'}]})}
+  if(RG){navigator.vibrate&&navigator.vibrate([400,200,400])}
   // aviso de call aberta no chat que está na tela
   const info=$('#clinfo');if(info&&CH.room&&(CH.room!='adm'||isAdm(u))){const n=live(await jget('call/'+CH.room+'/p')).length;info.textContent=n&&!(CAL&&CAL.room==CH.room)?'🟢 '+n+' em call. Toque em 📞 ou 📹 para entrar.':''}
  }catch(e){}finally{RGB=0}}
