@@ -210,6 +210,12 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .tl{position:relative;padding-left:22px}.tl::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:#ffffff22}.tli{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}.tli::before{content:'';position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff}
 .ep h2{font-size:26px}.ep label{display:block;font-size:13px;font-weight:600;color:var(--m);margin-top:6px}
 @media(max-width:760px){.pbody{padding:0 20px 22px}.pcov{height:96px}}
+/* ===== barras de rolagem ===== */
+html{color-scheme:dark}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:10px;border:2px solid transparent;background-clip:padding-box;transition:background .2s}
+::-webkit-scrollbar-thumb:hover{background:#7a7a7a;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:active{background:#fff;border:2px solid transparent;background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}}
 /* ===== emblemas compactos ===== */
 .bx{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:3px;border-radius:6px;font:400 12px/1 system-ui,sans-serif;vertical-align:middle;background:#ffffff12;border:1px solid #ffffff22;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
 .bx:hover,.bx:focus-visible{transform:translateY(-1px) scale(1.12);background:#ffffff26;border-color:#fff9;outline:0}.bx:active{transform:scale(.92)}
