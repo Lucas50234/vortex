@@ -948,7 +948,7 @@ async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await 
 </script>
 <script>
 // ===== CALL (voz e vídeo, WebRTC) =====
-const METERED_URL='https://openrelayproject.metered.ca/api/v1/turn/credentials',METERED_KEY='TiRnSEkZ8S-PzB6IgCYaqyUmIHE45PMFMBOuDUhiaXOg4_Vy';
+const METERED_URL='https://vortexx.metered.live/api/v1/turn/credentials',METERED_KEY='TiRnSEkZ8S-PzB6IgCYaqyUmIHE45PMFMBOuDUhiaXOg4_Vy';
 const STUN_S=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 const ICE={iceServers:STUN_S.slice(),iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;let ICE_AT=0;
 // busca as credenciais TURN do Metered (reserva quando a conexão direta falha, comum em 4G). Se falhar, segue só com STUN.
