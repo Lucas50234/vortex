@@ -948,11 +948,13 @@ async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await 
 </script>
 <script>
 // ===== CALL (voz e vídeo, WebRTC) =====
-const METERED_URL='https://vortexx.metered.live/api/v1/turn/credentials',METERED_KEY='TiRnSEkZ8S-PzB6IgCYaqyUmIHE45PMFMBOuDUhiaXOg4_Vy';
+const TU='7a35d1f6566fb5de47656f07',TP='/1O8UxFUWnR+v1V/';
+const TURN_S=[{urls:'stun:stun.relay.metered.ca:80'},{urls:'turn:global.relay.metered.ca:80',username:TU,credential:TP},{urls:'turn:global.relay.metered.ca:80?transport=tcp',username:TU,credential:TP},{urls:'turn:global.relay.metered.ca:443',username:TU,credential:TP},{urls:'turns:global.relay.metered.ca:443?transport=tcp',username:TU,credential:TP}];
 const STUN_S=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
-const ICE={iceServers:STUN_S.slice(),iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;let ICE_AT=0;
+const ICE={iceServers:STUN_S.concat(TURN_S),iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;let ICE_AT=1;
 // busca as credenciais TURN do Metered (reserva quando a conexão direta falha, comum em 4G). Se falhar, segue só com STUN.
-async function vxIce(){if(Date.now()-ICE_AT<3000000)return;if(!METERED_URL||!METERED_KEY)return;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch(METERED_URL+'?apiKey='+encodeURIComponent(METERED_KEY),{signal:c.signal});clearTimeout(t);if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){ICE.iceServers=STUN_S.concat(j);ICE_AT=Date.now()}}catch(e){}}
+let ICE_ERR='';
+async function vxIce(){}
 let CAL=null,RG=null,RGB=0,JOINING=0,CLOCKED=0;
 const jget=async p=>{const x=await fbf(FBU+'/'+p+'.json');if(!x.ok)throw 0;return x.json()};
 const jsend=async(m,p,b)=>{const x=await fbf(FBU+'/'+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b),keepalive:m=='DELETE'});if(!x.ok)throw 0};
@@ -1048,7 +1050,7 @@ function callStatus(){const C=CAL,el=$('#call .cli span');if(!C||!el)return;cons
  (C.fid&&!C.ans&&!C.had&&!ps.length)?vxRing('out'):vxStopRing('out');
  if(on&&!C.t0){C.t0=Date.now();vxBlip('up')}
  const s=C.t0?Math.floor((Date.now()-C.t0)/1000):0,tm=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
- el.textContent=ps.length?(on?tm+(C.fid?'':' • '+(ps.length+1)+' na call'):'Conectando...'+(ICE_AT?'':' (sem relay)')):C.fid?'Chamando...':'Esperando alguém entrar...';
+ el.textContent=ps.length?(on?tm+(C.fid?'':' • '+(ps.length+1)+' na call'):'Conectando...'+(ICE_AT?'':' (sem relay'+(ICE_ERR?': '+ICE_ERR:'')+')')):C.fid?'Chamando...':'Esperando alguém entrar...';
  $('#call').classList.toggle('waiting',!ps.length)}
 
 function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[String(C.me),...Object.keys(C.peers)];
