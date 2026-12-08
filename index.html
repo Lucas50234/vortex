@@ -948,9 +948,11 @@ async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await 
 </script>
 <script>
 // ===== CALL (voz e vídeo, WebRTC) =====
-// TURN público gratuito (reserva quando a conexão direta falha, comum em 4G). Para ficar estável, crie uma conta grátis em metered.ca ou Cloudflare e troque aqui.
-const TURN_USER='openrelayproject',TURN_PASS='openrelayproject';
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:80?transport=tcp','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:TURN_USER,credential:TURN_PASS}],iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;
+const METERED_URL='https://openrelayproject.metered.ca/api/v1/turn/credentials',METERED_KEY='TiRnSEkZ8S-PzB6IgCYaqyUmIHE45PMFMBOuDUhiaXOg4_Vy';
+const STUN_S=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+const ICE={iceServers:STUN_S.slice(),iceCandidatePoolSize:2,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'},CMX=6;let ICE_AT=0;
+// busca as credenciais TURN do Metered (reserva quando a conexão direta falha, comum em 4G). Se falhar, segue só com STUN.
+async function vxIce(){if(Date.now()-ICE_AT<3000000)return;if(!METERED_URL||!METERED_KEY)return;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch(METERED_URL+'?apiKey='+encodeURIComponent(METERED_KEY),{signal:c.signal});clearTimeout(t);if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){ICE.iceServers=STUN_S.concat(j);ICE_AT=Date.now()}}catch(e){}}
 let CAL=null,RG=null,RGB=0,JOINING=0,CLOCKED=0;
 const jget=async p=>{const x=await fbf(FBU+'/'+p+'.json');if(!x.ok)throw 0;return x.json()};
 const jsend=async(m,p,b)=>{const x=await fbf(FBU+'/'+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b),keepalive:m=='DELETE'});if(!x.ok)throw 0};
@@ -962,7 +964,7 @@ const mediaErr=(e,d)=>({NotAllowedError:'O acesso a '+d+' está bloqueado no nav
 const MIC={echoCancellation:true,noiseSuppression:true,autoGainControl:true,voiceIsolation:true,channelCount:1};
 async function callStart(room,fid,video,answering,mini){const u=cur();if(!u||JOINING)return;if(CAL)return toast('Você já está em uma call.');if(room=='adm'&&!isAdm(u))return toast('Só a administração pode usar essa call.');
  if(!FBU||!navigator.mediaDevices||!window.RTCPeerConnection)return toast('Seu navegador não permite call aqui. Use o site com https.');
- JOINING=1;let stream,C;
+ JOINING=1;let stream,C;await vxIce();
  try{try{stream=await navigator.mediaDevices.getUserMedia({audio:MIC,video:video?{facingMode:'user',width:{ideal:320},frameRate:{ideal:15,max:20}}:false})}catch(e){
    if(!video)return toast(mediaErr(e,'microfone'));
    // câmera falhou: tenta entrar só com o microfone
