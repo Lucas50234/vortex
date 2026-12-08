@@ -89,7 +89,7 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .clt.wait .av,#ring .av{animation:ping 1.6s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 #25d36699}100%{box-shadow:0 0 0 28px #25d36600}}
 .clc{display:flex;justify-content:center;gap:18px;padding:14px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .cbt{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:12px;cursor:pointer}.cbt i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:25px;background:#ffffff1f;transition:.2s}.cbt:hover i{transform:translateY(-3px)}.cbt:active i{transform:scale(.9)}.cbt.off i{background:#fff}.cbt.end i{background:#ea3943;rotate:135deg}
-#call.min{inset:10px 10px auto auto;width:min(340px,calc(100vw - 20px));flex-direction:row;align-items:center;border-radius:40px;border:1px solid #25d366;background:#0f201b;box-shadow:0 12px 40px #000;cursor:pointer;z-index:21}
+#call.min{inset:10px 10px auto auto;width:min(340px,calc(100vw - 20px));flex-direction:row;align-items:center;border-radius:40px;border:1px solid #25d366;background:#0f201b;box-shadow:0 12px 40px #000;cursor:grab;z-index:21;touch-action:none;user-select:none}#call.min:active{cursor:grabbing}
 #call.min .clh{flex:1;min-width:0;padding:8px 16px}#call.min #clmin,#call.min .cbt span,#call.min #clv,#call.min #clsw{display:none}#call.min .cli{margin:0;text-align:left}#call.min .cli b{font-size:14px}#call.min .cli span{font-size:12px}
 #call.min .clg{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;padding:0}#call.min .clc{padding:8px;gap:8px}#call.min .cbt i{width:40px;height:40px;font-size:18px}
 #ring{position:fixed;inset:0;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 30%,#17332c,#050807 70%);color:#fff;text-align:center;padding:24px;animation:cin .3s}
@@ -1023,8 +1023,17 @@ function callUI(){const C=CAL,el=document.createElement('div');el.id='call';
  const btn=(id,ico,txt,cls='')=>`<button type="button" class="cbt ${cls}" id="${id}" aria-label="${txt}"><i>${ico}</i><span>${txt}</span></button>`;
  el.innerHTML=`<div class="clh"><button type="button" id="clmin" aria-label="Minimizar call">⌄</button><div class="cli"><b></b><span></span></div></div><div class="clg"></div><div class="clc">${btn('clm','🎤','Mutar')}${C.video?btn('clv','📷','Câmera')+btn('clsw','🔄','Virar'):''}${btn('clx','📞','Sair','end')}</div>`;
  document.body.appendChild(el);el.querySelector('.cli b').textContent=C.fid?uname(C.fid):C.room=='adm'?'Call da Administração':'Chat Global';
- const min=v=>el.classList.toggle('min',v);
+ let POS=null;try{POS=JSON.parse(localStorage.getItem('vxcp')||'null')}catch(e){}
+const place=()=>{if(!POS)return;const w=el.offsetWidth||340,h=el.offsetHeight||56,x=Math.max(0,Math.min(innerWidth-w,POS.x)),y=Math.max(0,Math.min(innerHeight-h,POS.y));el.style.inset='auto';el.style.left=x+'px';el.style.top=y+'px'};
+const min=v=>{el.classList.toggle('min',v);if(v)place();else el.style.inset=el.style.left=el.style.top=el.style.right=el.style.bottom=''};
  $('#clmin').onclick=e=>{e.stopPropagation();min(true)};el.onclick=()=>el.classList.contains('min')&&min(false);C.mini&&min(true);
+// arrastar a barra minimizada: segure e mova; toque rapido abre a call
+{let d=null,mv=0;el.addEventListener('pointerdown',e=>{if(!el.classList.contains('min')||e.target.closest('button'))return;const r=el.getBoundingClientRect();d={ox:e.clientX-r.left,oy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};mv=0;try{el.setPointerCapture(e.pointerId)}catch(x){}});
+el.addEventListener('pointermove',e=>{if(!d)return;if(!mv&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<6)return;mv=1;POS={x:e.clientX-d.ox,y:e.clientY-d.oy};place()});
+const up=()=>{if(d&&mv){try{localStorage.setItem('vxcp',JSON.stringify(POS))}catch(x){}}d=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+el.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=0}},true)}
+const rsz=()=>{if(CAL!==C){removeEventListener('resize',rsz);return}el.classList.contains('min')&&place()};addEventListener('resize',rsz);
+
  $('#clx').onclick=e=>{e.stopPropagation();callEnd()};
  const flip=(b,off,ico,txt)=>{b.classList.toggle('off',off);b.querySelector('i').textContent=ico;b.querySelector('span').textContent=txt;b.setAttribute('aria-label',txt)};
  $('#clm').onclick=e=>{e.stopPropagation();const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;flip($('#clm'),!t.enabled,t.enabled?'🎤':'🔇',t.enabled?'Mutar':'Mutado');callTiles()};
