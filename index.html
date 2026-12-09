@@ -424,7 +424,7 @@ const RULES=[['1. REGRAS DAS PARTIDAS',['Não repetir Brawlers na mesma partida,
 const T0=()=>({daily:[{n:'Vitória tripla',d:'Vença 3 partidas hoje.',g:'3 vitórias',r:5},{n:'Cinco vitórias',d:'Consiga 5 vitórias hoje.',g:'5 vitórias',r:5},{n:'Variedade',d:'Jogue com 3 Brawlers diferentes.',g:'3 Brawlers',r:5},{n:'Em equipe',d:'Participe de partidas com membros do clã.',g:'1 partida com o clã',r:5},{n:'Em sequência',d:'Consiga uma sequência de vitórias.',g:'3 seguidas',r:5}],mega:[{n:'Dezena vitoriosa',d:'Vença 10 partidas hoje.',g:'10 vitórias',r:5},{n:'Invencível',d:'Consiga 5 vitórias consecutivas.',g:'5 seguidas',r:5},{n:'Confronto do clã',d:'Participe de confrontações com o clã.',g:'1 confronto',r:5},{n:'Estrategista',d:'Vença partidas com diferentes estratégias.',g:'3 estratégias',r:5}]});
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DB={u:[],h:[],m:[],l:[],p:[],t:T0()};DB.bd=DB.bd||[{id:-1,n:'Veterano',i:'🛡️'},{id:-2,n:'Campeão de evento',i:'🏆'},{id:-3,n:'MVP',i:'⭐'}];DB.fr=DB.fr||[];DB.r=DB.r||[];DB.cr=DB.cr||[];DB.sp=DB.sp||[];
-let NI=0;const sv=()=>{FBU&&push()},nid=()=>Date.now()*1000+((NI=(NI+1)%100)*10+Math.floor(Math.random()*10)),now=()=>new Date().toISOString(),day=()=>new Date().toLocaleDateString('sv'),fd=s=>new Date(s).toLocaleString('pt-BR');
+let NI=0;const sv=()=>{FBU&&push()},nid=()=>Date.now()*1000+((NI=(NI+1)%100)*10+Math.floor(Math.random()*10)),now=()=>new Date().toISOString(),day=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fd=s=>new Date(s).toLocaleString('pt-BR');
 const log=(by,a)=>{DB.l.unshift({id:nid(),at:now(),by,a});DB.l=DB.l.slice(0,500)};
 // Sessão persistente: guarda o login no localStorage (sobrevive a fechar o site/app)
 const SS=(()=>{try{localStorage.setItem('_vt','1');localStorage.removeItem('_vt');return localStorage}catch(e){return sessionStorage}})();
@@ -454,6 +454,8 @@ function spRep(by,uid,txt,ref){const x=DB.u.find(y=>String(y.id)==String(uid));D
 function spSync(ref,o,txt){const t=DB.sp.find(x=>x.rf&&x.rf.c==ref.c&&String(x.rf.id)==String(ref.id));if(!t)return;t.rm=txt;t.rb=o.nick||o.name;t.ra=now();t.s='respondida'}
 function expM(uid,d){const n=DB.m.length;DB.m=DB.m.filter(m=>!(String(m.uid)==String(uid)&&m.s=='PENDENTE'&&m.date!=d));return n-DB.m.length}
 function ensureM(){const u=cur();if(!u||u.role!='MEMBER'||!HT||Date.now()<NOEM)return;const d=day();let c=expM(u.id,d)?1:0;['daily','mega'].forEach(k=>{const T=DB.t[k];if(!T||!T.length||DB.m.some(m=>m.uid==u.id&&m.date==d&&m.k==k))return;const i=Math.floor(Math.random()*T.length),t=T[i];DB.m.push({id:nid(),uid:String(u.id),date:d,k,ti:String(i),n:t.n,d:t.d,g:t.g,r:t.r,s:'PENDENTE'});c=1});c&&sv()}
+// Limpa missões que o jogador não enxerga: pendentes de outros dias, repetidas ou de contas que não existem mais
+function fixM(){const o=cur();if(!o||!(o.role=='OWNER'||o.adm)||!HT||(FBU&&!SYNCED)||Date.now()<NOEM)return;const d=day(),ids=new Set(DB.u.map(x=>String(x.id))),gk=m=>m.uid+'|'+m.date+'|'+m.k,done=new Set(),top={};DB.m.forEach(m=>{if(m.s!='PENDENTE')done.add(gk(m));else if(!(gk(m) in top)||m.id>top[gk(m)])top[gk(m)]=m.id});const L=DB.m.filter(m=>m.s!='PENDENTE'||(ids.has(String(m.uid))&&m.date==d&&!done.has(gk(m))&&m.id==top[gk(m)]));if(L.length!=DB.m.length){DB.m=L;sv()}}
 const AM=f=>async(...a)=>{try{const o=cur();if(!o||!(o.role=='OWNER'||o.adm))throw new Error('Acesso negado.');await f(o,...a);sv();go(1);toast('Ação concluída.')}catch(e){toast(e.message);go(1)}};
 const dlg=o=>new Promise(res=>{
  const old=$('#md');old&&old.remove();const m=document.createElement('div');m.id='md';const F=o.f||[];
@@ -1098,7 +1100,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(PRIV[p]&&!u){location.hash='#login';return}
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
- ensureM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
+ ensureM();fixM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
  $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento'],['sup','Suporte'+suNb()]];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
