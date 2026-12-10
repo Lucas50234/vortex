@@ -452,6 +452,36 @@ html{color-scheme:dark}
 .ev-c img,.ev-c video{width:100%;max-height:52vh;object-fit:contain;border-radius:10px;background:#000;display:block}
 .ev-c img{cursor:zoom-in}.ev-c img.big{max-height:none;cursor:zoom-out}.ev-c audio{width:100%}
 @media(max-width:600px){.ev-add{width:100%}.ev-chip .btn{width:100%}}
+
+/* ===== admin v6: menu sem arrastar + avatares sem borda branca ===== */
+/* avatares: sem aro branco no painel (anel bem suave no lugar) */
+.ad .av,.ad img.av{border:0!important;box-shadow:0 0 0 1px #ffffff1a}
+.ad .mr .av,.ad .who .av,.ad .who2 .av,.ad .qb .av,.ad .qc .av{border:0!important}
+.ad .mfc .av,.ad .mb .av,.ad .rk .av{border:0!important}
+/* desktop: menu lateral cabe na tela, sem rolagem interna */
+@media(min-width:761px){
+.ad .sb{max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:none}.ad .sb::-webkit-scrollbar{display:none}
+}
+/* celular: em vez de uma faixa que precisa arrastar, vira grade com todas as abas visíveis */
+@media(max-width:760px){
+.ad .sb{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:8px;border-radius:14px}
+.ad .sb h4{display:none}
+.ad .sb a{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;text-align:center;white-space:normal;font-size:11px;line-height:1.15;border:1px solid var(--b);border-radius:10px}
+.ad .sb a .sbl{flex-direction:column;gap:4px;align-items:center}
+.ad .sb a .sbl .ic{width:19px;height:19px;opacity:.9}
+.ad .sb a.on{border-color:#fff}
+.ad .sb a .nb{position:absolute;top:3px;right:3px;min-width:16px;padding:0 4px;font-size:10px;line-height:16px}
+.ad .ah{margin-bottom:12px;padding-bottom:10px}
+.ad .ah p{display:none}
+.ad .ah h2{font-size:20px}
+.ad .ahi{width:36px;height:36px;border-radius:10px}
+/* lista de membros: ações em linha única, sem quebrar em várias linhas */
+.mr{padding:9px 10px}
+.mx{order:6;width:100%;flex-wrap:nowrap;overflow:visible;justify-content:space-between;gap:4px;padding-top:6px;border-top:1px solid var(--b)}
+.mx .ib2{flex:1;width:auto;height:34px}
+.mx .sepv{display:none}
+.mpt{width:auto;min-width:44px}
+}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
