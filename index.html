@@ -147,6 +147,46 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .stg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
 .sec{display:flex;align-items:center;gap:10px}.sec .ic{opacity:.6}
 @media(max-width:760px){.ah{gap:12px}.ahi{width:46px;height:46px}.mra{align-items:flex-start}}
+
+/* ===== admin v3: compacto + membros por pontuação ===== */
+.ad:not(.bd){grid-template-columns:208px 1fr;gap:20px}
+.ad .sb{padding:10px;top:76px;border-radius:16px}.ad .sb h4{margin:12px 8px 4px}
+.ad .sb a{padding:7px 10px;font-size:13.5px;border-radius:9px}.sbl{gap:9px}
+.ah{padding-bottom:12px;margin-bottom:16px;gap:12px}.ahi{width:42px;height:42px;border-radius:12px}.ah h2{font-size:24px}.ah p{margin-top:2px;font-size:13px}
+.ad .c{padding:14px;border-radius:12px}.ad .c.emp{padding:30px}.ad .c.tpa{padding:14px}
+.ad .g{gap:10px}.ad .g.gm{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.ti{width:38px;height:38px;border-radius:11px}
+.ad .c.sc{padding:12px 14px;gap:11px}.ad .sc .big,.ad section .g .c .big{font-size:26px}
+.ad .c.qa{padding:11px 14px;gap:11px}.qa b{font-size:19px}
+.ad .sec{margin:22px 0 10px;font-size:16px}.ad .ch{margin-bottom:8px;font-size:15px}
+.rk{padding:6px}.tli{padding-bottom:11px}
+.ad .rp{gap:10px}.ad .rl{gap:10px}
+.ad .mb{gap:10px}
+/* membros */
+.msum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ms{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--b);border-radius:11px;background:rgba(14,14,14,.78);font-size:13px;color:var(--m)}
+.ms b{color:#fff;font-size:16px;font-weight:800}.ms .ic{opacity:.7}
+.mtb{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}.mtb select{margin:0 0 10px;padding:9px 10px;font-size:14px}
+.mtb .sbx input{margin-bottom:10px;padding-top:9px;padding-bottom:9px}.mtb .sbx .ic{margin-top:-5px}
+.ad .c.mlist{padding:2px 0;overflow:hidden}
+.mr{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--b);transition:background .15s}
+.mr:last-child{border-bottom:0}.mr:hover{background:#ffffff09}.mr.ban{opacity:.55}
+.mp{width:28px;height:28px;border-radius:8px;background:#ffffff14;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.mp.p1{background:#fff;color:#000}.mp.p2{background:#c4c4c4;color:#000}.mp.p3{background:#808080;color:#000}
+.mr .av{border-width:1px;flex:none}
+.mn{flex:1;min-width:0}.mn b{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.25}
+.mn b>a,.mn b>span.nn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn small{display:flex;align-items:center;gap:6px;color:var(--m);font-size:12px;line-height:1.3}
+.mtg{font-size:10px;font-weight:800;letter-spacing:.06em;padding:0 6px;border:1px solid #fff5;border-radius:6px;color:#ddd;flex:none}
+.mc{width:178px;flex:none}.mc select{margin:0;padding:5px 8px;font-size:13px;border-radius:8px}.mc span{font-size:13px;color:#ddd}
+.mpt{width:60px;text-align:right;flex:none}.mpt b{display:block;font-size:19px;line-height:1;font-weight:800}.mpt small{color:var(--m);font-size:11px}
+.mx{display:flex;gap:4px;flex:none}
+.ib2{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:none;border:1px solid #3a3a3a;color:#fff;cursor:pointer;padding:0;transition:.15s}
+.ib2:hover{background:#fff;color:#000;border-color:#fff}.ib2.pri{background:#fff;color:#000;border-color:#fff}.ib2.pri:hover{background:#ccc}
+.ib2.dg:hover{background:#fff;color:#000}.ib2.on{background:#ffffff22;border-color:#fff8}
+.mx .sepv{width:1px;background:var(--b);margin:3px 2px}
+@media(max-width:860px){.ad:not(.bd){grid-template-columns:1fr}.mc{width:150px}}
+@media(max-width:700px){.mr{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}.mn{flex:1 1 150px}.mc{flex:1;width:auto;order:5}.mpt{order:4}.mx{order:6;width:100%;flex-wrap:wrap}}
 /* ===== aviso do dono ===== */
 .bd.ad{display:inline-flex;grid-template-columns:none}.ad section>.g{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 #an{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 5vw;background:#fff;color:#000;animation:in .5s}
@@ -563,6 +603,19 @@ return`<h3 class="sec" style="margin-top:0">${ico('wrench',18)}Manutenção</h3>
 <h3 class="sec">${ico('image',18)}Ícone do site</h3><div class="c row" style="gap:18px"><div style="width:96px;height:96px;display:grid;place-items:center;background:#000;border-radius:14px;border:1px solid var(--b);overflow:hidden">${ok?`<img src="${DB.cfg.icon}" style="max-width:100%;max-height:100%">`:ico('image',30)}</div><div style="flex:1;min-width:200px"><p class="m">Aparece no lugar do símbolo 3D da página inicial. Use PNG (de preferência com fundo transparente) ou JPG.</p><br><input id="icf" type="file" accept="image/png,image/jpeg" hidden onchange="icp(this)"><div class="row" style="gap:6px">${ib('plus','Enviar ícone',"$('#icf').click()")}${ib('x','Usar padrão',"ad.ico('')",1)}</div></div></div>
 <h3 class="sec">${ico('layers',18)}Hierarquia</h3><div class="g">${CL.map((c,i)=>{const n=DB.u.filter(u=>u.role=='MEMBER'&&u.cls==i).length;return`<div class="c"><div class="hl"><div class="ti">${ico('layers',20)}</div><div class="grow"><b>${c}</b><div class="m">${n} membro(s)</div></div></div><div class="pb"><i style="width:${Math.round(n/tot*100)}%"></i></div></div>`}).join('')}</div>
 <h3 class="sec">${ico('zap',18)}Modelos de missões diárias</h3>${tp('daily')}<h3 class="sec">${ico('star',18)}Modelos de mega missões</h3>${tp('mega')}`}});
+
+Object.assign(ADM,{mem(){const q=(window.q||'').toLowerCase(),cl=window.fcl??'',fs=window.fs||'',so=window.fso||'pts',O=cur().role=='OWNER',
+all=DB.u.filter(u=>u.role=='MEMBER'),rk=rank(),pos=new Map(rk.map((u,i)=>[u.id,i+1])),
+ok=all.filter(u=>u.st=='ok'),on=ok.filter(u=>st(u)[1]=='Online').length,tp=ok.reduce((s,u)=>s+u.pts,0),
+byP=(a,b)=>(a.st=='ok'?0:1)-(b.st=='ok'?0:1)||b.pts-a.pts||String(a.at).localeCompare(String(b.at)),
+srt=so=='nome'?(a,b)=>(a.nick||a.name).localeCompare(b.nick||b.name):so=='cls'?(a,b)=>(a.cls-b.cls)||byP(a,b):byP,
+L=all.filter(u=>(u.name+' '+(u.nick||'')).toLowerCase().includes(q)&&(cl===''||u.cls==cl)&&(!fs||u.st==fs)).sort(srt),
+bt=(i,t,fn,c)=>`<button class="ib2${c?' '+c:''}" title="${t}" aria-label="${t}" onclick="${fn}">${ico(i,15)}</button>`,
+row=u=>{const n=pos.get(u.id),s=st(u)[1],bn=u.st!='ok';return`<div class="mr${bn?' ban':''}"><span class="mp${n&&n<4?' p'+n:''}" title="${n?'Posição no ranking':'Fora do ranking'}">${n||'–'}</span>${av(u,38)}<div class="mn"><b><a href="#prof/${u.id}">${nm(u)}</a>${u.adm?'<span class="mtg">ADM</span>':''}${bn?'<span class="mtg">BANIDO</span>':''}</b><small><span class="on2${!bn&&s=='Online'?' o':''}" style="width:7px;height:7px"></span>@${E(u.name)}${bn?'':' · '+s}</small></div><div class="mc">${O?`<select aria-label="Classe" onchange="ad.cls(${u.id},this.value)">${CL.map((c,i)=>`<option value="${i}" ${i==u.cls?'selected':''}>${c}</option>`).join('')}</select>`:`<span>${CL[u.cls]}</span>`}</div><div class="mpt"><b>${u.pts}</b><small>pts</small></div><div class="mx">${O?bt('plus','Adicionar pontos',`ad.pts(${u.id},'add')`,'pri')+bt('minus','Remover pontos',`ad.pts(${u.id},'rem')`)+bt('edit','Definir pontos',`ad.pts(${u.id},'set')`)+bt('user','Alterar nick',`ad.nick(${u.id})`)+bt('shield',u.adm?'Tirar admin':'Tornar admin',`ad.adm(${u.id})`,u.adm?'on':''):''}${!u.adm||O?bt('ban',bn?'Desbanir':'Banir',`ad.sus(${u.id})`,'dg'):''}</div></div>`};
+return`<div class="msum"><span class="ms">${ico('mem',15)}<b>${all.length}</b>membros</span><span class="ms"><span class="on2 o" style="width:8px;height:8px"></span><b>${on}</b>online</span><span class="ms">${ico('trophy',15)}<b>${tp}</b>pontos no total</span>${all.length-ok.length?`<span class="ms">${ico('ban',15)}<b>${all.length-ok.length}</b>banidos</span>`:''}</div>
+<div class="mtb">${sbox('Buscar por nome ou nick').replace('class="sbx"','class="sbx" style="flex:2;min-width:170px"')}<select aria-label="Classe" style="flex:1;min-width:130px" onchange="window.fcl=this.value;go(1)"><option value="">Todas as classes</option>${CL.map((c,i)=>`<option value="${i}" ${cl!==''&&cl==i?'selected':''}>${c}</option>`).join('')}</select><select aria-label="Situação" style="flex:0 1 120px;min-width:110px" onchange="window.fs=this.value;go(1)"><option value="">Todos</option><option value="ok" ${fs=='ok'?'selected':''}>Ativos</option><option value="sus" ${fs=='sus'?'selected':''}>Banidos</option></select><select aria-label="Ordenar" style="flex:0 1 170px;min-width:140px" onchange="window.fso=this.value;go(1)"><option value="pts" ${so=='pts'?'selected':''}>Ordem: pontuação</option><option value="nome" ${so=='nome'?'selected':''}>Ordem: nome (A–Z)</option><option value="cls" ${so=='cls'?'selected':''}>Ordem: classe</option></select></div>
+<p class="m" style="margin:0 0 8px;font-size:13px">${L.length} de ${all.length} membro(s)${so=='pts'?' · do maior para o menor ponto':''}</p>
+<div class="c mlist">${L.map(row).join('')||emp('mem','Nenhum membro encontrado.')}</div>`}});
 
 Object.assign(ad,{gen:A(async(o,mode)=>{const d=day(),M=DB.u.filter(u=>u.role=='MEMBER'&&u.st=='ok');if(!M.length)throw new Error('Não há membros ativos.');if(!DB.t||!DB.t.daily.length||!DB.t.mega.length)throw new Error('Cadastre ao menos 1 modelo de cada tipo em Configurações.');await cf(mode=='new'?'Sortear novas missões de hoje para todos os membros? As que ainda estão pendentes serão trocadas. As já concluídas ou rejeitadas ficam como estão.':'Dar as missões de hoje a todos os membros que ainda não receberam?',{t:'Atualizar missões',i:'✓',ok:'Confirmar'});let n=0;M.forEach(u=>{expM(u.id,d);['daily','mega'].forEach(k=>{const has=DB.m.filter(m=>m.uid==u.id&&m.date==d&&m.k==k);if(mode=='new'){if(has.some(m=>m.s!='PENDENTE'))return;DB.m=DB.m.filter(m=>!has.includes(m))}else if(has.length)return;const T=DB.t[k],i=Math.floor(Math.random()*T.length),t=T[i];DB.m.push({id:nid(),uid:String(u.id),date:d,k,ti:String(i),n:t.n,d:t.d,g:t.g,r:t.r,s:'PENDENTE'});n++})});log(o.name,`Missões de hoje atualizadas (${n} nova(s), ${M.length} membro(s))`)})});
 const lockNow=()=>{const u=cur(),me=DB.u.find(x=>x.id==SS.vx);return!!((me&&me.st!='ok')||(DB.mt&&DB.mt.on&&!(u&&(u.role=='OWNER'||u.adm))))};
