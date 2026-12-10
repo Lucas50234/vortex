@@ -70,8 +70,9 @@ img.av{display:block;object-fit:cover}.pm .av{margin:0 auto}.ep{animation:in .5s
 .cb.pd .ct{opacity:.62}.pdi{display:inline-block;vertical-align:-2px;margin-right:3px}.pdh{transform-origin:12px 12px;animation:pdr 2s linear infinite}@keyframes pdr{to{transform:rotate(360deg)}}
 .cb.nw{animation:cin .25s cubic-bezier(.2,.9,.3,1.2)}@keyframes cin{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .crp{position:absolute;right:-28px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;opacity:0;transition:.2s;font-size:14px}.ct:hover .crp,.crp:focus{opacity:.85}
-.ctyp{height:26px;padding:0 20px;font-size:13px;color:var(--m);display:flex;align-items:center;gap:6px}
-.dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:dt 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.ctyp{height:26px;padding:0 20px;font-size:13px;color:var(--m);display:flex;align-items:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.ctyp.on{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}.ctyp .ctt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:inline-flex;gap:3px;flex:none}.dots i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:dt 1.2s ease-in-out infinite;will-change:transform,opacity}.dots i:nth-child(2){animation-delay:-.8s}.dots i:nth-child(3){animation-delay:-.4s}.ctyp:not(.on) .dots i{animation-play-state:paused}@keyframes dt{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-4px);opacity:1}}
 .cin{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--b);align-items:flex-end}.cin textarea{margin:0;resize:none;max-height:120px;border-radius:14px}.cin .btn{height:44px}
 .emo{display:flex;flex-wrap:wrap;gap:4px;padding:8px 14px;border-top:1px solid var(--b)}.emo[hidden]{display:none}.emo button{background:none;border:0;font-size:20px;cursor:pointer;border-radius:8px;padding:2px 5px}.emo button:hover{background:var(--s2)}
 .ce{margin:auto;text-align:center;color:var(--m)}
@@ -452,95 +453,6 @@ html{color-scheme:dark}
 .ev-c img,.ev-c video{width:100%;max-height:52vh;object-fit:contain;border-radius:10px;background:#000;display:block}
 .ev-c img{cursor:zoom-in}.ev-c img.big{max-height:none;cursor:zoom-out}.ev-c audio{width:100%}
 @media(max-width:600px){.ev-add{width:100%}.ev-chip .btn{width:100%}}
-
-/* ===== admin v6: menu sem arrastar + avatares sem borda branca ===== */
-/* avatares: sem aro branco no painel (anel bem suave no lugar) */
-.ad .av,.ad img.av{border:0!important;box-shadow:0 0 0 1px #ffffff1a}
-.ad .mr .av,.ad .who .av,.ad .who2 .av,.ad .qb .av,.ad .qc .av{border:0!important}
-.ad .mfc .av,.ad .mb .av,.ad .rk .av{border:0!important}
-/* desktop: menu lateral cabe na tela, sem rolagem interna */
-@media(min-width:761px){
-.ad .sb{max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:none}.ad .sb::-webkit-scrollbar{display:none}
-}
-/* celular: em vez de uma faixa que precisa arrastar, vira grade com todas as abas visíveis */
-@media(max-width:760px){
-.ad .sb{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:8px;border-radius:14px}
-.ad .sb h4{display:none}
-.ad .sb a{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;text-align:center;white-space:normal;font-size:11px;line-height:1.15;border:1px solid var(--b);border-radius:10px}
-.ad .sb a .sbl{flex-direction:column;gap:4px;align-items:center}
-.ad .sb a .sbl .ic{width:19px;height:19px;opacity:.9}
-.ad .sb a.on{border-color:#fff}
-.ad .sb a .nb{position:absolute;top:3px;right:3px;min-width:16px;padding:0 4px;font-size:10px;line-height:16px}
-.ad .ah{margin-bottom:12px;padding-bottom:10px}
-.ad .ah p{display:none}
-.ad .ah h2{font-size:20px}
-.ad .ahi{width:36px;height:36px;border-radius:10px}
-/* lista de membros: ações em linha única, sem quebrar em várias linhas */
-.mr{padding:9px 10px}
-.mx{order:6;width:100%;flex-wrap:nowrap;overflow:visible;justify-content:space-between;gap:4px;padding-top:6px;border-top:1px solid var(--b)}
-.mx .ib2{flex:1;width:auto;height:34px}
-.mx .sepv{display:none}
-.mpt{width:auto;min-width:44px}
-}
-
-/* ===== chat v3: visual moderno ===== */
-.chat{gap:14px}
-.cl,.cm{border:1px solid #ffffff14;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff0d}
-.cl{background:rgba(18,18,21,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);scrollbar-width:none}.cl::-webkit-scrollbar{display:none}
-.cl h4{color:#7d7d85}
-.cl a{position:relative;padding:9px 10px;border-radius:14px;color:#d2d2d8;font-size:14.5px;transition:background .18s,transform .18s,color .18s}
-.cl a:hover{background:#ffffff0f;transform:translateX(2px)}
-.cl a.on{background:linear-gradient(135deg,#fff,#d8d8dc);color:#000;box-shadow:0 8px 22px #ffffff1f;transform:none}
-.cl a.on::before{content:'';position:absolute;left:-14px;top:22%;bottom:22%;width:3px;border-radius:3px;background:#fff}
-.cm{background:radial-gradient(120% 70% at 85% -10%,#ffffff12,transparent 60%),linear-gradient(180deg,#131316,#0a0a0c)}
-.chd{position:relative;padding:13px 20px;background:rgba(20,20,24,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12;z-index:2}
-.chd h3{font-size:16.5px;letter-spacing:-.01em}
-.chd .m{font-size:12.5px;gap:2px}
-.clk button{width:40px;height:40px;font-size:16px;background:#ffffff0f;border:1px solid #ffffff1f;transition:background .2s,transform .2s}
-.clk button:hover{background:#ffffff26}
-.cnote{padding:6px 20px;font-size:11.5px;color:#7d7d85;border-bottom:0;background:none;text-align:center}
-.cmsg{padding:14px 22px 8px;gap:2px;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent;background:radial-gradient(#ffffff09 1px,transparent 1.2px) 0 0/24px 24px;overscroll-behavior:contain}
-.cmsg::-webkit-scrollbar{width:6px}.cmsg::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:6px}
-.cb{max-width:76%;gap:9px}.cb:not(.gp){margin-top:16px}
-.cav .av{border:0;box-shadow:0 0 0 1px #ffffff1f,0 4px 10px #0006}
-.cn{font-size:12px;font-weight:700;color:#a8a8b0;margin:0 6px 4px}
-.ct{padding:9px 14px;font-size:15px;line-height:1.45;background:#1c1c21;border:1px solid #ffffff10;border-radius:20px 20px 20px 6px;box-shadow:0 2px 10px #0004;transition:background .15s}
-.cb:not(.mine) .ct:hover{background:#232329}
-.cb.mine .ct{background:linear-gradient(135deg,#ffffff,#d4d4d9);color:#0a0a0a;border-color:transparent;border-radius:20px 20px 6px 20px;box-shadow:0 6px 18px #ffffff14}
-.cb.gp .ct{border-top-left-radius:7px}.cb.mine.gp .ct{border-top-left-radius:20px;border-top-right-radius:7px}
-.cb .ct.stk,.cb.mine .ct.stk{background:none;border:0;box-shadow:none}
-.cb .ct.im{padding:4px;border-radius:18px}
-.chora{font-size:10.5px;color:#6f6f78;opacity:1;margin:3px 6px 0}
-.cb.nw{animation:cin3 .28s cubic-bezier(.2,.9,.3,1.15) both}.cb.mine.nw{animation-name:cin3m}
-@keyframes cin3{from{opacity:0;transform:translateX(-14px) scale(.96)}}
-@keyframes cin3m{from{opacity:0;transform:translateX(14px) scale(.96)}}
-.ctyp{height:26px;padding:0 24px;font-size:12.5px;color:#9a9aa3}
-.dots i{background:#cfcfd6}
-.cin{position:relative;margin:4px 14px 14px;padding:7px 7px 7px 10px;gap:6px;align-items:flex-end;background:#15151a;border:1px solid #ffffff1c;border-radius:28px;box-shadow:0 10px 30px #0006;transition:border-color .2s,box-shadow .2s}
-.cin:focus-within{border-color:#ffffff55;box-shadow:0 10px 30px #0006,0 0 0 4px #ffffff0f}
-.cin textarea{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:11px 6px;border-radius:0;font-size:15px;line-height:1.4}
-.cin textarea:focus{outline:0}
-#cemo,#cimg,#cstk{width:40px;height:40px;background:transparent;border:0;color:#cfcfd6;font-size:18px}
-#cemo:hover,#cimg:hover,#cstk:hover{background:#ffffff14;transform:none;box-shadow:none}
-.cin .btn#csend{height:42px;padding:0 20px;border-radius:21px;background:linear-gradient(135deg,#fff,#d6d6db);font-weight:700;box-shadow:0 6px 16px #ffffff1f}
-.cin .btn#csend:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 8px 20px #ffffff33}.cin .btn#csend:active{transform:scale(.95)}
-.emo,.stg,.sug{background:#121216;border-top:1px solid #ffffff10}
-.emo button{font-size:22px;border-radius:10px;padding:3px 6px;transition:transform .12s,background .12s}.emo button:hover{background:#ffffff14;transform:scale(1.18)}
-.seen,.tk.rd{color:#6cc4ff}
-.mn{background:#ffffff22;border-radius:6px;padding:1px 4px}
-@media(max-width:760px){
-.chat{gap:10px}
-.cl{flex-direction:row;overflow-x:auto;padding:7px;border-radius:16px}
-.cl a{border:0;background:#ffffff0d;border-radius:999px;padding:6px 14px 6px 8px;font-size:13.5px}
-.cl a:hover{transform:none}.cl a.on{background:#fff}.cl a.on::before{display:none}
-.cm{border-radius:18px}
-.cmsg{padding:10px 12px 6px}
-.cb{max-width:88%}
-.cin{margin:4px 8px 8px;padding:5px 5px 5px 8px;border-radius:24px}
-.cin .btn#csend{height:38px;padding:0 15px}
-#cemo,#cimg,#cstk{width:36px;height:36px}
-}
-@media(prefers-reduced-motion:reduce){.cb.nw,.cb.mine.nw{animation:none}}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -841,14 +753,20 @@ ad.ico=A((o,d)=>{if(d&&(!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test
 function icp(i){const f=i.files[0];i.value='';if(!f)return;if(!/^image\/(png|jpeg)$/.test(f.type))return toast('Use uma imagem PNG ou JPG.');if(f.size>5e6)return toast('A imagem deve ter até 5 MB.');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ad.ico(f.type=='image/png'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.9))};im.onerror=()=>toast('Não foi possível ler a imagem.');im.src=r.result};r.readAsDataURL(f)}
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let S3h=true,ug=0,AC,mu=localStorage.vxm=='1',mv=localStorage.vxv==null?.6:localStorage.vxv/100;
 // SFX (sintetizados, sem arquivos)
-function tn(f,d,ty='sine',v=.15,sl=0,at=0){if(mu||!mv||!ug)return;try{const c=AC||(AC=new(window.AudioContext||webkitAudioContext)());c.state=='suspended'&&c.resume();const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);sl&&o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*mv,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+// Executa fn(ctx) só com o AudioContext realmente rodando (o resume() é assíncrono: agendar antes dele perde/atrasa o som).
+function acx(fn){try{const c=AC||(AC=new(window.AudioContext||window.webkitAudioContext)());if(c.state=='running')return fn(c);const t0=Date.now();c.resume().then(()=>{if(c.state=='running'&&Date.now()-t0<1500)fn(c)}).catch(()=>{})}catch(e){}}
+// Destrava o áudio dentro de um gesto do usuário (obrigatório no iOS/Safari e no Chrome) e o mantém destravado.
+function acUnlock(){try{const c=AC||(AC=new(window.AudioContext||window.webkitAudioContext)());if(c.state!='running')c.resume().catch(()=>{});const b=c.createBuffer(1,1,22050),o=c.createBufferSource();o.buffer=b;o.connect(c.destination);o.start(0)}catch(e){}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{ug=1;if(!AC||AC.state!='running')acUnlock()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!='running')AC.resume().catch(()=>{})});
+function tn(f,d,ty='sine',v=.15,sl=0,at=0){if(mu||!mv||!ug)return;acx(c=>{try{const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);sl&&o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*mv,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}catch(e){}})}
 const sq=(a,d,ty,v,g)=>a.forEach((f,i)=>tn(f,d,ty,v,0,i*g));
 // sino suave (fundamental + harmônicos que somem rápido + eco curto) para mensagem recebida
-function bell(f,at,d,v){if(mu||!mv||!ug)return;try{const c=AC||(AC=new(window.AudioContext||webkitAudioContext)());c.state=='suspended'&&c.resume();const t=c.currentTime+at,g=c.createGain(),dl=c.createDelay(),fb=c.createGain(),wt=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*mv,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);[[1,1],[2.01,.28],[3.97,.08]].forEach(([m,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f*m;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+.05)});dl.delayTime.value=.14;fb.gain.value=.3;wt.gain.value=.35;g.connect(c.destination);g.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wt);wt.connect(c.destination);setTimeout(()=>{try{g.disconnect();dl.disconnect();fb.disconnect();wt.disconnect()}catch(e){}},(at+d+1.6)*1000)}catch(e){}}
-const S={click:()=>tn(540,.06,'triangle',.12,330),nav:()=>tn(160,.3,'sine',.14,440),open:()=>tn(420,.1,'sine',.1,680),tick:()=>tn(1400,.025,'sine',.03),note:()=>sq([660,880],.1,'sine',.07,.08),done:()=>sq([523,659,784],.25,'triangle',.13,.08),pts:()=>sq([880,1175],.18,'sine',.11,.07),promo:()=>sq([392,523,659,784,1047],.4,'triangle',.13,.1),msg:()=>{const n=Date.now();if(n-(S._m||0)<500)return;S._m=n;bell(1175,0,.45,.085);bell(1568,.11,.75,.1)}};
+function bell(f,at,d,v){if(mu||!mv||!ug)return;acx(c=>{try{const t=c.currentTime+at,g=c.createGain(),dl=c.createDelay(),fb=c.createGain(),wt=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*mv,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);[[1,1],[2.01,.28],[3.97,.08]].forEach(([m,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f*m;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+.05)});dl.delayTime.value=.14;fb.gain.value=.3;wt.gain.value=.35;g.connect(c.destination);g.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wt);wt.connect(c.destination);setTimeout(()=>{try{g.disconnect();dl.disconnect();fb.disconnect();wt.disconnect()}catch(e){}},(at+d+1.6)*1000)}catch(e){}})}
+const S={click:()=>tn(540,.06,'triangle',.12,330),nav:()=>tn(160,.3,'sine',.14,440),open:()=>tn(420,.1,'sine',.1,680),tick:()=>tn(1400,.025,'sine',.03),note:()=>sq([660,880],.1,'sine',.07,.08),done:()=>sq([523,659,784],.25,'triangle',.13,.08),pts:()=>sq([880,1175],.18,'sine',.11,.07),promo:()=>sq([392,523,659,784,1047],.4,'triangle',.13,.1),msg:()=>{const n=Date.now();if(n-(S._m||0)<300)return;S._m=n;bell(1175,0,.45,.085);bell(1568,.11,.75,.1)},send:()=>{const n=Date.now();if(n-(S._s||0)<150)return;S._s=n;tn(620,.1,'sine',.11,1040);tn(1320,.08,'triangle',.05,0,.075)}};
 addEventListener('pointerdown',()=>ug=1);addEventListener('keydown',()=>ug=1);
 {const sb=$('#sb'),sv=$('#sv'),sy=()=>sb.textContent=mu?'🔇':'🔊';sv.value=mv*100;sy();sb.onclick=()=>{mu=!mu;localStorage.vxm=mu?1:0;sy();S.click()};sv.oninput=()=>{mv=sv.value/100;localStorage.vxv=sv.value};sv.onchange=S.click}
-addEventListener('click',e=>{const b=e.target.closest('button,.btn,nav a,.brand');if(b&&b.id!='sb'){S.click();burst(e.clientX,e.clientY,0,1)}});
+addEventListener('click',e=>{const b=e.target.closest('button,.btn,nav a,.brand');if(b&&b.id!='sb'){b.id!='csend'&&S.click();burst(e.clientX,e.clientY,0,1)}});
 addEventListener('focusin',e=>e.target.tagName=='SELECT'&&S.open());
 // VFX 2D: partículas e ondas
 const fc=$('#fx'),f2=fc.getContext('2d'),PP=[];let fr=0;const fz=()=>{fc.width=innerWidth;fc.height=innerHeight};addEventListener('resize',fz);fz();
@@ -899,12 +817,12 @@ async function cpost(r,m){{const{_x,...mm}=m;m=mm}if(FBU){const go1=()=>fbf(CHR(
 function cdel(r,k){if(FBU)fbf(CHR(r)+'/m/'+k+'.json',{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.m&&delete d.m[k];lset(r,d)}}
 function ctyp(r,u,on){if(FBU)fbf(CHR(r)+'/t/'+u+'.json',on?{method:'PUT',body:String(Date.now())}:{method:'DELETE'}).catch(()=>{});else{const d=lget(r);d.t=d.t||{};on?d.t[u]=Date.now():delete d.t[u];lset(r,d)}}
 P.chat=a=>{const u=cur(),R=chatRoom(u,a),fr=DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).map(f=>DB.u.find(x=>x.id==(f.a==u.id?f.b:f.a))).filter(x=>x&&x.st=='ok'),f=R.fid&&DB.u.find(x=>x.id==R.fid),on=DB.u.filter(x=>x.st=='ok'&&st(x)[1]=='Online').length;
-return`<div class="chat"><aside class="cl"><h4>GERAL</h4><a href="#chat/g" data-r="g" class="${R.room=='g'?'on':''}"><i class="ri">G</i><span>Chat Global</span></a><a href="#chat/adm" data-r="adm" class="${R.room=='adm'?'on':''}"><i class="ri">A</i><span>Avisos</span></a><h4>AMIGOS (${fr.length})</h4>${fr.map(x=>`<a href="#chat/${x.id}" data-r="${rk(u.id,x.id)}" class="${R.fid==x.id?'on':''}">${av(x,28)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis">${E(x.nick||x.name)}</span>${st(x)[0]}</a>`).join('')||'<p class="m" style="padding:8px">Adicione amigos para conversar em privado.</p>'}</aside><section class="cm"><div class="chd">${f?av(f,38)+`<div><h3>${E(f.nick||f.name)}</h3><div class="m">${st(f)[0]} ${st(f)[1]} • conversa privada</div></div>`:R.room=='adm'?`<i class="ri big">A</i><div><h3>Avisos</h3><div class="m">Comunicados da administração</div></div>`:`<i class="ri big">G</i><div><h3>Chat Global</h3><div class="m"><span class="dot"></span>${on} online • todo mundo fala aqui</div></div>`}<div class="clk" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn s o" type="button" title="Call de voz" aria-label="Call de voz" onclick="callStart('${R.room}',${R.fid},false)">📞</button><button class="btn s o" type="button" title="Call de vídeo" aria-label="Call de vídeo" onclick="callStart('${R.room}',${R.fid},true)">📹</button></div></div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${R.room=='adm'?(isAdm(u)?'Os avisos ficam salvos. Só a administração escreve e entra na call daqui.':'Só a administração pode escrever aqui.'):'As mensagens não ficam salvas e somem em 30 minutos. Só são guardadas para a administração se alguém denunciar.'}</div><div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stg" id="stp" hidden></div><div class="cin" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar imagem">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" ${R.room=='adm'?'placeholder="Escreva um aviso..."':'maxlength="300" placeholder="Digite uma mensagem..."'}></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`};
+return`<div class="chat"><aside class="cl"><h4>GERAL</h4><a href="#chat/g" data-r="g" class="${R.room=='g'?'on':''}"><i class="ri">G</i><span>Chat Global</span></a><a href="#chat/adm" data-r="adm" class="${R.room=='adm'?'on':''}"><i class="ri">A</i><span>Avisos</span></a><h4>AMIGOS (${fr.length})</h4>${fr.map(x=>`<a href="#chat/${x.id}" data-r="${rk(u.id,x.id)}" class="${R.fid==x.id?'on':''}">${av(x,28)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis">${E(x.nick||x.name)}</span>${st(x)[0]}</a>`).join('')||'<p class="m" style="padding:8px">Adicione amigos para conversar em privado.</p>'}</aside><section class="cm"><div class="chd">${f?av(f,38)+`<div><h3>${E(f.nick||f.name)}</h3><div class="m">${st(f)[0]} ${st(f)[1]} • conversa privada</div></div>`:R.room=='adm'?`<i class="ri big">A</i><div><h3>Avisos</h3><div class="m">Comunicados da administração</div></div>`:`<i class="ri big">G</i><div><h3>Chat Global</h3><div class="m"><span class="dot"></span>${on} online • todo mundo fala aqui</div></div>`}<div class="clk" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn s o" type="button" title="Call de voz" aria-label="Call de voz" onclick="callStart('${R.room}',${R.fid},false)">📞</button><button class="btn s o" type="button" title="Call de vídeo" aria-label="Call de vídeo" onclick="callStart('${R.room}',${R.fid},true)">📹</button></div></div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${R.room=='adm'?(isAdm(u)?'Os avisos ficam salvos. Só a administração escreve e entra na call daqui.':'Só a administração pode escrever aqui.'):'As mensagens não ficam salvas e somem em 30 minutos. Só são guardadas para a administração se alguém denunciar.'}</div><div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp" role="status" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ctt"></span></div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stg" id="stp" hidden></div><div class="cin" style="${R.room=='adm'&&!isAdm(u)?'display:none':''}"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar imagem">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" ${R.room=='adm'?'placeholder="Escreva um aviso..."':'maxlength="300" placeholder="Digite uma mensagem..."'}></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`};
 const CIMX=130000,CIMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const cmi=m=>typeof m.i=='string'&&m.i.length<2e5&&CIMG.test(m.i)?`<img class="cimg${m.s?' st':''}" alt="" loading="lazy" src="${m.i}" onclick="cimgv('${m.k||m.c}')">`:'';
 function cimgProc(f){return new Promise((ok,no)=>{if(f.type&&!/^image\//.test(f.type))return no(new Error('Escolha um arquivo de imagem.'));if(f.size>3e7)return no(new Error('Imagem muito grande (máx. 30 MB).'));const url=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('Não consegui abrir essa imagem. Use PNG, JPG ou WebP.'))};im.onload=()=>{URL.revokeObjectURL(url);const out=[];for(const m of[720,540,400,280]){const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);let d=f.type=='image/png'?c.toDataURL('image/png'):'';if(!d||d.length>CIMX){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.7)}if(d.length<=CIMX&&!out.includes(d))out.push(d);if(out.length>=3)break}out.length?ok(out):no(new Error('Imagem muito pesada mesmo depois de comprimir.'))};im.src=url})}
 const imgErr=e=>{const c=e&&e.status;if(c===0)return'Sem conexão. Verifique a internet e tente de novo.';if(c==401||c==403)return'O servidor recusou a imagem (erro '+c+'). As regras do Firebase precisam liberar o campo "i" no chat.';if(c==413)return'Imagem pesada demais para o servidor.';return'Não foi possível enviar a imagem'+(c?' (erro '+c+')':'')+'.'};
-async function csendImg(d,s){const C=CH,L=(Array.isArray(d)?d:[d]).filter(v=>CIMG.test(v||''));if(!C.room||!L.length)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma de cada vez.');C.ls=n;const m={u:String(C.me),t:s?'🏷️ Figurinha':'🖼️ Imagem',i:L[0],at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};if(s)m.s=1;m._x={snd:0,w:0,t0:Date.now(),L};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
+async function csendImg(d,s){const C=CH,L=(Array.isArray(d)?d:[d]).filter(v=>CIMG.test(v||''));if(!C.room||!L.length)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma de cada vez.');C.ls=n;S.send();const m={u:String(C.me),t:s?'🏷️ Figurinha':'🖼️ Imagem',i:L[0],at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};if(s)m.s=1;m._x={snd:0,w:0,t0:Date.now(),L};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 const stGet=()=>{try{return JSON.parse(localStorage['vxst_'+cur().id]||'[]').filter(x=>CIMG.test(x))}catch(e){return[]}};
 const stSet=l=>{try{localStorage['vxst_'+cur().id]=JSON.stringify(l.slice(0,30));return 1}catch(e){toast('Sem espaço para salvar.')}};
 const stAdd=d=>{const l=stGet().filter(x=>x!=d);l.unshift(d);stSet(l)&&toast('Figurinha salva!');stRender()};
@@ -923,7 +841,7 @@ function cpick(n){const tx=$('#ctx'),p=tx.selectionStart,a=tx.value.slice(0,p).r
 function chatFit(){const c=$('.chat');if(c){c.style.minHeight='360px';c.style.height=Math.max(360,innerHeight-(c.getBoundingClientRect().top+scrollY)-16)+'px'}}
 addEventListener('resize',chatFit);
 function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a),C=CH={room:R.room,fid:R.fid,me:u.id,msgs:[],pend:[],seen:{},ts:{},rend:new Set(),first:1,lt:0,oc:0,busy:0};
- const tx=$('#ctx');tx.oninput=()=>{cmsug();CRAS[C.me+C.room]=tx.value;tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px';const n=Date.now();clearTimeout(C.tt);if(tx.value.trim()){if(n-C.lt>2200){C.lt=n;ctyp(C.room,C.me,1)}C.tt=setTimeout(()=>{C.lt=0;ctyp(C.room,C.me,0)},3500)}else{C.lt=0;ctyp(C.room,C.me,0)}};
+ const tx=$('#ctx');tx.oninput=()=>{cmsug();CRAS[C.me+C.room]=tx.value;tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px';const n=Date.now();clearTimeout(C.tt);if(tx.value.trim()){if(n-C.lt>2000){C.lt=n;ctyp(C.room,C.me,1)}C.tt=setTimeout(()=>{C.lt=0;ctyp(C.room,C.me,0)},3500)}else{C.lt=0;ctyp(C.room,C.me,0)}};
  tx.onkeydown=e=>{const sb=$('#msug');if(sb&&!sb.hidden){if(e.key=='Enter'||e.key=='Tab'){const f=sb.querySelector('button');if(f){e.preventDefault();return cpick(f.dataset.n)}}if(e.key=='Escape'){sb.hidden=true;return}}if(e.key=='Enter'&&!e.shiftKey&&C.room!='adm'&&!e.isComposing){e.preventDefault();csend()}};$('#csend').onclick=csend;
  $('#cemo').onclick=()=>{const e=$('#emo');e.hidden=!e.hidden;$('#stp').hidden=true};
  $('#msug').onmousedown=e=>e.preventDefault();$('#msug').onclick=e=>{const x=e.target.closest('button');x&&cpick(x.dataset.n)};
@@ -933,21 +851,11 @@ function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a
  $('#sfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>stEdit(r.result);r.readAsDataURL(f)};
  $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>300)return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
  tx.value=CRAS[C.me+C.room]||'';if(tx.value){tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px'}
- cclock(C.room,C.me).then(()=>{C===CH&&ctick()});{const lp=()=>{if(C!==CH)return;document.hidden||ctick();C.iv=setTimeout(lp,C.es&&C.es.readyState==1?2500:600)};C.iv=setTimeout(lp,600)}cstream(C);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
-function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearTimeout(C.ro);try{C.es&&C.es.close()}catch(e){}C.es=null;clearInterval(C.iv2);clearTimeout(C.tt);ctyp(C.room,C.me,0);CH={room:null}}
-function ckick(){const C=CH;if(!C.room)return;if(C.busy)C.again=1;else ctick()}
-function cstream(C){if(!FBU||typeof EventSource=='undefined'||!C.room)return;
- const open=async()=>{if(C!==CH||C.es||Date.now()<(C.nos||0))return;
-  try{let u=CHR(C.room)+'/m.json?orderBy=%22%24key%22&limitToLast=1';if(AU){const t=TKV()||await tokp();if(!t)throw 0;u+='&auth='+encodeURIComponent(t)}
-   if(C!==CH)return;const es=C.es=new EventSource(u);let first=1;
-   const hit=e=>{if(C!==CH)return;try{const d=JSON.parse(e.data),pa=d&&d.path||'';if(!first&&d&&d.data&&typeof d.data=='object'&&/^\/[\w-]+$/.test(pa)&&typeof d.data.t=='string'){const c=CMC[C.room]||(CMC[C.room]={m:{}});c.m[pa.slice(1)]=d.data}}catch(x){}if(first){first=0;return}ckick()};
-   es.addEventListener('put',hit);es.addEventListener('patch',hit);
-   const bye=wait=>{try{es.close()}catch(x){}if(C.es===es)C.es=null;if(wait)C.nos=Date.now()+wait;clearTimeout(C.ro);if(C===CH)C.ro=setTimeout(open,wait||3000)};
-   es.addEventListener('cancel',()=>bye(60000));es.addEventListener('auth_revoked',()=>bye(500));es.onerror=()=>bye(0)}
-  catch(e){if(C===CH){clearTimeout(C.ro);C.ro=setTimeout(open,6000)}}};open()}
+ cclock(C.room,C.me).then(()=>{C===CH&&ctick()});C.iv=setInterval(()=>{document.hidden||ctick()},1500);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
+function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearInterval(C.iv2);clearTimeout(C.tt);ctyp(C.room,C.me,0);CH={room:null}}
 async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(C.room!='adm'){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
  const t=d.t||{};for(const[k,v]of Object.entries(t)){if(!(k in C.seen)){C.seen[k]=v;C.ts[k]=0}else if(C.seen[k]!==v){C.seen[k]=v;C.ts[k]=Date.now()}}for(const k of Object.keys(C.seen))if(!(k in t)){delete C.seen[k];delete C.ts[k]}
- C.msgs=ms;C.rd=d.r&&typeof d.r=='object'?d.r:{};crender();ctypr();cmark()}catch(e){}finally{C.busy=0;if(C.again&&C===CH){C.again=0;ctick()}}}
+ C.msgs=ms;C.rd=d.r&&typeof d.r=='object'?d.r:{};crender();ctypr();cmark()}catch(e){}finally{C.busy=0}}
 
 // ===== VISUALIZAÇÕES (estilo WhatsApp): chat/<sala>/r/<uid> = horário da última mensagem que a pessoa viu =====
 function crd(C,m){const r=C.rd||{};if(C.fid){return typeof r[C.fid]=='number'&&r[C.fid]>=m.at?[String(C.fid)]:[]}return Object.entries(r).filter(([id,v])=>id!=m.u&&id!=C.me&&typeof v=='number'&&v>=m.at&&DB.u.some(x=>x.id==id&&x.st=='ok')).map(e=>e[0])}
@@ -956,14 +864,19 @@ function cseenH(C,m){const L=crd(C,m).map(id=>uname(id)),sh=L.slice(0,3).map(E).
 function cseen(k){const C=CH,m=C.msgs.find(x=>x.k==k);if(!m)return;const L=crd(C,m).map(id=>uname(id));dlg({i:'👁',t:'Visto por '+L.length,s:L.join(', ')||'Ninguém ainda.',ok:'Fechar'})}
 function cmark(){const C=CH;if(!C.room||document.visibilityState!='visible'||!C.msgs)return;let top=0;for(const m of C.msgs)if(m.u!=C.me&&typeof m.at=='number'&&m.at>top)top=m.at;if(!top||top<=(C.myr||0)||top<=((C.rd||{})[C.me]||0))return;const prev=C.myr||0;C.myr=top;
  if(FBU)fbf(CHR(C.room)+'/r/'+C.me+'.json',{method:'PUT',body:String(top)}).then(x=>{if(!x.ok&&CH===C)C.myr=prev}).catch(()=>{if(CH===C)C.myr=prev});else{const d=lget(C.room);d.r=d.r||{};d.r[C.me]=top;lset(C.room,d)}}
-document.addEventListener('visibilitychange',()=>{document.hidden||(cmark(),CH.room&&ckick())});addEventListener('focus',()=>{cmark();CH.room&&ckick()});addEventListener('online',()=>{CH.room&&ckick()});
+document.addEventListener('visibilitychange',()=>{document.hidden||cmark()});addEventListener('focus',()=>cmark());
 function crender(){const C=CH,box=$('#cmsg');if(!box||!C.room)return;const all=[...C.msgs];C.pend=C.pend.filter(p=>!C.msgs.some(m=>m.u==p.u&&m.c==p.c));all.push(...C.pend);all.sort((a,b)=>a.at-b.at);let lsk=null;if(C.room!='adm'||isAdm(cur()))for(const m of all)if(m.u==C.me&&m.k&&C.room!=rk(C.me,C.fid||0)&&!C.fid&&crd(C,m).length)lsk=m.k;const sig=all.map(m=>(m.k||m.c)+(m._x?(m._x.w?'!':'~'):'')+(m.u==C.me&&m.k?':'+crd(C,m).join('.'):'')).join()+'|'+lsk;if(sig==C.sig)return;C.sig=sig;
- const near=box.scrollHeight-box.scrollTop-box.clientHeight<90,oc=all.filter(m=>m.u!=C.me).length;let prev=null,h='';
+ const near=box.scrollHeight-box.scrollTop-box.clientHeight<90;let prev=null,h='',fresh=0;
  for(const m of all){const own=m.u==C.me,us=DB.u.find(x=>x.id==m.u),key=m.c||m.k,grp=prev&&prev.u==m.u&&m.at-prev.at<12e4,nw=!C.first&&!C.rend.has(key),hora=new Date(m.at).toLocaleString('pt-BR',C.room=='adm'?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
-  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}${own&&m.k?ctk(crd(C,m).length):''}</div>${own&&m.k&&m.k==lsk?cseenH(C,m):''}</div></div>`;prev=m;C.rend.add(key)}
+  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}${own&&m.k?ctk(crd(C,m).length):''}</div>${own&&m.k&&m.k==lsk?cseenH(C,m):''}</div></div>`;prev=m;if(nw&&!own){fresh=1;C.ts[m.u]=0}C.rend.add(key)}
  box.innerHTML=h||'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>';
- if(!C.first&&oc>C.oc)S.msg();C.oc=oc;if(near||C.first||(all.length&&all[all.length-1].u==C.me))box.scrollTop=box.scrollHeight;C.first=0}
-function ctypr(){const C=CH,el=$('#ctyp');if(!el||!C.room)return;const n=Date.now(),ns=Object.keys(C.seen).filter(k=>k!=C.me&&C.ts[k]&&n-C.ts[k]<4000).map(k=>{const x=DB.u.find(y=>y.id==k);return x?x.nick||x.name:null}).filter(Boolean);el.innerHTML=ns.length?`<span class="dots"><i></i><i></i><i></i></span><span><b>${ns.length>2?'Várias pessoas':ns.map(E).join(' e ')}</b> ${ns.length>1?'estão':'está'} digitando...</span>`:'&nbsp;'}
+ if(fresh)S.msg();if(near||C.first||(all.length&&all[all.length-1].u==C.me))box.scrollTop=box.scrollHeight;C.first=0}
+const TYPHOLD=5500;
+// Os pontinhos NUNCA são recriados: só alternamos a classe .on e o texto. Assim a animação CSS corre sem reiniciar.
+function ctypr(){const C=CH,el=$('#ctyp');if(!el||!C.room)return;const n=Date.now(),ns=Object.keys(C.seen).filter(k=>k!=C.me&&C.ts[k]&&n-C.ts[k]<TYPHOLD).map(k=>{const x=DB.u.find(y=>y.id==k);return x?x.nick||x.name:null}).filter(Boolean),sig=ns.length>2?'*':ns.join('|');
+ if(sig===C.tys&&el.classList.contains('on')==!!ns.length)return;C.tys=sig;
+ if(!ns.length){el.classList.remove('on');return}
+ el.querySelector('.ctt').innerHTML=`<b>${ns.length>2?'Várias pessoas':ns.map(E).join(' e ')}</b> ${ns.length>1?'estão':'está'} digitando...`;el.classList.add('on')}
 
 // ===== ENVIO COM FILA (estilo WhatsApp): relógio enquanto envia / sem internet, reenvia sozinho =====
 const PDI='<svg class="pdi" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="pdh" d="M12 6.5V12l3.5 2"/></svg>';
@@ -978,7 +891,7 @@ async function cdeliver(C,m){const X=m._x;if(!X||X.snd)return;X.snd=1;
   toast(X.L?imgErr(e):'Não foi possível enviar a mensagem.')}}
 async function cflush(C){clearTimeout(C.rt);const L=C.pend.filter(m=>m._x&&m._x.w&&!m._x.snd);for(const m of L){m._x.w=0;await cdeliver(C,m);if(m._x.w)break}if(!C.pend.some(m=>m._x&&m._x.w))CHQ.delete(C)}
 addEventListener('online',()=>CHQ.forEach(cflush));document.addEventListener('visibilitychange',()=>{document.hidden||CHQ.forEach(cflush)});
-async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
+async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;S.send();tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 function admDel(k){const C=CH;if(C.room!='adm'||!isAdm(cur()))return;if(confirm('Apagar este aviso?')){cdel('adm',k);setTimeout(ctick,600)}}
 async function chatRep(k){const C=CH,m=C.msgs.find(x=>x.k==k),me=cur();if(!m||!me)return toast('Essa mensagem já expirou.');if(DB.cr.some(x=>x.by==me.id&&x.fk==k))return toast('Você já denunciou essa mensagem.');const au=DB.u.find(x=>x.id==m.u);
  const r=await dlg({i:'🚩',t:'Denunciar mensagem',s:`Mensagem de ${au?au.nick||au.name:'?'}: “${m.t.slice(0,80)}”. Só neste caso a conversa é salva para a administração analisar.`,ok:'Enviar denúncia',f:[{k:'r',l:'Motivo',ta:1,max:200,req:1,p:'O que há de errado nessa mensagem?',q:['Ofensa','Spam','Ameaça','Conteúdo impróprio']}]});if(!r)return;
