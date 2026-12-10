@@ -328,87 +328,6 @@ html{color-scheme:dark}
 .ev-c img,.ev-c video{width:100%;max-height:52vh;object-fit:contain;border-radius:10px;background:#000;display:block}
 .ev-c img{cursor:zoom-in}.ev-c img.big{max-height:none;cursor:zoom-out}.ev-c audio{width:100%}
 @media(max-width:600px){.ev-add{width:100%}.ev-chip .btn{width:100%}}
-/* ===== admin: compacto e organizado (só visual) ===== */
-main:has(.ad>.sb){max-width:1400px;padding:22px clamp(14px,3vw,48px) 60px}
-.ad:has(>.sb){grid-template-columns:204px minmax(0,1fr);gap:18px}
-.ad section{min-width:0}
-/* menu lateral */
-.ad .sb{top:70px;padding:8px;border-radius:14px;gap:1px;max-height:calc(100vh - 86px);overflow-y:auto}
-.ad .sb h4{font-size:10px;letter-spacing:.12em;margin:12px 8px 4px}.ad .sb h4:first-child{margin-top:2px}
-.ad .sb a{padding:7px 9px;font-size:13px;border-radius:9px;white-space:nowrap}
-.ad .sbl{gap:8px}.ad .sbl .ic{width:16px;height:16px}
-.ad .nb{min-width:18px;padding:0 6px;font-size:10.5px;line-height:17px}
-/* título da página */
-.ad .ah{gap:12px;padding-bottom:12px;margin-bottom:14px}
-.ad .ahi{width:38px;height:38px;border-radius:11px}.ad .ahi .ic{width:20px;height:20px}
-.ad .ah h2{font-size:22px;margin:0}.ad .ah p{margin-top:2px;font-size:13px;max-width:none}
-/* cartões e títulos de seção */
-.ad .c{padding:14px;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff10}
-.ad .sec{margin:22px 0 10px;font-size:15px;gap:9px}.ad .sec::before{height:15px;width:3px}.ad .sec .ic{width:16px;height:16px}
-.ad .ch{font-size:14px;margin-bottom:8px;gap:8px}.ad .ch .ic{width:16px;height:16px}
-.ad .ti{width:34px;height:34px;border-radius:10px}.ad .ti .ic{width:17px;height:17px}
-.ad section>.g,.ad section .g{gap:10px}
-.ad section>.g{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.ad .btn.s{padding:4px 9px;font-size:12px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
-.ad .btn:hover{transform:none}
-.ad input,.ad select,.ad textarea{padding:8px 11px;margin:4px 0 10px;font-size:14px}
-.ad label.m{font-size:12px}
-.ad .tabs{margin:10px 0}
-.ad .row{gap:10px}
-/* dashboard */
-.ad .sc{padding:12px 14px;gap:12px}.ad section .g .c.sc .big{font-size:24px}.ad .sc .m{margin-top:2px;font-size:12.5px;line-height:1.25}
-.ad .qa{padding:10px 14px;gap:12px}.ad .qa b{font-size:20px}.ad .qa>div:nth-child(2){min-width:0}.ad .qa .m{display:block;font-size:12px;line-height:1.25}.ad .qa .ar .ic{width:15px;height:15px}
-.ad .g2{gap:10px;margin-top:20px!important}
-.ad .rk{padding:5px 6px;gap:10px}.ad .rk .av{width:30px!important;height:30px!important;font-size:12px!important}.ad .rk b{font-size:14px}.ad .pos2{width:22px;height:22px;font-size:12px}
-.ad .tli{padding-bottom:9px;font-size:13px;line-height:1.4}.ad .tli .m{font-size:11.5px}.ad .tl{padding-left:18px}.ad .tli i{left:-18px;top:5px;width:8px;height:8px;box-shadow:0 0 0 3px #0e0e0e}
-/* membros: uma linha por membro */
-.ad .g.gm:has(.mb){grid-template-columns:1fr;gap:6px}
-.ad .c.mb{display:grid;grid-template-columns:minmax(0,1fr) 48px 150px 530px;align-items:center;gap:6px 14px;padding:8px 12px}
-.ad .mb>.row{display:grid!important;grid-template-columns:36px minmax(0,1fr);gap:2px 10px!important;align-items:center;min-width:0;position:relative}
-.ad .mb>.row>.av{grid-row:1/span 2}.ad .mb>.row>.sp{grid-column:2;justify-self:start;font-size:10.5px;padding:1px 7px}
-.ad .mb .on2{position:absolute;left:26px;top:24px;width:12px;height:12px;border:2px solid #0e0e0e}
-.ad .mb .bd{margin:2px 0 0;display:flex;width:fit-content;max-width:100%;font-size:9.5px;padding:0 6px;gap:3px}.ad .mb .bd .ic{width:10px;height:10px}
-.ad .mb .av{width:36px!important;height:36px!important;font-size:15px!important;border-width:1.5px}
-.ad .mb h3{font-size:14.5px!important;line-height:1.2}.ad .mb .m{font-size:12px}
-.ad .mb .mbs{display:contents}
-.ad .mb .mbs>div{min-width:0}.ad .mb .mbs .m{font-size:10.5px;line-height:1.1;text-transform:uppercase;letter-spacing:.06em}
-.ad .mb .big2{font-size:18px;line-height:1.15}
-.ad .mb .mbs select{margin:2px 0 0;padding:4px 7px;font-size:12.5px;border-radius:8px}
-.ad .mb .mba{justify-content:flex-end;gap:3px;flex-wrap:nowrap}
-.ad .mb .mba .btn{padding:4px 7px;white-space:nowrap}
-.ad .mb.ban{opacity:.55}
-.ad .flt{gap:8px}.ad .flt select{margin-bottom:10px}.ad .sbx input{margin-bottom:10px;padding-left:36px}
-/* missões */
-.ad .hd{gap:12px;margin-bottom:12px;padding:12px 14px}.ad .hd .av{width:44px!important;height:44px!important;font-size:18px!important}.ad .hd h3{font-size:16px}.ad .hd .m{font-size:12.5px}
-.ad .g.gm:has(.mfc){grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
-.ad .mfc{padding:11px 13px}.ad .mfc .av{width:34px!important;height:34px!important;font-size:14px!important}.ad .mfc h3{font-size:14.5px!important}
-.ad .mfc .pb{margin:9px 0 8px;height:5px}.ad .mfc .m{font-size:12px}.ad .mfc .mst{gap:4px}
-.ad .sp{padding:2px 8px;font-size:11.5px}
-.ad .mrow{gap:12px;margin-bottom:8px}.ad .mrow h3{font-size:15px;margin:2px 0 3px}.ad .mra{gap:6px}.ad .mra b{font-size:15px}.ad .mrow .grow{min-width:200px}
-/* denúncias e chamados */
-.ad .rl{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px;align-items:start}
-.ad .rp{gap:9px;padding:12px 14px}
-.ad .rpw{gap:10px}.ad .who{gap:8px}.ad .who .av{width:28px!important;height:28px!important;font-size:12px!important}.ad .who b{font-size:13.5px}
-.ad .rpm{padding:8px 12px;font-size:13px}.ad .rpm .kl{font-size:10px}
-.ad .rph .m{font-size:12px}
-.ad .chips{gap:5px;margin-bottom:8px}.ad .su-fl .chip{min-height:28px;padding:0 11px;font-size:12px}
-/* badges, avisos, configurações */
-.ad .bgt{padding:7px 10px;margin-bottom:6px}.ad .bgt .bi{width:32px;height:32px;font-size:17px}
-.ad .tpc{gap:4px}.ad .tpc h3{font-size:14.5px;margin-top:4px}.ad .tpc .m{font-size:12.5px}.ad .tpc .row{padding-top:6px;gap:5px}
-.ad .g.gm:has(.tpc){grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.ad .tpa{min-height:96px;gap:6px}
-.ad .hl{gap:10px}.ad .hl .pb{margin:6px 0 0}.ad .stg{font-size:15px}
-.ad .c.row>div[style*="width:96px"]{width:64px!important;height:64px!important;border-radius:11px!important}
-.ad .emp{padding:26px;gap:6px}
-.ad table th,.ad table td{padding:7px 8px}
-@media(max-width:1200px){.ad .c.mb{grid-template-columns:minmax(150px,1fr) 52px 150px}.ad .mb .mba{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}}
-.ad .mls{display:grid;gap:3px;margin-top:9px}.ad .ml{display:flex;gap:6px;align-items:baseline;font-size:12px;line-height:1.3;min-width:0}.ad .ml span{color:#8a8a8a;font-size:10px;text-transform:uppercase;letter-spacing:.06em;flex:none;min-width:38px}.ad .ml b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}.ad .ml i{font-style:normal;color:#bbb;flex:none}
-/* correções: classes do chat (.rl, .stg) vazavam para o painel */
-.ad .rl{display:grid;padding:0;margin:0;border:0;border-radius:0;font-size:inherit;font-weight:inherit;letter-spacing:normal;color:inherit;vertical-align:baseline}
-.ad .stg{display:flex;grid-template-columns:none;max-height:none;overflow:visible;padding:0;border-top:0;gap:8px;font-size:15px}
-.ad .tpc>.row:first-child{margin-top:0;padding-top:0}.ad .tpc>.row:last-child{margin-top:auto}
-.ad .hl .ti{width:30px;height:30px;border-radius:9px}.ad .hl .ti .ic{width:15px;height:15px}.ad .hl b{font-size:13.5px}.ad .hl .m{font-size:12px}
-@media(max-width:760px){main:has(.ad>.sb){padding-top:14px}.ad:has(>.sb){grid-template-columns:minmax(0,1fr);gap:10px}.ad .sb{max-height:none;overflow-y:visible;padding:6px}.ad .sb a{padding:6px 11px}.ad .rl{grid-template-columns:1fr}.ad section>.g:has(.sc){grid-template-columns:repeat(2,minmax(0,1fr))}.ad .g.gm:has(.mfc){grid-template-columns:repeat(2,minmax(0,1fr))}.ad .c.mb{grid-template-columns:minmax(0,1fr) 52px 120px}}
 </style></head><body>
 <header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -422,27 +341,10 @@ const FBKEY='AIzaSyCHl6HLHDPdQPF11hUeyKxSLLFLK9RrMNo';
 const CL=['🏴‍☠️ IMPARÁVEL','👑 MASTER','🥇 PRO','🏅 SEMI-PRO','🎖️ MEDIANO','🥉 MEDIANO PRA NOOB','🧱 NOOB','🤖 BOT'];
 const CD=['Topo da hierarquia.','Braço direito do VØRTEX.','Desempenho de elite.','Quase no topo.','Nível sólido e estável.','Evoluindo rumo ao meio.','Em fase de aprendizado.','Classe inicial de todo membro.'];
 const RULES=[['1. REGRAS DAS PARTIDAS',['Não repetir Brawlers na mesma partida, seja aliado ou adversário.','Para usar o favorito de outro membro, peça autorização e avise o proprietário.','A preferência é do proprietário.']],['2. BRAWLERS FAVORITOS',['Autorização do Dono ou administração é obrigatória.','Máximo de 3 favoritos por membro.','Um novo favorito a cada 7 dias.','O Dono pode abrir exceções.']],['3. DESAFIOS SEMANAIS',['Desafio no modo Duelo, valendo 5 pontos.','Não pode ser recusado sem justificativa aceita.','O vencedor poderá reivindicar um favorito do adversário.','Se o Dono vencer, os favoritos permanecem inalterados.','Depende da aprovação do Dono ou da administração.']],['4. DEMOCRACIA E DECISÕES',['Membros podem participar de votações coletivas.','O Dono possui autoridade final e não pode ser removido por votação.','As decisões devem respeitar a hierarquia.']],['5. CLASSES E PROMOÇÕES',['Classes definidas pelo desempenho e avaliação administrativa.','Qualquer membro pode solicitar avaliação.','Autoavaliações são excepcionais e exigem evidências.','Desempenho insatisfatório não gera promoção.']],['6. ATIVIDADE SEMANAL',['Participar de pelo menos uma confrontação por semana.','Inatividade pode resultar em rebaixamento.','Ausências justificadas podem ser aceitas por até 1 mês.']],['7. SUB DONO',['Escolhido mensalmente por formulário.','Critérios definidos pelo Dono.','Cargo temporário, sujeito a reavaliação.']],['8. CONSIDERAÇÕES FINAIS',['Desconhecer as regras não justifica descumprimento.','Casos não previstos serão analisados pela administração.','Respeito à hierarquia e aos membros é obrigatório.']]];
-const NT={daily:[
-{n:'Craque do futebol',d:'Vença 2 partidas de Futebol Brawl.',g:'2 vitórias',r:6},
-{n:'Dono da zona',d:'Vença 2 partidas de Zona Estratégica.',g:'2 vitórias',r:6},
-{n:'Nocaute limpo',d:'Vença 2 partidas de Nocaute.',g:'2 vitórias',r:6},
-{n:'Sobrevivente',d:'Termine no top 3 em 3 partidas de Combate.',g:'3 vezes no top 3',r:6},
-{n:'Troféus em alta',d:'Ganhe 30 troféus hoje.',g:'+30 troféus',r:7},
-{n:'Dupla afiada',d:'Vença 3 partidas jogando com um membro do clã.',g:'3 vitórias em dupla',r:8},
-{n:'Bateria total',d:'Jogue 10 partidas hoje.',g:'10 partidas',r:6},
-{n:'Volta por cima',d:'Vença uma partida logo depois de uma derrota, 2 vezes.',g:'2 viradas',r:7}],
-mega:[
-{n:'Maratona de vitórias',d:'Vença 15 partidas hoje.',g:'15 vitórias',r:12},
-{n:'Imparável',d:'Consiga 7 vitórias consecutivas.',g:'7 seguidas',r:15},
-{n:'Rei dos modos',d:'Vença pelo menos 1 partida em 5 modos de jogo diferentes.',g:'5 modos',r:12},
-{n:'Dia de esquadrão',d:'Vença 5 partidas jogando em time com membros do clã.',g:'5 vitórias com o clã',r:12},
-{n:'Coleção de troféus',d:'Ganhe 80 troféus hoje.',g:'+80 troféus',r:15},
-{n:'Mão de ferro',d:'Vença 8 partidas sem trocar de Brawler.',g:'8 vitórias, 1 Brawler',r:12}]};
-const T0=()=>{const b=T00();['daily','mega'].forEach(k=>NT[k].forEach(t=>b[k].push({...t})));b.v=1;return b};
-const T00=()=>({daily:[{n:'Vitória tripla',d:'Vença 3 partidas hoje.',g:'3 vitórias',r:5},{n:'Cinco vitórias',d:'Consiga 5 vitórias hoje.',g:'5 vitórias',r:5},{n:'Variedade',d:'Jogue com 3 Brawlers diferentes.',g:'3 Brawlers',r:5},{n:'Em equipe',d:'Participe de partidas com membros do clã.',g:'1 partida com o clã',r:5},{n:'Em sequência',d:'Consiga uma sequência de vitórias.',g:'3 seguidas',r:5}],mega:[{n:'Dezena vitoriosa',d:'Vença 10 partidas hoje.',g:'10 vitórias',r:5},{n:'Invencível',d:'Consiga 5 vitórias consecutivas.',g:'5 seguidas',r:5},{n:'Confronto do clã',d:'Participe de confrontações com o clã.',g:'1 confronto',r:5},{n:'Estrategista',d:'Vença partidas com diferentes estratégias.',g:'3 estratégias',r:5}]});
+const T0=()=>({daily:[{n:'Vitória tripla',d:'Vença 3 partidas hoje.',g:'3 vitórias',r:5},{n:'Cinco vitórias',d:'Consiga 5 vitórias hoje.',g:'5 vitórias',r:5},{n:'Variedade',d:'Jogue com 3 Brawlers diferentes.',g:'3 Brawlers',r:5},{n:'Em equipe',d:'Participe de partidas com membros do clã.',g:'1 partida com o clã',r:5},{n:'Em sequência',d:'Consiga uma sequência de vitórias.',g:'3 seguidas',r:5}],mega:[{n:'Dezena vitoriosa',d:'Vença 10 partidas hoje.',g:'10 vitórias',r:5},{n:'Invencível',d:'Consiga 5 vitórias consecutivas.',g:'5 seguidas',r:5},{n:'Confronto do clã',d:'Participe de confrontações com o clã.',g:'1 confronto',r:5},{n:'Estrategista',d:'Vença partidas com diferentes estratégias.',g:'3 estratégias',r:5}]});
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DB={u:[],h:[],m:[],l:[],p:[],t:T0()};DB.bd=DB.bd||[{id:-1,n:'Veterano',i:'🛡️'},{id:-2,n:'Campeão de evento',i:'🏆'},{id:-3,n:'MVP',i:'⭐'}];DB.fr=DB.fr||[];DB.r=DB.r||[];DB.cr=DB.cr||[];DB.sp=DB.sp||[];
-let NI=0;const sv=()=>{FBU&&push()},nid=()=>Date.now()*1000+((NI=(NI+1)%100)*10+Math.floor(Math.random()*10)),now=()=>new Date().toISOString(),day=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fd=s=>new Date(s).toLocaleString('pt-BR');
+let NI=0;const sv=()=>{FBU&&push()},nid=()=>Date.now()*1000+((NI=(NI+1)%100)*10+Math.floor(Math.random()*10)),now=()=>new Date().toISOString(),day=()=>new Date().toLocaleDateString('sv'),fd=s=>new Date(s).toLocaleString('pt-BR');
 const log=(by,a)=>{DB.l.unshift({id:nid(),at:now(),by,a});DB.l=DB.l.slice(0,500)};
 // Sessão persistente: guarda o login no localStorage (sobrevive a fechar o site/app)
 const SS=(()=>{try{localStorage.setItem('_vt','1');localStorage.removeItem('_vt');return localStorage}catch(e){return sessionStorage}})();
@@ -465,7 +367,6 @@ const rank=()=>DB.u.filter(u=>u.role=='MEMBER'&&u.st=='ok').sort((a,b)=>b.pts-a.
 const V=id=>$('#'+id).value.trim();
 const A=f=>async(...a)=>{try{const o=own();await f(o,...a);sv();go(1);toast('Ação concluída.')}catch(e){toast(e.message);go(1)}};
 function pts(uid,dl,r,by){const u=DB.u.find(x=>x.id==uid);if(!u||u.role!='MEMBER')throw new Error('Membro inválido.');if(!Number.isInteger(dl)||!dl||Math.abs(dl)>100000)throw new Error('Quantidade inválida.');if(!r)throw new Error('Informe o motivo.');const n=u.pts+dl;if(n<0)throw new Error('A pontuação não pode ficar negativa.');DB.h.unshift({id:nid(),uid,d:dl,a:u.pts,n,r,by,at:now()});u.pts=n;u.last=now();log(by,`${dl>0?'+':''}${dl} pts para ${u.name} (${r})`)}
-function seedN(){if(window.SN||Date.now()<NOEM)return;const u=cur();if(!u||u.role!='OWNER'||!HT||!FBU||!SYNCED||!DB.t||!DB.t.daily||!DB.t.mega||DB.t.v>=1)return;['daily','mega'].forEach(k=>NT[k].forEach(t=>{if(!DB.t[k].some(x=>x.n==t.n))DB.t[k].push({...t})}));window.SN=1;DB.t.v=1;sv()}
 let NOEM=0;function seedT(){const u=cur();if(!u||u.role!='OWNER'||HT||!FBU||!SYNCED||!DB.t||!DB.t.daily||!DB.t.mega)return;HT=true;EXTRA.t=cl(DB.t);sv()}
 // no maximo 2 missoes ativas por membro (1 diaria + 1 mega): as nao concluidas de dias anteriores saem quando entram as novas
 // denuncias tambem viram chamado na categoria Denuncia do Suporte (organizado e com resposta ao membro)
@@ -473,8 +374,6 @@ function spRep(by,uid,txt,ref){const x=DB.u.find(y=>String(y.id)==String(uid));D
 function spSync(ref,o,txt){const t=DB.sp.find(x=>x.rf&&x.rf.c==ref.c&&String(x.rf.id)==String(ref.id));if(!t)return;t.rm=txt;t.rb=o.nick||o.name;t.ra=now();t.s='respondida'}
 function expM(uid,d){const n=DB.m.length;DB.m=DB.m.filter(m=>!(String(m.uid)==String(uid)&&m.s=='PENDENTE'&&m.date!=d));return n-DB.m.length}
 function ensureM(){const u=cur();if(!u||u.role!='MEMBER'||!HT||Date.now()<NOEM)return;const d=day();let c=expM(u.id,d)?1:0;['daily','mega'].forEach(k=>{const T=DB.t[k];if(!T||!T.length||DB.m.some(m=>m.uid==u.id&&m.date==d&&m.k==k))return;const i=Math.floor(Math.random()*T.length),t=T[i];DB.m.push({id:nid(),uid:String(u.id),date:d,k,ti:String(i),n:t.n,d:t.d,g:t.g,r:t.r,s:'PENDENTE'});c=1});c&&sv()}
-// Limpa missões que o jogador não enxerga: pendentes de outros dias, repetidas ou de contas que não existem mais
-function fixM(){const o=cur();if(!o||!(o.role=='OWNER'||o.adm)||!HT||(FBU&&!SYNCED)||Date.now()<NOEM)return;const lim=new Date(Date.now()-2*864e5).toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),ids=new Set(DB.u.map(x=>String(x.id))),gk=m=>m.uid+'|'+m.date+'|'+m.k,top={};DB.m.forEach(m=>{if(m.s=='PENDENTE'&&(!(gk(m) in top)||m.id>top[gk(m)]))top[gk(m)]=m.id});const L=DB.m.filter(m=>m.s!='PENDENTE'||(ids.has(String(m.uid))&&String(m.date)>=lim&&m.id==top[gk(m)]));if(L.length!=DB.m.length){DB.m=L;sv()}}
 const AM=f=>async(...a)=>{try{const o=cur();if(!o||!(o.role=='OWNER'||o.adm))throw new Error('Acesso negado.');await f(o,...a);sv();go(1);toast('Ação concluída.')}catch(e){toast(e.message);go(1)}};
 const dlg=o=>new Promise(res=>{
  const old=$('#md');old&&old.remove();const m=document.createElement('div');m.id='md';const F=o.f||[];
@@ -634,7 +533,7 @@ return`<div class="g">${stile('mem',a,'membros')}${stile('trophy',b,'pontos dist
 <div class="g2" style="margin-top:34px"><div class="c"><h3 class="ch">${ico('trophy',18)}Top 5 do ranking</h3>${top.map((u,i)=>`<a class="rk" href="#prof/${u.id}"><span class="pos2">${i+1}</span>${av(u,36)}<span class="grow"><b>${E(u.nick||u.name)}</b><small>${CL[u.cls]}</small></span><b>${u.pts} pts</b></a>`).join('')||'<p class="m">Sem membros.</p>'}</div>
 <div class="c"><h3 class="ch">${ico('log',18)}Atividade recente</h3><div class="tl">${DB.l.slice(0,7).map(l=>`<div class="tli">${E(l.a)}<div class="m">${E(l.by)} · ${fd(l.at)}</div></div>`).join('')||'<p class="m">Sem atividades.</p>'}</div></div></div>`},
 
-mem(){const q=(window.q||'').toLowerCase(),cl=window.fcl??'',fs=window.fs||'',O=cur().role=='OWNER',L=DB.u.filter(u=>u.role=='MEMBER'&&(u.name+' '+(u.nick||'')).toLowerCase().includes(q)&&(cl===''||u.cls==cl)&&(!fs||u.st==fs)).sort((x,y)=>(y.pts||0)-(x.pts||0)||String(x.nick||x.name).localeCompare(String(y.nick||y.name)));
+mem(){const q=(window.q||'').toLowerCase(),cl=window.fcl??'',fs=window.fs||'',O=cur().role=='OWNER',L=DB.u.filter(u=>u.role=='MEMBER'&&(u.name+' '+(u.nick||'')).toLowerCase().includes(q)&&(cl===''||u.cls==cl)&&(!fs||u.st==fs));
 return`<div class="row flt">${sbox('Buscar por nome ou nick').replace('class="sbx"','class="sbx" style="flex:2;min-width:170px"')}<select style="flex:1;min-width:140px" onchange="window.fcl=this.value;go(1)"><option value="">Todas as classes</option>${CL.map((c,i)=>`<option value="${i}" ${cl!==''&&cl==i?'selected':''}>${c}</option>`).join('')}</select><select style="flex:1;min-width:120px" onchange="window.fs=this.value;go(1)"><option value="">Todos</option><option value="ok" ${fs=='ok'?'selected':''}>Ativos</option><option value="sus" ${fs=='sus'?'selected':''}>Banidos</option></select></div><p class="m" style="margin:0 0 14px">${L.length} membro(s)</p>
 <div class="g gm">${L.map(u=>{const s=st(u)[1];return`<div class="c mb${u.st!='ok'?' ban':''}"><div class="row" style="gap:12px;flex-wrap:nowrap">${av(u,52)}<div class="grow"><h3 style="font-size:17px">${nm(u)}</h3><div class="m">@${E(u.name)}</div></div>${u.st!='ok'?`<span class="sp n">${ico('ban',13)}Banido</span>`:`<span class="on2${s=='Online'?' o':''}" title="${s}"></span>`}</div>
 <div class="mbs"><div><div class="m">Pontos</div><div class="big2">${u.pts}</div></div><div><div class="m">Classe</div>${O?`<select onchange="ad.cls(${u.id},this.value)">${CL.map((c,i)=>`<option value="${i}" ${i==u.cls?'selected':''}>${c}</option>`).join('')}</select>`:`<b>${CL[u.cls]}</b>`}</div></div>
@@ -642,7 +541,7 @@ return`<div class="row flt">${sbox('Buscar por nome ou nick').replace('class="sb
 
 mis(){const np=DB.m.filter(m=>m.s=='PENDENTE').length,head=`<div class="c hd"><div class="ti">${ico('mis',22)}</div><div class="grow"><h3>Painel de missões</h3><p class="m" style="margin-top:4px">${np} em progresso aguardando sua decisão. Concluir paga a recompensa uma única vez e atualiza o ranking.</p></div><div class="row" style="gap:8px">${ib('plus','Dar missões a quem não tem',"ad.gen('missing')")}${ib('zap','Sortear novas para todos',"ad.gen('new')",1)}</div></div>`,mem=DB.u.filter(u=>u.role=='MEMBER'),sel=MV.u&&mem.find(u=>String(u.id)==String(MV.u));
 if(!sel){MV.u=null;const rows=mem.map(u=>({u,c:msum(DB.m.filter(m=>String(m.uid)==String(u.id)))})).sort((a,b)=>b.c.P-a.c.P||b.c.T-a.c.T);
-return head+`<h3 class="sec" style="margin-top:0">${ico('mem',18)}Fichas dos membros</h3><div class="g gm">${rows.map(({u,c})=>{const p=c.T?Math.round(c.C/c.T*100):0;return`<div class="c mfc" style="cursor:pointer" tabindex="0" onclick="mvs('u','${u.id}')" onkeydown="if(event.key=='Enter')mvs('u','${u.id}')"><div class="row" style="gap:12px;flex-wrap:nowrap">${av(u,48)}<div class="grow"><h3 style="font-size:17px">${E(u.nick||u.name)}</h3><div class="m">@${E(u.name)}</div></div><span class="ar" style="opacity:.5">${ico('arrow',18)}</span></div><div class="pb" title="${p}% concluídas"><i style="width:${p}%"></i></div><div class="mst"><span class="sp p">${ico('clock',13)}${c.P}</span><span class="sp c">${ico('check',13)}${c.C}</span><span class="sp n">${ico('x',13)}${c.R}</span></div>${(()=>{const pe=DB.m.filter(m=>String(m.uid)==String(u.id)&&m.s=='PENDENTE').sort((a,b)=>b.id-a.id),ln=['daily','mega'].map(k=>{const m=pe.find(x=>x.k==k);return m?`<div class="ml"><span>${k=='mega'?'Mega':'Diária'}</span><b>${E(m.n)}</b><i>+${m.r}</i></div>`:''}).join('');return ln?`<div class="mls">${ln}</div>`:`<div class="mls"><div class="ml"><span>Nenhuma missão em andamento</span></div></div>`})()}<div class="m" style="margin-top:8px">+${c.pts} pts em missões</div></div>`}).join('')||emp('mem','Sem membros.')}</div>`}
+return head+`<h3 class="sec" style="margin-top:0">${ico('mem',18)}Fichas dos membros</h3><div class="g gm">${rows.map(({u,c})=>{const p=c.T?Math.round(c.C/c.T*100):0;return`<div class="c mfc" style="cursor:pointer" tabindex="0" onclick="mvs('u','${u.id}')" onkeydown="if(event.key=='Enter')mvs('u','${u.id}')"><div class="row" style="gap:12px;flex-wrap:nowrap">${av(u,48)}<div class="grow"><h3 style="font-size:17px">${E(u.nick||u.name)}</h3><div class="m">@${E(u.name)}</div></div><span class="ar" style="opacity:.5">${ico('arrow',18)}</span></div><div class="pb" title="${p}% concluídas"><i style="width:${p}%"></i></div><div class="mst"><span class="sp p">${ico('clock',13)}${c.P}</span><span class="sp c">${ico('check',13)}${c.C}</span><span class="sp n">${ico('x',13)}${c.R}</span></div><div class="m" style="margin-top:10px">+${c.pts} pts em missões</div></div>`}).join('')||emp('mem','Sem membros.')}</div>`}
 const mine=DB.m.filter(m=>String(m.uid)==String(sel.id)).sort((a,b)=>b.id-a.id),c=msum(mine),sp=msplit(mine),f=MV.f||'P',L=sp[f];
 return head+`<button class="btn s o" onclick="mvs('u',null)" style="margin-bottom:14px">${ico('arrow',14).replace('<svg','<svg style="transform:scaleX(-1)"')} Todos os membros</button><div class="c hd">${av(sel,60)}<div class="grow"><h3>${E(sel.nick||sel.name)}</h3><div class="m">@${E(sel.name)} · +${c.pts} pts ganhos em missões</div></div><div class="row" style="gap:6px"><span class="sp p">${ico('clock',13)}${c.P}</span><span class="sp c">${ico('check',13)}${c.C}</span><span class="sp n">${ico('x',13)}${c.R}</span></div></div>${mtabs(c,f,"mvs.bind(null,'f')")}${L.map(m=>`<div class="c mrow${m.k=='mega'?' mg':''}"><div class="ti">${ico(m.k=='mega'?'star':'zap',20)}</div><div class="grow"><div class="kl">${m.k=='mega'?'Mega missão':'Missão diária'} · ${m.date}</div><h3>${E(m.n)}</h3><p class="m">${E(m.d)}</p>${m.by?`<div class="m" style="margin-top:6px">Decidido por ${E(m.by)}</div>`:''}</div><div class="mra"><b>+${m.r} pts</b>${spill(m.s)}${m.s=='PENDENTE'?`<div class="row">${ib('check','Concluir',`ad.done(${m.id})`)}${ib('x','Rejeitar',`ad.rej(${m.id})`,1)}${ib('edit','Editar',`ad.edm(${m.id})`,1)}</div>`:''}</div></div>`).join('')||emp('mis','Nenhuma missão nesta aba.')}`},
 
@@ -665,7 +564,7 @@ return`<h3 class="sec" style="margin-top:0">${ico('wrench',18)}Manutenção</h3>
 <h3 class="sec">${ico('layers',18)}Hierarquia</h3><div class="g">${CL.map((c,i)=>{const n=DB.u.filter(u=>u.role=='MEMBER'&&u.cls==i).length;return`<div class="c"><div class="hl"><div class="ti">${ico('layers',20)}</div><div class="grow"><b>${c}</b><div class="m">${n} membro(s)</div></div></div><div class="pb"><i style="width:${Math.round(n/tot*100)}%"></i></div></div>`}).join('')}</div>
 <h3 class="sec">${ico('zap',18)}Modelos de missões diárias</h3>${tp('daily')}<h3 class="sec">${ico('star',18)}Modelos de mega missões</h3>${tp('mega')}`}});
 
-Object.assign(ad,{gen:A(async(o,mode)=>{const d=day(),M=DB.u.filter(u=>u.role=='MEMBER'&&u.st=='ok');if(!M.length)throw new Error('Não há membros ativos.');if(!DB.t||!DB.t.daily.length||!DB.t.mega.length)throw new Error('Cadastre ao menos 1 modelo de cada tipo em Configurações.');await cf(mode=='new'?'Sortear missões novas de hoje para TODOS os membros? As pendentes serão trocadas e quem já concluiu ou recusou hoje também ganha uma nova. O histórico de quem já concluiu fica salvo.':'Dar as missões de hoje a todos os membros que ainda não receberam?',{t:'Atualizar missões',i:'✓',ok:'Confirmar'});let n=0;M.forEach(u=>{expM(u.id,d);['daily','mega'].forEach(k=>{const has=DB.m.filter(m=>String(m.uid)==String(u.id)&&m.date==d&&m.k==k),T=DB.t[k];let P=T.map((t,i)=>i);if(mode=='new'){const vistos=new Set(has.map(m=>m.n)),f=P.filter(i=>!vistos.has(T[i].n));if(f.length)P=f;DB.m=DB.m.filter(m=>!(has.includes(m)&&m.s=='PENDENTE'))}else if(has.length)return;const i=P[Math.floor(Math.random()*P.length)],t=T[i];DB.m.push({id:nid(),uid:String(u.id),date:d,k,ti:String(i),n:t.n,d:t.d,g:t.g,r:t.r,s:'PENDENTE'});n++})});log(o.name,`Missões de hoje atualizadas (${n} nova(s), ${M.length} membro(s))`);if(FBU)setTimeout(async()=>{try{const r=await fbf(FBU+'/vx/m.json');if(!r.ok)return;const L=Object.values(await r.json()||{}),ok=M.every(u=>['daily','mega'].every(k=>L.some(m=>String(m.uid)==String(u.id)&&m.date==d&&m.k==k&&m.s=='PENDENTE')));toast(ok?'Confirmado no servidor: '+M.length+' membros receberam missão nova.':'Atenção: o servidor não salvou todas as missões. Recarregue a página e tente de novo.')}catch(e){}},3500)})});
+Object.assign(ad,{gen:A(async(o,mode)=>{const d=day(),M=DB.u.filter(u=>u.role=='MEMBER'&&u.st=='ok');if(!M.length)throw new Error('Não há membros ativos.');if(!DB.t||!DB.t.daily.length||!DB.t.mega.length)throw new Error('Cadastre ao menos 1 modelo de cada tipo em Configurações.');await cf(mode=='new'?'Sortear novas missões de hoje para todos os membros? As que ainda estão pendentes serão trocadas. As já concluídas ou rejeitadas ficam como estão.':'Dar as missões de hoje a todos os membros que ainda não receberam?',{t:'Atualizar missões',i:'✓',ok:'Confirmar'});let n=0;M.forEach(u=>{expM(u.id,d);['daily','mega'].forEach(k=>{const has=DB.m.filter(m=>m.uid==u.id&&m.date==d&&m.k==k);if(mode=='new'){if(has.some(m=>m.s!='PENDENTE'))return;DB.m=DB.m.filter(m=>!has.includes(m))}else if(has.length)return;const T=DB.t[k],i=Math.floor(Math.random()*T.length),t=T[i];DB.m.push({id:nid(),uid:String(u.id),date:d,k,ti:String(i),n:t.n,d:t.d,g:t.g,r:t.r,s:'PENDENTE'});n++})});log(o.name,`Missões de hoje atualizadas (${n} nova(s), ${M.length} membro(s))`)})});
 const lockNow=()=>{const u=cur(),me=DB.u.find(x=>x.id==SS.vx);return!!((me&&me.st!='ok')||(DB.mt&&DB.mt.on&&!(u&&(u.role=='OWNER'||u.adm))))};
 const FA=f=>async(...a)=>{try{const u=cur();if(!u)throw new Error('Faça login.');toast(await f(u,...a)||'Atualizado.');sv();go(1)}catch(e){toast(e.message)}};
 const rel=(a,b)=>DB.fr.find(f=>(f.a==a&&f.b==b)||(f.a==b&&f.b==a));
@@ -1119,7 +1018,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(PRIV[p]&&!u){location.hash='#login';return}
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
- ensureM();fixM();seedT();seedN();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
+ ensureM();seedT();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
  $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['rules','Regulamento'],['sup','Suporte'+suNb()]];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
@@ -1227,8 +1126,8 @@ async function callTick(){const C=CAL;if(!C||C.busy)return;{const ps=Object.valu
  }catch(e){console.warn(e)}finally{C.busy=0}}
 
 function callUI(){const C=CAL,el=document.createElement('div');el.id='call';
- const btn=(id,ico,txt,cls='')=>`<button type="button" class="cbt ${cls}" id="${id}" aria-label="${txt}"><i>${ico}</i><span>${txt}</span></button>`;
- el.innerHTML=`<div class="clh"><button type="button" id="clmin" aria-label="Minimizar call">⌄</button><div class="cli"><b></b><span></span></div></div><div class="clg"></div><div class="clc">${btn('clm','🎤','Mutar')}${C.video?btn('clv','📷','Câmera')+btn('clsw','🔄','Virar'):''}${btn('clx','📞','Sair','end')}</div>`;
+ const btn=(id,ico,txt,cls='')=>`<button type="button" class="cbt ${cls}" id="${id}" aria-label="${txt}" title="${txt}"><i>${ico}</i><span>${txt}</span></button>`;
+ el.innerHTML=`<div class="clh"><button type="button" id="clmin" aria-label="Minimizar call">⌄</button><div class="cli"><b></b><span></span></div></div><div class="clg"></div><div class="clc">${btn('clm','🎤','Mutar')}${C.video?btn('clv','📹','Câmera')+btn('clsw','🔄','Virar'):''}${btn('clx','📞','Sair','end')}</div>`;
  document.body.appendChild(el);el.querySelector('.cli b').textContent=C.fid?uname(C.fid):C.room=='adm'?'Call da Administração':'Chat Global';
  let POS=null;try{POS=JSON.parse(localStorage.getItem('vxcp')||'null')}catch(e){}
 const place=()=>{if(!POS)return;const w=el.offsetWidth||340,h=el.offsetHeight||56,x=Math.max(0,Math.min(innerWidth-w,POS.x)),y=Math.max(0,Math.min(innerHeight-h,POS.y));el.style.inset='auto';el.style.left=x+'px';el.style.top=y+'px'};
@@ -1242,9 +1141,9 @@ el.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDef
 const rsz=()=>{if(CAL!==C){removeEventListener('resize',rsz);return}el.classList.contains('min')&&place()};addEventListener('resize',rsz);
 
  $('#clx').onclick=e=>{e.stopPropagation();callEnd()};
- const flip=(b,off,ico,txt)=>{b.classList.toggle('off',off);b.querySelector('i').textContent=ico;b.querySelector('span').textContent=txt;b.setAttribute('aria-label',txt)};
- $('#clm').onclick=e=>{e.stopPropagation();const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;flip($('#clm'),!t.enabled,t.enabled?'🎤':'🔇',t.enabled?'Mutar':'Mutado');callTiles()};
- if(C.video){$('#clv').onclick=e=>{e.stopPropagation();const t=C.stream.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;flip($('#clv'),!t.enabled,t.enabled?'📷':'🚫',t.enabled?'Câmera':'Desligada');callTiles()};
+ const flip=(b,off,ico,txt)=>{b.classList.toggle('off',off);b.querySelector('i').textContent=ico;b.querySelector('span').textContent=txt;b.setAttribute('aria-label',txt);b.title=txt};
+ $('#clm').onclick=e=>{e.stopPropagation();const t=C.stream.getAudioTracks()[0];t.enabled=!t.enabled;flip($('#clm'),!t.enabled,t.enabled?'🎤':'🔕',t.enabled?'Mutar':'Mutado');callTiles()};
+ if(C.video){$('#clv').onclick=e=>{e.stopPropagation();const t=C.stream.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;flip($('#clv'),!t.enabled,t.enabled?'📹':'📸',t.enabled?'Câmera':'Desligada');callTiles()};
   $('#clsw').onclick=e=>{e.stopPropagation();camSwitch(C)}}
  // brilho em quem está falando
  try{C.ac=new(window.AudioContext||window.webkitAudioContext)();C.ac.resume();const an={},buf=new Uint8Array(256);
@@ -1267,7 +1166,7 @@ function callStatus(){const C=CAL,el=$('#call .cli span');if(!C||!el)return;cons
  if(on&&!C.t0){C.t0=Date.now();vxBlip('up')}
  const s=C.t0?Math.floor((Date.now()-C.t0)/1000):0,tm=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  el.textContent=ps.length?(on?tm+(C.fid?'':' • '+(ps.length+1)+' na call'):'Conectando...'+(ICE_AT?'':' (sem relay'+(ICE_ERR?': '+ICE_ERR:'')+')')):C.fid?'Chamando...':'Esperando alguém entrar...';
- $('#call').classList.toggle('waiting',!ps.length)}
+ $('#call').classList.toggle('waiting',!ps.length);$('#call').classList.toggle('conn',on)}
 
 function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[String(C.me),...Object.keys(C.peers)];
  // na chamada para um amigo, mostra a foto dele enquanto toca
@@ -1279,7 +1178,7 @@ function callTiles(){const C=CAL,g=$('#call .clg');if(!C||!g)return;const ids=[S
   const v=el.querySelector('video'),ms=mine?C.stream:p.ms;v.muted=mine;if(v.srcObject!==ms)v.srcObject=ms;if(v.paused&&ms.getTracks().length)v.play().catch(()=>{});
   const vt=ms.getVideoTracks()[0];el.classList.toggle('back',mine&&C.face=='environment');el.classList.toggle('cam',!!vt&&!vt.muted&&vt.enabled);if(vt)vt.onunmute=vt.onmute=callTiles;
   const mt=mine&&!C.stream.getAudioTracks()[0].enabled;
-  el.querySelector('small').textContent=(mine?'Você':uname(id))+(mt?' 🔇':'')+(!mine&&p.pc.connectionState!='connected'?' (conectando...)':'')}
+  el.querySelector('small').textContent=(mine?'Você':uname(id))+(mt?' 🔕':'')+(!mine&&p.pc.connectionState!='connected'?' (conectando...)':'')}
  g.dataset.n=ids.length;callStatus()}
 
 function ringClose(){const had=RG;RG=null;window.vxRA=null;const el=$('#ring');el&&el.remove();vxStopRing('in');if(had){vxCloseN('call');if(!had.h&&cur()){const m=uname(had.from)+' ligou para você';vxFocus()?toast('📵 Chamada perdida de '+uname(had.from)):vxNotify('📵 Chamada perdida',m,{tag:'missed',hash:'#chat/'+had.from})}}}
@@ -1331,8 +1230,8 @@ userx:'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy=
 gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
 smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
 globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-chev:'<polyline points="6 9 12 15 18 9"/>'});
-const EM={'📞':'phone','📵':'phoff','📹':'video','🏆':'trophy','👑':'crown','⚠':'alert','📲':'phoneapp','🔔':'bell','🔄':'refresh','🛡':'shield','⭐':'star','🎯':'mis','🔥':'flame','❌':'xc','✅':'okc','🚩':'rep','🔇':'volx','🔊':'vol','🚫':'ban','⛔':'ban','🏅':'bdg','🎖':'bdg','🥉':'bdg','🥇':'trophy','🟢':'dotf','⚫':'dotf','🌙':'moon','➕':'plus','➖':'minus','🗑':'trash','🔎':'search','⏳':'clock','⚔':'sword','💬':'msg','✕':'x','✖':'x','✓':'check','🖼':'image','🏷':'tag','👁':'eye','📢':'anc','🎤':'mic','📷':'cam','🏴‍☠':'flame','🧱':'layers','🤖':'cpu','✦':'star','🎉':'star','📝':'edit','✏':'edit','💎':'gem','💔':'userx','⚙':'gear','😊':'smile','⚡':'zap','🌐':'globe','⌄':'chev'},EC={'🟢':'#25d366','⚫':'#666'};
+micoff:'<line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',camoff:'<path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/>',chev:'<polyline points="6 9 12 15 18 9"/>'});
+const EM={'📞':'phone','📵':'phoff','📹':'video','🏆':'trophy','👑':'crown','⚠':'alert','📲':'phoneapp','🔔':'bell','🔄':'refresh','🛡':'shield','⭐':'star','🎯':'mis','🔥':'flame','❌':'xc','✅':'okc','🚩':'rep','🔇':'volx','🔊':'vol','🚫':'ban','⛔':'ban','🏅':'bdg','🎖':'bdg','🥉':'bdg','🥇':'trophy','🟢':'dotf','⚫':'dotf','🌙':'moon','➕':'plus','➖':'minus','🗑':'trash','🔎':'search','⏳':'clock','⚔':'sword','💬':'msg','✕':'x','✖':'x','✓':'check','🖼':'image','🏷':'tag','👁':'eye','📢':'anc','🎤':'mic','📷':'cam','🏴‍☠':'flame','🧱':'layers','🤖':'cpu','✦':'star','🎉':'star','📝':'edit','✏':'edit','💎':'gem','💔':'userx','⚙':'gear','😊':'smile','⚡':'zap','🌐':'globe','⌄':'chev','🔕':'micoff','📸':'camoff'},EC={'🟢':'#25d366','⚫':'#666'};
 const KS=Object.keys(EM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),EMR=new RegExp('('+KS+')️?','g'),EMT=new RegExp(KS),EX=/[\u{1F000}-\u{1FFFF}←-⇿⌀-⏿☀-➿⬀-⯿️‍]/gu,SK='script,style,textarea,input,.ct,#emo,.tk';
 window.nz=s=>String(s).replace(EX,'').replace(/\s+/g,' ').trim();
 const mk=k=>{const s=ico(EM[k],'1.15em');return EC[k]?`<span style="color:${EC[k]}">${s}</span>`:s};
@@ -1423,4 +1322,81 @@ P.badge=function(id){const back=`<button class="btn s o" onclick="history.length
   setInterval(function(){if(!document.hidden)chk()},20000);chk();
 })();
 </script>
+<style>
+/* ===== CALL v2 ===== */
+#call{--g:#34e882;--glass:rgba(255,255,255,.07);--gb:rgba(255,255,255,.13);background:#030706;isolation:isolate;overflow:hidden;animation:vxin .5s cubic-bezier(.2,.9,.3,1)}
+#call::before,#call::after{content:'';position:absolute;pointer-events:none;z-index:-1}
+#call::before{inset:-25%;background:radial-gradient(38% 34% at 18% 18%,rgba(37,211,102,.30),transparent 70%),radial-gradient(34% 34% at 86% 22%,rgba(16,140,120,.24),transparent 70%),radial-gradient(44% 40% at 72% 92%,rgba(24,110,86,.30),transparent 72%),radial-gradient(30% 30% at 8% 88%,rgba(11,70,58,.40),transparent 70%);animation:vxaur 24s ease-in-out infinite alternate}
+#call::after{inset:0;background:linear-gradient(180deg,rgba(3,7,6,.35),transparent 22%,transparent 62%,rgba(3,7,6,.7))}
+@keyframes vxaur{from{transform:translate3d(-2%,1%,0) rotate(-3deg) scale(1)}to{transform:translate3d(3%,-3%,0) rotate(5deg) scale(1.12)}}
+@keyframes vxin{from{opacity:0;transform:scale(1.04)}}
+@keyframes vxtile{from{opacity:0;transform:scale(.95)}}
+@keyframes vxbl{50%{opacity:.35;transform:scale(.75)}}
+@keyframes vxrip{from{transform:scale(1);opacity:.7}to{transform:scale(2.7);opacity:0}}
+@keyframes vxping{0%{box-shadow:0 0 0 0 rgba(52,232,130,.55)}100%{box-shadow:0 0 0 20px rgba(52,232,130,0)}}
+/* topo */
+#call .clh{display:grid;grid-template-columns:46px 1fr 46px;align-items:start;padding:max(14px,env(safe-area-inset-top)) 16px 4px}
+#call #clmin{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:20px;display:grid;place-items:center;transition:background .2s,transform .2s}
+#call #clmin:hover{background:rgba(255,255,255,.16);transform:translateY(1px)}
+#call .cli{margin:0;align-items:center;gap:8px;padding-top:2px;min-width:0}
+#call .cli b{font-size:clamp(18px,2.4vw,22px);font-weight:750;letter-spacing:-.015em;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#call .cli span{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:600;color:#d3efe2;font-variant-numeric:tabular-nums}
+#call .cli span::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:#f5c542}
+#call.conn .cli span::before{background:var(--g);box-shadow:0 0 10px var(--g)}
+#call.waiting .cli span::before{animation:vxbl 1.3s ease-in-out infinite}
+/* grade */
+#call .clg{position:relative;max-width:1120px;gap:14px;padding:10px 18px 14px;--avs:clamp(96px,24vmin,176px)}
+#call .clg[data-n="3"],#call .clg[data-n="4"]{--avs:clamp(72px,15vmin,120px)}
+#call .clg[data-n="5"],#call .clg[data-n="6"]{--avs:clamp(56px,11vmin,88px)}
+#call .clg[data-n="3"] .clt:last-child{grid-column:1/-1}
+#call .clg[data-n="2"]{grid-template-columns:1fr}
+#call .clg[data-n="2"] .clt.mine{position:absolute;top:24px;right:32px;width:clamp(104px,17vw,208px);height:auto;aspect-ratio:3/4;z-index:6;border-radius:22px;--avs:52px;border-color:rgba(255,255,255,.2);box-shadow:0 18px 46px rgba(0,0,0,.6)}
+#call .clg[data-n="2"] .clt.mine small{left:8px;bottom:8px;padding:3px 9px;font-size:11px}
+#call .clg[data-n="2"] .clt.mine .av{border-width:2px}
+#call .clt{isolation:isolate;border-radius:30px;border:1px solid rgba(255,255,255,.11);background:radial-gradient(120% 90% at 50% 28%,rgba(255,255,255,.10),rgba(255,255,255,.025) 62%),rgba(7,16,13,.55);box-shadow:0 24px 60px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);animation:vxtile .55s cubic-bezier(.2,.9,.3,1) both}
+#call .clt video{z-index:0}
+#call .clt.cam::after{content:'';position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:3;pointer-events:none}
+#call .clt.talk{border-color:rgba(52,232,130,.85);box-shadow:0 0 0 1px rgba(52,232,130,.45),0 0 46px -6px rgba(37,211,102,.6),inset 0 0 50px rgba(37,211,102,.10),0 24px 60px -18px rgba(0,0,0,.7)}
+#call .clt .av{position:relative;z-index:2;width:var(--avs)!important;height:var(--avs)!important;font-size:calc(var(--avs)*.4)!important;border:3px solid rgba(255,255,255,.92);background:linear-gradient(150deg,#26332f,#0e1512);box-shadow:0 14px 40px rgba(0,0,0,.5);transition:box-shadow .25s}
+#call .clt.talk .av{box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 5px rgba(52,232,130,.9),0 0 0 12px rgba(52,232,130,.22)}
+#call .clt.wait .av{animation:none}
+#call .clt.wait::before,#call .clt.wait::after{content:'';position:absolute;left:50%;top:50%;width:var(--avs);height:var(--avs);margin:calc(var(--avs)/-2) 0 0 calc(var(--avs)/-2);border-radius:50%;border:1.5px solid rgba(52,232,130,.65);z-index:1;pointer-events:none;animation:vxrip 2.6s cubic-bezier(.2,.6,.3,1) infinite}
+#call .clt.wait::after{animation-delay:1.3s}
+#call .clt small{z-index:4;left:14px;bottom:14px;max-width:calc(100% - 28px);padding:6px 13px;border-radius:999px;background:rgba(5,10,8,.5);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* dock de controles */
+#call .clc{margin:2px auto max(22px,calc(env(safe-area-inset-bottom) + 12px));width:max-content;max-width:calc(100% - 24px);padding:10px 14px;gap:12px;border-radius:999px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+#call .cbt{position:relative;gap:0}
+#call .cbt span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#call .cbt i{width:58px;height:58px;font-size:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s,transform .2s,box-shadow .2s,color .2s}
+#call .cbt:hover i{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+#call .cbt:active i{transform:scale(.92)}
+#call .cbt.off i{background:#fff;color:#07110d;border-color:#fff;box-shadow:0 10px 26px rgba(255,255,255,.18)}
+#call .cbt.end i{width:66px;height:66px;background:linear-gradient(180deg,#ff6670,#e5303c);border-color:rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(234,57,67,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+/* minimizada */
+#call.min{inset:12px 12px auto auto;width:min(344px,calc(100vw - 24px));height:auto;flex-direction:row;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(18,34,28,.92),rgba(8,15,12,.94));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 0 1px rgba(37,211,102,.3),0 0 44px -10px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.12);animation:none}
+#call.min::before,#call.min::after{display:none}
+#call.min .clh{display:flex;flex:1;min-width:0;padding:6px 6px 6px 18px}
+#call.min .cli{align-items:flex-start;text-align:left;gap:1px;padding:0}
+#call.min .cli b{font-size:14px}
+#call.min .cli span{padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:12px;color:#a9d9c3}
+#call.min .clc{margin:0;width:auto;max-width:none;padding:6px 6px 6px 0;gap:8px;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#call.min .cbt i,#call.min .cbt.end i{width:42px;height:42px;font-size:18px}
+/* chamada recebida */
+#ring.hu{background:linear-gradient(180deg,rgba(20,38,31,.94),rgba(8,15,12,.94));border:1px solid rgba(255,255,255,.13);border-radius:32px;padding:14px 16px 14px 14px;box-shadow:0 26px 64px rgba(0,0,0,.7),0 0 0 1px rgba(37,211,102,.35),0 0 60px -12px rgba(37,211,102,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+#ring.hu .who{gap:14px}
+#ring.hu .who .av{border-width:2px;animation:vxping 1.6s infinite}
+#ring.hu .who b{font-size:18px;letter-spacing:-.01em}
+#ring.hu .who small{display:inline-flex;align-items:center;gap:6px;margin-top:2px;color:#8fe9b8;font-size:13px;font-weight:600}
+#ring.hu .cbt i{width:54px;height:54px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#3fe27f,#1eb556);box-shadow:0 10px 26px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+#ring.hu .cbt.end i{background:linear-gradient(180deg,#ff6670,#e5303c);box-shadow:0 10px 26px rgba(234,57,67,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#ring.hu .cbt span{color:#bfe9d4;font-weight:600}
+@media(max-width:760px){
+#call .clg{padding:6px 10px 10px;gap:10px}
+#call .clt{border-radius:26px}
+#call .clg[data-n="2"] .clt.mine{top:16px;right:20px;width:clamp(92px,28vw,128px);border-radius:18px}
+#call .clc{gap:10px;padding:9px 12px}
+#call .cbt i{width:54px;height:54px}
+#call .cbt.end i{width:62px;height:62px}
+#call.min .cbt i,#call.min .cbt.end i{width:42px;height:42px}}
+</style>
 </body></html>
