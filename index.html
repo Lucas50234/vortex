@@ -1054,14 +1054,18 @@ const SUF=[
 const SUS={c:'all',k:'duvida',t:'',m:'',dv:1,rk:'membro',ru:null,rq:'',rm:'',f:'aberta',o:{},ev:[]};
 // ===== PROVAS (imagem, vídeo ou gravação anexados a uma denúncia) =====
 // Ficam em vx/ev/<id>, separadas das listas que todo membro baixa. Só a administração abre.
-const EVMAX=3,EVTOT=16e6,EVVID=8e6,
+const EVMAX=3,EVTOT=70e6,EVVID=40e6,EVCH=4e6,
 EVOK=/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime|3gpp)|audio\/(mpeg|mp4|aac|ogg|wav|webm))$/,
 EVDU=/^data:(image\/(png|jpeg|webp)|video\/(mp4|webm|quicktime|3gpp)|audio\/(mpeg|mp4|aac|ogg|wav|webm));base64,[A-Za-z0-9+\/=]+$/,
+EVDH=/^data:(video\/(mp4|webm|quicktime|3gpp)|audio\/(mpeg|mp4|aac|ogg|wav|webm));base64,/,
 EVX={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm','3gp':'video/3gpp',mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',wav:'audio/wav',weba:'audio/webm'},
 EVA={'audio/x-m4a':'audio/mp4','audio/mp3':'audio/mpeg','audio/x-wav':'audio/wav','audio/wave':'audio/wav','video/x-m4v':'video/mp4'},
 EVN={i:'Imagem',v:'Vídeo',a:'Gravação de áudio'},EVE={i:'🖼️',v:'🎬',a:'🎙️'};
 const EV={
  keys:null,at:0,bz:0,up:0,urls:[],
+ ch(d){if(d.length<=EVCH)return d;const a=[];for(let i=0;i<d.length;i+=EVCH)a.push(d.slice(i,i+EVCH));return a},
+ jn(d){return Array.isArray(d)?d.join(''):d&&typeof d=='object'?Object.values(d).join(''):String(d||'')},
+ ok(k,d){return k=='i'?EVDU.test(d):EVDH.test(d)},
  sz:n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1e3))+' KB',
  sum(L){const n={i:0,v:0,a:0};L.forEach(x=>n[x.k]++);return[[n.i,'imagem','imagens'],[n.v,'vídeo','vídeos'],[n.a,'áudio','áudios']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]>1?x[2]:x[1])).join(', ')},
  mime(f){let t=String(f.type||'').toLowerCase().split(';')[0];t=EVA[t]||t;if(!EVOK.test(t))t=EVX[String(f.name||'').split('.').pop().toLowerCase()]||'';return EVOK.test(t)?t:''},
@@ -1075,10 +1079,10 @@ const EV={
    if(!m){toast('"'+nm+'" não é aceito. Use imagem, vídeo ou áudio (MP4, MOV, WEBM, MP3, M4A, WAV, OGG).');continue}
    const k=m.startsWith('image')?'i':m.startsWith('video')?'v':'a';
    try{
-    if(k!='i'&&f.size>EVVID){toast('"'+nm+'" tem '+EV.sz(f.size)+'. O máximo é '+EV.sz(EVVID)+' por vídeo ou áudio. Corte só o trecho importante e tente de novo.');continue}
+    if(k!='i'&&f.size>EVVID){toast('"'+nm+'" tem '+EV.sz(f.size)+'. O máximo é '+EV.sz(EVVID)+' por vídeo ou áudio. Se passar disso, corte só o trecho importante e tente de novo.');continue}
     k!='i'&&toast('Preparando o arquivo...');
     let d;if(k=='i')d=await EV.img(f);else{const r=await EV.rd(f);d='data:'+m+';base64,'+r.slice(r.indexOf(',')+1)}
-    if(!EVDU.test(d))throw new Error('Esse arquivo não pôde ser lido.');
+    if(!EV.ok(k,d))throw new Error('Esse arquivo não pôde ser lido.');
     if(SUS.ev.reduce((a,x)=>a+x.d.length,0)+d.length>EVTOT){toast('As provas passaram do tamanho total permitido. Remova alguma ou use arquivos menores.');continue}
     SUS.ev.push({k,n:String(f.name||EVN[k]).slice(0,60),s:Math.round(d.length*.75),d});n++
    }catch(e){toast(e.message||'Não consegui anexar esse arquivo.')}
@@ -1087,7 +1091,7 @@ const EV={
  async save(key,L){
   if(EV.up)throw new Error('Aguarde, as provas ainda estão sendo enviadas.');EV.up=1;
   try{
-   const b={by:String(cur().id),at:now(),f:L.map(x=>({k:x.k,n:x.n,s:x.s,d:x.d}))};let r;
+   const b={by:String(cur().id),at:now(),f:L.map(x=>({k:x.k,n:x.n,s:x.s,d:x.k=='i'?x.d:EV.ch(x.d)}))};let r;
    try{r=await fbf(FBU+'/vx/ev/'+key+'.json',{method:'PUT',body:JSON.stringify(b)})}catch(e){throw new Error('Sem conexão. As provas não foram enviadas.')}
    if(!r.ok)throw new Error(r.status==401||r.status==403?'O servidor recusou as provas (erro '+r.status+'). As regras do Firebase precisam liberar o caminho "ev".':r.status==413?'As provas são pesadas demais para o servidor.':'Não consegui enviar as provas (erro '+r.status+').');
    EV.keys&&(EV.keys[key]=1)
@@ -1112,7 +1116,7 @@ const EV={
   o.style.display='grid';o.innerHTML=W('<p class="m">Carregando provas...</p>');
   const bad=t=>{o.innerHTML=W(`<h2>Provas</h2><p class="m">${t}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="EV.close()">Fechar</button></div>`)};
   let d;try{const r=await fbf(FBU+'/vx/ev/'+k+'.json');if(!r.ok)throw 0;d=await r.json()}catch(e){return bad('Não consegui abrir as provas. Confira a conexão e as regras do Firebase (caminho "ev").')}
-  const L=d&&d.f?Object.values(d.f).filter(x=>x&&EVN[x.k]&&EVDU.test(x.d||'')):[];
+  const L=d&&d.f?Object.values(d.f).map(x=>x&&typeof x=='object'?{...x,d:EV.jn(x.d)}:x).filter(x=>x&&EVN[x.k]&&EV.ok(x.k,x.d||'')):[];
   if(!L.length){EV.keys&&delete EV.keys[k];return bad('Essas provas não existem mais.')}
   EV.revoke();const au=DB.u.find(x=>x.id==d.by);
   const it=L.map((x,i)=>{const mt=x.d.slice(5,x.d.indexOf(';')),ex=mt.split('/')[1].replace('quicktime','mov').replace('mpeg','mp3').replace('jpeg','jpg'),src=x.k=='i'?x.d:EV.blob(x.d),
@@ -1122,7 +1126,7 @@ const EV={
  del:AM(async(o,k)=>{await cf('As provas serão apagadas do servidor. Isso não pode ser desfeito.',{t:'Apagar provas',i:'🗑️',ok:'Apagar'});const r=await fbf(FBU+'/vx/ev/'+k+'.json',{method:'DELETE'});if(!r.ok)throw new Error('Não consegui apagar as provas (erro '+r.status+').');EV.keys&&delete EV.keys[k];EV.close();log(o.name,'Provas de denúncia apagadas')}),
  rm(k){k=String(k);if(EV.keys&&!EV.keys[k])return;EV.keys&&delete EV.keys[k];fbf(FBU+'/vx/ev/'+k+'.json',{method:'DELETE'}).catch(()=>{})}
 };
-const evBox=()=>{const L=SUS.ev||[];return`<label>Provas (opcional)</label><div class="ev-box"><p class="m ev-h">Anexe prints, fotos, vídeos ou gravações que mostrem o que aconteceu. Só a administração vê. Até ${EVMAX} arquivos.</p>${L.length?`<div class="ev-l">${L.map((x,i)=>`<div class="ev-i"><div class="ev-p">${x.k=='i'?`<img alt="" src="${x.d}">`:`<span aria-hidden="true">${EVE[x.k]}</span>`}</div><div class="ev-n"><b>${E(x.n)}</b><small>${EVN[x.k]} · ${EV.sz(x.s)}</small></div><button type="button" class="btn s o" onclick="SUP.evDel(${i})" aria-label="Remover prova ${i+1}">${ico('x',14)}</button></div>`).join('')}</div>`:''}${L.length<EVMAX?`<button type="button" class="btn o ev-add" onclick="document.getElementById('suev').click()">${ico('image',16)}Anexar imagem, vídeo ou áudio (${L.length}/${EVMAX})</button><input id="suev" type="file" accept="image/*,video/*,audio/*" multiple hidden onchange="SUP.evAdd(this)">`:`<p class="m ev-h">Limite de ${EVMAX} provas atingido.</p>`}</div>`};
+const evBox=()=>{const L=SUS.ev||[];return`<label>Provas (opcional)</label><div class="ev-box"><p class="m ev-h">Anexe prints, fotos, vídeos ou gravações que mostrem o que aconteceu. Só a administração vê. Até ${EVMAX} arquivos; vídeos e áudios de até ${EV.sz(EVVID)} cada.</p>${L.length?`<div class="ev-l">${L.map((x,i)=>`<div class="ev-i"><div class="ev-p">${x.k=='i'?`<img alt="" src="${x.d}">`:`<span aria-hidden="true">${EVE[x.k]}</span>`}</div><div class="ev-n"><b>${E(x.n)}</b><small>${EVN[x.k]} · ${EV.sz(x.s)}</small></div><button type="button" class="btn s o" onclick="SUP.evDel(${i})" aria-label="Remover prova ${i+1}">${ico('x',14)}</button></div>`).join('')}</div>`:''}${L.length<EVMAX?`<button type="button" class="btn o ev-add" onclick="document.getElementById('suev').click()">${ico('image',16)}Anexar imagem, vídeo ou áudio (${L.length}/${EVMAX})</button><input id="suev" type="file" accept="image/*,video/*,audio/*" multiple hidden onchange="SUP.evAdd(this)">`:`<p class="m ev-h">Limite de ${EVMAX} provas atingido.</p>`}</div>`};
 const supill=s=>{const[k,i,t]=SUST[s]||SUST.aberta;return`<span class="sp ${k}">${ico(i,13)}${t}</span>`};
 const suSeen=()=>{try{return JSON.parse(localStorage.vxsu||'{}')}catch(e){return{}}};
 const suMark=t=>{try{const s=suSeen();s[t.id]=t.ra;localStorage.vxsu=JSON.stringify(s)}catch(e){}};
