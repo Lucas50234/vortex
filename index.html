@@ -1064,7 +1064,7 @@ EVA={'audio/x-m4a':'audio/mp4','audio/mp3':'audio/mpeg','audio/x-wav':'audio/wav
 EVN={i:'Imagem',v:'Vídeo',a:'Gravação de áudio'},EVE={i:'🖼️',v:'🎬',a:'🎙️'};
 const EV={
  keys:null,at:0,bz:0,up:0,urls:[],
- ch(d){if(d.length<=EVCH)return d;const a=[];for(let i=0;i<d.length;i+=EVCH)a.push(d.slice(i,i+EVCH));return a},
+ ch(d){if(d.length<=9e6)return d;const a=[];for(let i=0;i<d.length;i+=EVCH)a.push(d.slice(i,i+EVCH));return a},
  jn(d){return Array.isArray(d)?d.join(''):d&&typeof d=='object'?Object.values(d).join(''):String(d||'')},
  ok(k,d){return k=='i'?EVDU.test(d):EVDH.test(d)},
  sz:n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1e3))+' KB',
@@ -1094,7 +1094,7 @@ const EV={
   try{
    const b={by:String(cur().id),at:now(),f:L.map(x=>({k:x.k,n:x.n,s:x.s,d:x.k=='i'?x.d:EV.ch(x.d)}))};let r;
    try{r=await fbf(FBU+'/vx/ev/'+key+'.json',{method:'PUT',body:JSON.stringify(b)})}catch(e){throw new Error('Sem conexão. As provas não foram enviadas.')}
-   if(!r.ok)throw new Error(r.status==401||r.status==403?'O servidor recusou as provas (erro '+r.status+'). As regras do Firebase precisam liberar o caminho "ev".':r.status==413?'As provas são pesadas demais para o servidor.':'Não consegui enviar as provas (erro '+r.status+').');
+   if(!r.ok){let tx='';try{tx=String((await r.json()).error||'')}catch(e){}const big=r.status==413||/exceed|too large|maximum size/i.test(tx);throw new Error(big?'O arquivo é pesado demais para o servidor aceitar. Tente um vídeo menor.':r.status==401||r.status==403?'O servidor recusou as provas (erro '+r.status+(tx?': '+tx:'')+'). As regras do Firebase em vx/ev precisam liberar o envio e o tamanho do arquivo.':'Não consegui enviar as provas (erro '+r.status+(tx?': '+tx:'')+').')}
    EV.keys&&(EV.keys[key]=1)
   }finally{EV.up=0}},
  // admin: quais denúncias têm prova (lista leve, sem baixar os arquivos)
