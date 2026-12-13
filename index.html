@@ -519,11 +519,14 @@ const own=()=>{const u=cur();if(!u||u.role!='OWNER')throw new Error('Acesso nega
 const toast=m=>{S.note();const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',3200)};
 // ===== AUTENTICAÇÃO (Firebase Authentication) =====
 let AU=null,RFP=0;
-const clearAU=()=>{AU=null;try{SS.removeItem('vxa')}catch(e){}};
-const saveAU=()=>SS.setItem('vxa',JSON.stringify(AU));
+// Cópia de segurança do login no IndexedDB: alguns Samsung/Android apagam o localStorage sozinhos; essa cópia traz o login de volta
+const LGB=(()=>{const N='vxb',idb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('vxdb',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))}catch(e){no(e)}}),tx=(m,f)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}));
+return{save(a){try{a&&a.rt&&tx('readwrite',s=>s.put({rt:a.rt,uid:a.uid||''},N)).catch(()=>{})}catch(e){}},clear(){try{tx('readwrite',s=>s.delete(N)).catch(()=>{})}catch(e){}},async load(){try{return await Promise.race([tx('readonly',s=>s.get(N)),new Promise((_,no)=>setTimeout(()=>no(0),2500))])}catch(e){return null}}}})();
+const clearAU=()=>{AU=null;try{SS.removeItem('vxa')}catch(e){}LGB.clear()};
+const saveAU=()=>{try{SS.setItem('vxa',JSON.stringify(AU))}catch(e){}LGB.save(AU)};
 const TKV=()=>AU&&AU.ex-Date.now()>6e4?AU.tk:null;
 const fbf=(u,i)=>{const w=t=>fetch(t?u+(u.includes('?')?'&':'?')+'auth='+encodeURIComponent(t):u,i);if(!AU)return w();const t=TKV();return t?w(t):tokp().then(w)};
-const tokp=()=>RFP||(RFP=(async()=>{try{const x=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}),j=await x.json();if(!x.ok)throw new Error('refresh');AU={tk:j.id_token,rt:j.refresh_token,ex:Date.now()+(+j.expires_in)*1000,uid:j.user_id};saveAU();return AU.tk}catch(e){if(e&&e.message=='refresh'){clearAU();delete SS.vx;setTimeout(()=>{toast('Sessão expirada. Entre de novo.');location.hash='#login';go()},0)}throw e}finally{RFP=0}})());
+const tokp=()=>RFP||(RFP=(async()=>{try{const x=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}),j=await x.json().catch(()=>({}));if(!x.ok){const em=String(j&&j.error&&j.error.message||'');if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|MISSING_REFRESH_TOKEN/.test(em))throw new Error('refresh');throw new Error('Falha temporária ao renovar o login ('+x.status+').')}AU={tk:j.id_token,rt:j.refresh_token,ex:Date.now()+(+j.expires_in)*1000,uid:j.user_id};saveAU();return AU.tk}catch(e){if(e&&e.message=='refresh'){clearAU();delete SS.vx;setTimeout(()=>{toast('Sessão expirada. Entre de novo.');location.hash='#login';go()},0)}throw e}finally{RFP=0}})());
 const AUE={EMAIL_EXISTS:'Esse email já está cadastrado.',INVALID_LOGIN_CREDENTIALS:'Email ou senha incorretos.',INVALID_PASSWORD:'Email ou senha incorretos.',EMAIL_NOT_FOUND:'Email ou senha incorretos.',WEAK_PASSWORD:'A senha precisa de 8+ caracteres.',INVALID_EMAIL:'Email inválido.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muitas tentativas. Aguarde um pouco.',USER_DISABLED:'Conta desativada.',OPERATION_NOT_ALLOWED:'Ative Email/Senha no Firebase Authentication.'};
 async function authCall(m,b){if(!FBKEY||FBKEY.startsWith('COLE'))throw new Error('Falta colocar a API key do Firebase no site (FBKEY).');let x;try{x=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){throw new Error('Sem conexão com o servidor.')}const j=await x.json().catch(()=>({}));if(!x.ok){const c=((j.error&&j.error.message)||'').split(' ')[0];throw new Error(AUE[c]||'Erro de autenticação ('+(c||x.status)+').')}return j}
 function setAU(a){AU={tk:a.idToken,rt:a.refreshToken,ex:Date.now()+(+a.expiresIn)*1000,uid:a.localId};saveAU()}
@@ -1270,7 +1273,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  else if(DB.mt&&DB.mt.on&&!(u&&(u.role=='OWNER'||u.adm))&&!(LK.pass&&p=='login'))lk=mtHTML();
  if(p!='login')LK.pass=0;
  $('#lk').className=lk?'on':'';$('#lk').innerHTML=lk;(lk||p!='chat')&&chatStop();if(lk)return;
- if(PRIV[p]&&!u){location.hash='#login';return}
+ if(PRIV[p]&&!u){if(AU&&SS.vx&&!SYNCED)return;location.hash='#login';return}
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
  ensureM();seedT();ensureAll();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
@@ -1303,10 +1306,14 @@ async function applyPr(){if(!AU)return;try{const r=await fbf(FBU+'/pr.json');if(
 async function reload(){const d=norm(await pull());DB=d;await applyPr();SNAP=mksnap();SYNCED=1}
 function push(){if(FBU&&!SYNCED){toast('Sem sincronia com o servidor. Nada foi salvo. Recarregue a página.');return}if(!AU){toast('Entre na sua conta para salvar.');return}if(PB){PQ=1;return}PB=1;(async()=>{try{const up={...mkup(),...EXTRA};EXTRA={};if(Object.keys(up).length){const nx=mksnap();up.ver={'.sv':'timestamp'};const r=await fbf(FBU+'/vx.json',{method:'PATCH',body:JSON.stringify(up)});if(r.ok)SNAP=nx;else{NOEM=Date.now()+6e4;await reload();go(1);toast(r.status==401||r.status==403?'O servidor recusou a ação (sem permissão). Os dados foram recarregados.':'Erro ao salvar no servidor ('+r.status+').')}}}catch(e){toast('Sem conexão com o servidor.')}PB=0;if(PQ){PQ=0;push()}})()}
 const pres=u=>fbf(FBU+'/pr/'+u.id+'.json',{method:'PUT',body:JSON.stringify(u.last)}).catch(()=>{});
-async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();ch=1}if(ch||Date.now()-PRT>3e4){PRT=Date.now();await applyPr()}const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!/^#chat/.test(location.hash)||lockNow()))go(1)}catch(e){}}
+async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();SYNCED=1;ch=1}if(ch||Date.now()-PRT>3e4){PRT=Date.now();await applyPr()}const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!/^#chat/.test(location.hash)||lockNow()))go(1)}catch(e){}}
 let LDAY=day();setInterval(()=>{if(document.hidden||!SYNCED||PB)return;const u=cur();if(!u)return;const c=u.role=='OWNER'?ensureAll():ensureM(),nd=LDAY!=day();if(c||nd){LDAY=day();const a=document.activeElement;if(!$('#md')&&$('#ov').style.display!='grid'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!/^#chat/.test(location.hash))go(1)}},3e4);
-(async()=>{try{AU=JSON.parse(SS.vxa||'null')}catch(e){AU=null}if(AU){try{await tokp()}catch(e){}}
- try{await reload()}catch(e){toast('Sem conexão com o servidor. Modo somente leitura: nada será salvo.')}
+(async()=>{try{AU=JSON.parse(SS.vxa||'null')}catch(e){AU=null}
+ if(!AU||!AU.rt){AU=null;const b=await LGB.load();if(b&&b.rt)AU={tk:'',rt:b.rt,ex:0,uid:b.uid||''}}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+ if(AU){try{TKV()||await tokp()}catch(e){}}
+ if(AU&&AU.uid&&!SS.vx){try{const r=await fbf(FBU+'/vx/auth/'+AU.uid+'.json');if(r.ok){const id=await r.json();if(id)SS.vx=id}}catch(e){}}
+ for(let i=0;i<3;i++){try{await reload();break}catch(e){if(i==2)toast('Sem conexão com o servidor. Modo somente leitura: nada será salvo.');else await new Promise(r=>setTimeout(r,900*(i+1)))}}
  go();(function lp(){poll().finally(()=>setTimeout(lp,document.hidden?3e4:CH.room||(typeof CAL!='undefined'&&CAL)?2500:idle()>3e5?3e4:idle()>6e4?15e3:4e3))})();document.addEventListener('visibilitychange',()=>{document.hidden||poll()})})();
 </script>
 <script>
