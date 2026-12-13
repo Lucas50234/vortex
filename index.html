@@ -1611,7 +1611,7 @@ async function mgOk(by,id){try{const u=cur(),x=MG.q.find(y=>y.id==id),net=$('#mg
  const r=await mgf('',{method:'PATCH',body:JSON.stringify(up)});if(!r.ok)throw new Error('O servidor recusou ('+r.status+'). Confira as regras do Firebase.');delete MG.H[gid];toast('Jogo adicionado!');mgLoad(1)}catch(e){e.message!='Cancelado.'&&toast(e.message||'Erro.')}}
 async function mgNo(by,id){try{const v=await dlg({i:'🚫',t:'Recusar envio',f:[{k:'r',l:'Motivo (o criador vai ver)',ta:1,max:150,req:1}],ok:'Recusar'});if(!v)return;const u=cur(),q='q/'+by+'/'+id+'/',r=await mgf('',{method:'PATCH',body:JSON.stringify({['h/'+by+'/'+id]:null,[q+'s']:'no',[q+'rm']:v.r,[q+'rb']:u.nick||u.name,[q+'ra']:now()})});if(!r.ok)throw 0;toast('Envio recusado.');mgLoad(1)}catch(e){toast('Não consegui recusar.')}}
 async function mgDel(id){try{await cf('Remover este jogo da aba Minigames?',{t:'Remover jogo',ok:'Remover'});const r=await mgf('',{method:'PATCH',body:JSON.stringify({['meta/'+id]:null,['code/'+id]:null})});if(!r.ok)throw new Error('O servidor recusou.');location.hash='#games';mgLoad(1)}catch(e){e.message!='Cancelado.'&&toast(e.message)}}
-setInterval(()=>{if(AU&&cur()&&!document.hidden&&Date.now()-MG.t>6e4)mgLoad(1)},15000);
+setInterval(()=>{if(AU&&cur()&&!document.hidden&&(mgAd()||/^#games/.test(location.hash))&&Date.now()-MG.t>6e4)mgLoad(1)},15000);
 try{if(/^#games/.test(location.hash))go()}catch(e){}
 </script>
 </body></html>
