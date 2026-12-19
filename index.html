@@ -419,11 +419,9 @@ html{color-scheme:dark}
 .sug{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-top:1px solid #ffffff0d;max-height:220px;overflow:auto}.sug[hidden]{display:none}.sug button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:8px 10px;border-radius:10px;font:inherit;cursor:pointer;text-align:left}.sug button:hover,.sug button:first-child{background:#ffffff14}
 .tk{margin-left:5px;font-weight:800;letter-spacing:-3px;color:var(--m);font-size:11px}.tk.rd{color:#53bdeb}.seen{font-size:11px;color:#53bdeb;margin:2px 4px 0;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:right}.seen:hover{text-decoration:underline}
 /* ===== suporte ===== */
-.su-chat{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;height:clamp(440px,74vh,660px)!important;min-height:440px!important;margin:6px 0 10px}
+.su-chat{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;height:clamp(440px,74vh,660px)!important;min-height:440px!important;margin:0 0 10px}
 .su-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
-.su-qk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px 2px;border-bottom:1px solid #ffffff0d}.su-qk .chip{min-height:34px;padding:0 12px;font-size:12px}
-.su-cv{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.su-cv:hover{border-color:#777}
-.su-cs{display:grid;gap:4px;justify-items:end;flex:none}.su-cs small{color:var(--m);font-size:11px}
+.su-tki{padding:10px 18px;border-bottom:1px solid #ffffff0d;max-height:120px;overflow:auto;font-size:13px;background:#ffffff05}.su-tki small{color:var(--m);margin-left:8px}.su-tki .su-msg{margin-top:4px}
 @media(max-width:600px){.su-bar{margin-left:0;width:100%;justify-content:flex-start}.su-chat{height:clamp(420px,78vh,640px)!important}}
 
 .su-h p{max-width:560px;margin-top:6px}
@@ -891,12 +889,12 @@ const mtHTML=()=>{const m=DB.mt;return`<div class="lkc"><div class="lki gear">�
 // ===== CHAT (efêmero: só é salvo quando denunciado) =====
 const CTTL=18e5,CMAX=80,CHR=r=>FBU+'/chat/'+r;let CH={room:null},COFF=0;const CRAS={};
 const cnow=()=>Date.now()+COFF;
-const isSup=r=>/^sup_\d+$/.test(String(r||'')),ckeep=r=>r=='adm'||isSup(r),cmaxl=r=>r=='adm'?1e4:isSup(r)?600:300,CSUP=150;
+const isSup=r=>/^sup_\d+_\d+$/.test(String(r||'')),ckeep=r=>r=='adm'||isSup(r);
 async function cclock(r,u){if(!FBU)return;try{const url=CHR(r)+'/clk/'+u+'.json',a=Date.now(),x=await fbf(url,{method:'PUT',body:'{".sv":"timestamp"}'});if(!x.ok)return;const v=await x.json();if(typeof v=='number')COFF=v-Math.round((a+Date.now())/2);fbf(url,{method:'DELETE'}).catch(()=>{})}catch(e){}}
 const lget=r=>{try{return JSON.parse(localStorage['vxc_'+r]||'{}')}catch(e){return{}}},lset=(r,d)=>localStorage['vxc_'+r]=JSON.stringify(d);
 const isAdm=u=>!!u&&(u.role=='OWNER'||!!u.adm);
 const rk=(a,b)=>'dm_'+Math.min(a,b)+'_'+Math.max(a,b);
-const chatRoom=(u,a)=>{if(/^sup\d*$/.test(String(a||''))){const t=a=='sup'?+u.id:+a.slice(3);if(t&&(t==u.id||isAdm(u)))return{room:'sup_'+t,fid:0,sup:t}}if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
+const chatRoom=(u,a)=>{if(/^sup\d+$/.test(String(a||''))){const tk=DB.sp.find(x=>String(x.id)==String(a).slice(3));if(tk&&(String(tk.by)==String(u.id)||isAdm(u)))return{room:'sup_'+tk.by+'_'+tk.id,fid:0,sup:tk.id}}if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
 const CMC={};
 // Chat econômico: lista só as chaves (shallow), baixa apenas mensagens novas (imagens inclusas) e guarda em cache
 async function cfbf(r){if(FBU){const b=CHR(r),g=async p=>{const x=await fbf(b+p);if(!x.ok)throw 0;return x.json()};
@@ -941,11 +939,11 @@ function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a
  $('#cfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{csendImg(await cimgProc(f),0)}catch(x){toast(x.message)}};
  $('#cstk').onclick=()=>{const p=$('#stp');p.hidden=!p.hidden;$('#emo').hidden=true;stRender()};
  $('#sfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>stEdit(r.result);r.readAsDataURL(f)};
- $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>cmaxl(C.room))return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
+ $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>300)return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
  tx.value=CRAS[C.me+C.room]||'';if(tx.value){tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px'}
  cclock(C.room,C.me).then(()=>{C===CH&&ctick()});C.iv=setInterval(()=>{document.hidden||ctick()},1500);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
 function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearInterval(C.iv2);clearTimeout(C.tt);ctyp(C.room,C.me,0);CH={room:null}}
-async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(!ckeep(C.room)){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(isSup(C.room)){if(ms.length>CSUP){ms.slice(0,ms.length-CSUP).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CSUP)}}else if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
+async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(!ckeep(C.room)){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(!ckeep(C.room)&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
  const t=d.t||{};for(const[k,v]of Object.entries(t)){if(!(k in C.seen)){C.seen[k]=v;C.ts[k]=0}else if(C.seen[k]!==v){C.seen[k]=v;C.ts[k]=Date.now()}}for(const k of Object.keys(C.seen))if(!(k in t)){delete C.seen[k];delete C.ts[k]}
  C.msgs=ms;C.rd=d.r&&typeof d.r=='object'?d.r:{};crender();ctypr();cmark()}catch(e){}finally{C.busy=0}}
 
@@ -961,7 +959,7 @@ function crender(){const C=CH,box=$('#cmsg');if(!box||!C.room)return;const all=[
  const near=box.scrollHeight-box.scrollTop-box.clientHeight<90,oc=all.filter(m=>m.u!=C.me).length;let prev=null,h='';
  for(const m of all){const own=m.u==C.me,us=DB.u.find(x=>x.id==m.u),key=m.c||m.k,grp=prev&&prev.u==m.u&&m.at-prev.at<12e4,nw=!C.first&&!C.rend.has(key),hora=new Date(m.at).toLocaleString('pt-BR',ckeep(C.room)?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
   h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):isSup(C.room)?'':!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}${own&&m.k?ctk(crd(C,m).length):''}</div>${own&&m.k&&m.k==lsk?cseenH(C,m):''}</div></div>`;prev=m;C.rend.add(key)}
- box.innerHTML=h||(isSup(C.room)?'<div class="ce">Escreva sua dúvida, sugestão ou problema.<br>Pode mandar foto também. A administração responde aqui mesmo.</div>':'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>');
+ box.innerHTML=h||(isSup(C.room)?'<div class="ce">Escreva sua mensagem.<br>A administração responde aqui mesmo.</div>':'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>');
  if(!C.first&&oc>C.oc)S.msg();C.oc=oc;if(near||C.first||(all.length&&all[all.length-1].u==C.me))box.scrollTop=box.scrollHeight;C.first=0}
 function ctypr(){const C=CH,el=$('#ctyp');if(!el||!C.room)return;const n=Date.now(),ns=Object.keys(C.seen).filter(k=>k!=C.me&&C.ts[k]&&n-C.ts[k]<4000).map(k=>{const x=DB.u.find(y=>y.id==k);return x?x.nick||x.name:null}).filter(Boolean);el.innerHTML=ns.length?`<span class="dots"><i></i><i></i><i></i></span><span><b>${ns.length>2?'Várias pessoas':ns.map(E).join(' e ')}</b> ${ns.length>1?'estão':'está'} digitando...</span>`:'&nbsp;'}
 
@@ -975,10 +973,10 @@ async function cdeliver(C,m){const X=m._x;if(!X||X.snd)return;X.snd=1;
  catch(e){X.snd=0;
   if(cnet(e)&&Date.now()-X.t0<6e5){X.w=1;CHQ.add(C);clearTimeout(C.rt);C.rt=setTimeout(()=>cflush(C),3000);if(C===CH){C.sig=null;crender()}return}
   C.pend=C.pend.filter(x=>x!==m);if(C===CH){C.sig=null;crender();const tx=$('#ctx');if(tx&&!tx.value&&X.txt){tx.value=X.txt;tx.oninput()}}
-  toast(X.L?imgErr(e):isSup(C.room)&&(e.status==401||e.status==403)?'O servidor recusou a mensagem do suporte (erro '+e.status+'). As regras do Firebase precisam liberar o caminho chat/sup_*.':'Não foi possível enviar a mensagem.')}}
+  toast(X.L?imgErr(e):isSup(C.room)&&(e.status==401||e.status==403)?'O servidor recusou a mensagem do chamado (erro '+e.status+'). Atualize as regras do Firebase.':'Não foi possível enviar a mensagem.')}}
 async function cflush(C){clearTimeout(C.rt);const L=C.pend.filter(m=>m._x&&m._x.w&&!m._x.snd);for(const m of L){m._x.w=0;await cdeliver(C,m);if(m._x.w)break}if(!C.pend.some(m=>m._x&&m._x.w))CHQ.delete(C)}
 addEventListener('online',()=>CHQ.forEach(cflush));document.addEventListener('visibilitychange',()=>{document.hidden||CHQ.forEach(cflush)});
-async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,cmaxl(C.room)),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
+async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 function admDel(k){const C=CH;if(C.room!='adm'||!isAdm(cur()))return;if(confirm('Apagar este aviso?')){cdel('adm',k);setTimeout(ctick,600)}}
 async function chatRep(k){const C=CH,m=C.msgs.find(x=>x.k==k),me=cur();if(!m||!me)return toast('Essa mensagem já expirou.');if(DB.cr.some(x=>x.by==me.id&&x.fk==k))return toast('Você já denunciou essa mensagem.');const au=DB.u.find(x=>x.id==m.u);
  const r=await dlg({i:'🚩',t:'Denunciar mensagem',s:`Mensagem de ${au?au.nick||au.name:'?'}: “${m.t.slice(0,80)}”. Só neste caso a conversa é salva para a administração analisar.`,ok:'Enviar denúncia',f:[{k:'r',l:'Motivo',ta:1,max:200,req:1,p:'O que há de errado nessa mensagem?',q:['Ofensa','Spam','Ameaça','Conteúdo impróprio']}]});if(!r)return;
@@ -1037,7 +1035,7 @@ function vxPing(){if(vxMuted())return;const a=vxAC();if(!a||a.state!='running')r
 async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
  try{const rooms=['adm','g'];let gOn=0,ch=0;try{gOn=localStorage.vxng=='1'}catch(e){}
   DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).slice(0,20).forEach(f=>rooms.push(rk(u.id,f.a==u.id?f.b:f.a)));
-  isAdm(u)?DB.sp.filter(t=>t.t==SUCT&&t.s!='resolvida'&&t.by!=u.id).slice(0,15).forEach(t=>rooms.push('sup_'+t.by)):rooms.push('sup_'+u.id);
+  DB.sp.filter(t=>t.s!='resolvida'&&(String(t.by)==String(u.id)||isAdm(u))).slice(0,8).forEach(t=>rooms.push('sup_'+t.by+'_'+t.id));
   for(const room of rooms){
    try{const sk=VXS[room],x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&'+(sk?'startAt=%22'+encodeURIComponent(sk)+'-%22':'limitToLast=5'));if(!x.ok)continue;const d=(await x.json())||{};
     const ks=Object.keys(d).sort(),last=ks[ks.length-1];
@@ -1120,14 +1118,14 @@ const SUF=[
 ['Como ganho pontos?','Cumprindo as missões. Elas são confirmadas pelo dono ou pela administração, e os pontos entram no seu perfil e no Ranking.'],
 ['Como subo de classe?','As promoções dependem de avaliação da administração, não só de pontos. A aba Hierarquia mostra todas as classes e o que cada uma pede.'],
 ['Meu chat fica salvo?','Não. As conversas só são salvas quando alguém denuncia uma mensagem. Nesse caso, até 30 mensagens do momento vão para a administração analisar.'],
-['Como denuncio alguém?','Um membro: use o botão Fazer uma denúncia aqui no Suporte ou o botão Denunciar no perfil dele. Uma mensagem: no Chat, toque na mensagem e depois na 🚩 ao lado dela. A administração analisa tudo. Em denúncia de membro ou de outro caso você pode anexar prints, vídeos ou gravações como prova.'],
+['Como denuncio alguém?','Um membro: use a opção Denúncia aqui no Suporte ou o botão Denunciar no perfil dele. Uma mensagem: no Chat, toque na mensagem e depois na 🚩 ao lado dela. A administração analisa tudo. Em denúncia de membro ou de outro caso você pode anexar prints, vídeos ou gravações como prova.'],
 ['Como mudo meu nick, foto ou bio?','Abra o seu Perfil e toque em Editar perfil. O nick tem de 3 a 15 caracteres e não aceita emoji.'],
 ['Esqueci minha senha.','Na tela de Login, toque em esqueci a senha. Enviamos um link de redefinição para o e-mail do seu cadastro.'],
 ['Como instalo o app e ativo os avisos?','Abra a aba Baixar app e siga os passos. No iPhone, primeiro adicione o site à Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone. Precisa do iOS 16.4 ou mais recente.'],
-['O site travou ou está estranho.','Feche e abra o site de novo, ou recarregue a página. Se continuar, mande uma mensagem aqui no chat do Suporte e toque em Dados do aparelho. Isso ajuda a achar o erro.'],
-['Em quanto tempo recebo resposta?','A administração responde assim que possível. Quando chegar, aparece um número no menu Suporte e a resposta aparece na própria conversa, como num chat.']
+['O site travou ou está estranho.','Feche e abra o site de novo, ou recarregue a página. Se continuar, abra um chamado em Problema no site. O aparelho e o navegador vão junto e ajudam a achar o erro.'],
+['Em quanto tempo recebo resposta?','A administração responde assim que possível. Quando chegar, aparece um número no menu Suporte e a resposta fica dentro do seu chamado.']
 ];
-const SUS={c:'all',k:'duvida',t:'',m:'',dv:1,rk:'membro',ru:null,rq:'',rm:'',f:'aberta',o:{},ev:[],ac:null,den:0};
+const SUS={c:'all',k:'duvida',t:'',m:'',dv:1,rk:'membro',ru:null,rq:'',rm:'',f:'aberta',o:{},ev:[],ac:null,ct:null};
 // ===== PROVAS (imagem, vídeo ou gravação anexados a uma denúncia) =====
 // Ficam em vx/ev/<id>, separadas das listas que todo membro baixa. Só a administração abre.
 const EVMAX=3,EVTOT=81e6,EVVID=20e6,EVCH=4e6,
@@ -1212,8 +1210,8 @@ function suAn(){const u=cur();if(!u||!(u.role=='OWNER'||u.adm))return'';const n=
 function suDev(){const ua=navigator.userAgent,so=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'sistema desconhecido',br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'navegador desconhecido';return so+', '+br+', '+(typeof vxStd=='function'&&vxStd()?'app instalado':'no navegador')+', tela '+innerWidth+'x'+innerHeight}
 function suList(q){const u=cur(),s=String(q||'').trim().toLowerCase();if(!s)return'<p class="m">Digite o nome ou o nick do membro.</p>';const r=DB.u.filter(x=>x.id!=u.id&&x.st=='ok'&&(x.name+' '+(x.nick||'')).toLowerCase().includes(s)).slice(0,6);return r.map(x=>`<button type="button" class="su-pr" onclick="SUP.pick(${x.id})">${av(x,34)}<span><b>${E(x.nick||x.name)}</b><small>@${E(x.name)}</small></span></button>`).join('')||'<p class="m">Nenhum membro encontrado.</p>'}
 const suCh=(t,adm)=>`<div class="su-ch"><div class="su-bb ${adm?'ad':'me'}"><div class="su-msg">${E(t.m)}</div><small>${fd(t.at)}</small></div>${t.rm?`<div class="su-bb ${adm?'me':'ad'}"><span class="who">${avBy(t.rb,22)}<b>${E(t.rb||'Administração')}</b></span><div class="su-msg">${E(t.rm)}</div><small>${fd(t.ra)}</small></div>`:''}</div>`;
-const suTk=t=>{const k=SUK[t.k]||SUK.duvida,nw=suNew(t);return`<details class="c su-d" data-tk ${SUS.o[t.id]?'open':''} ontoggle="SUP.tg(${t.id},this)"><summary><span class="su-ti">${ico(k[0],18)}</span><span class="su-tm"><b>${E(t.t)}</b><small>${k[1]}, ${fd(t.at)}</small></span>${nw?'<i class="su-dot" role="img" aria-label="Resposta nova"></i>':''}${supill(t.s)}</summary><div class="su-tb">${suCh(t,0)}${t.rm?'':'<p class="m su-wait">A administração ainda não respondeu.</p>'}<div class="su-acts">${t.s!='resolvida'?`<button type="button" class="btn s" onclick="SUP.done(${t.id})">Marcar como resolvido</button>`:''}${t.rm?`<button type="button" class="btn s o" onclick="SUP.again(${t.id})">Perguntar de novo</button>`:''}${t.s=='resolvida'?`<button type="button" class="btn s o" onclick="SUP.del(${t.id})">Excluir</button>`:''}</div></div></details>`};
-const suAdTk=t=>{const a=DB.u.find(x=>x.id==t.by),k=SUK[t.k]||SUK.duvida;return`<div class="c rp"><div class="rph"><span class="m">${fd(t.at)}, ${k[1]}</span>${supill(t.s)}</div>${who(a)}<div class="rpm"><div class="kl">${E(t.t)}</div></div>${EV.chip(t.rf&&t.rf.c=='r'?t.rf.id:t.id)}${suCh(t,1)}<div class="row" style="gap:6px">${ib('send',t.rm?'Editar resposta':'Responder',`SUP.reply(${t.id})`)}${t.s=='resolvida'?ib('clock','Reabrir',`SUP.res(${t.id},0)`,1)+ib('trash','Excluir',`SUP.adel(${t.id})`,1):ib('check','Resolver',`SUP.res(${t.id},1)`,1)}</div></div>`};
+const suTk=t=>{const k=SUK[t.k]||SUK.duvida,nw=suNew(t);return`<details class="c su-d" data-tk ${SUS.o[t.id]?'open':''} ontoggle="SUP.tg(${t.id},this)"><summary><span class="su-ti">${ico(k[0],18)}</span><span class="su-tm"><b>${E(t.t)}</b><small>${k[1]}, ${fd(t.at)}</small></span>${nw?'<i class="su-dot" role="img" aria-label="Resposta nova"></i>':''}${supill(t.s)}</summary><div class="su-tb">${suCh(t,0)}${t.rm?'':'<p class="m su-wait">A administração ainda não respondeu.</p>'}<div class="su-acts"><button type="button" class="btn s o" onclick="SUP.chat(${t.id})">💬 Abrir chat</button>${t.s!='resolvida'?`<button type="button" class="btn s" onclick="SUP.done(${t.id})">Marcar como resolvido</button>`:''}${t.rm?`<button type="button" class="btn s o" onclick="SUP.again(${t.id})">Perguntar de novo</button>`:''}${t.s=='resolvida'?`<button type="button" class="btn s o" onclick="SUP.del(${t.id})">Excluir</button>`:''}</div></div></details>`};
+const suAdTk=t=>{const a=DB.u.find(x=>x.id==t.by),k=SUK[t.k]||SUK.duvida;return`<div class="c rp"><div class="rph"><span class="m">${fd(t.at)}, ${k[1]}</span>${supill(t.s)}</div>${who(a)}<div class="rpm"><div class="kl">${E(t.t)}</div></div>${EV.chip(t.rf&&t.rf.c=='r'?t.rf.id:t.id)}${suCh(t,1)}<div class="row" style="gap:6px">${ib('msg','Abrir chat',`SUP.achat(${t.id})`)}${ib('send',t.rm?'Editar resposta':'Responder',`SUP.reply(${t.id})`)}${t.s=='resolvida'?ib('clock','Reabrir',`SUP.res(${t.id},0)`,1)+ib('trash','Excluir',`SUP.adel(${t.id})`,1):ib('check','Resolver',`SUP.res(${t.id},1)`,1)}</div></div>`};
 const SUP={
  kind(k){SUS.k=k;go(1)},
  evAdd(i){EV.add(i)},
@@ -1241,9 +1239,9 @@ const SUP={
   if(L.length){const sf='\n\n[Provas anexadas: '+EV.sum(L)+']';msg=m.slice(0,600-sf.length)+sf}
   if(SUS.k=='problema'&&SUS.dv)msg+='\n\n[Aparelho: '+suDev()+']';
   if(L.length){toast('Enviando provas...');await EV.save(tid,L)}
-  DB.sp.push({id:tid,by:String(u.id),k:SUS.k,t:t.slice(0,80),m:msg,at:now(),s:'aberta'});
-  SUS.t='';SUS.m='';if(L.length)SUS.ev=[];setTimeout(()=>SUP.go('su-mine'),150);
-  return L.length?'Denúncia enviada com as provas! A resposta aparece em Meus chamados.':'Chamado enviado! A resposta aparece em Meus chamados.';
+  DB.sp.push({id:tid,by:String(u.id),k:SUS.k,t:t.slice(0,80),m:msg,at:now(),s:'aberta'});SUS.ct=String(tid);
+  SUS.t='';SUS.m='';if(L.length)SUS.ev=[];
+  return L.length?'Denúncia enviada com as provas! O chat deste chamado já está aberto.':'Chamado enviado! O chat deste chamado já está aberto.';
  }),
  rsend:FA(async u=>{
   const id=SUS.ru,x=DB.u.find(y=>y.id==id),m=SUS.rm.trim();
@@ -1253,7 +1251,7 @@ const SUP={
   const L=SUS.ev||[],rid=nid();
   if(L.length){toast('Enviando provas...');await EV.save(rid,L)}
   DB.r.push({id:rid,by:String(u.id),uid:String(id),r:m.slice(0,200),at:now(),s:'aberta'});spRep(u.id,id,m.slice(0,200)+(L.length?'\n\n[Provas anexadas: '+EV.sum(L)+']':''),{c:'r',id:rid});
-  log(u.name,`Denúncia enviada contra ${x.name}`);
+  {const tk=DB.sp[DB.sp.length-1];tk&&String(tk.by)==String(u.id)&&(SUS.ct=String(tk.id))}log(u.name,`Denúncia enviada contra ${x.name}`);
   SUS.ru=null;SUS.rq='';SUS.rm='';SUS.ev=[];
   return L.length?'Denúncia enviada com as provas. A administração vai analisar.':'Denúncia enviada. A administração vai analisar.';
  }),
@@ -1263,70 +1261,45 @@ const SUP={
  res:AM(async(o,id,on)=>{const t=DB.sp.find(x=>x.id==id);if(!t)throw new Error('Chamado não encontrado.');t.s=on?'resolvida':t.rm?'respondida':'aberta';log(o.name,`Chamado ${on?'resolvido':'reaberto'}: ${(DB.u.find(x=>x.id==t.by)||{}).name||'?'}`)}),
  adel:AM(async(o,id)=>{const t=DB.sp.find(x=>x.id==id);if(!t)throw new Error('Chamado não encontrado.');await cf('Excluir este chamado? Isso não pode ser desfeito.',{t:'Excluir chamado',i:'🗑️',ok:'Excluir'});EV.rm(t.rf&&t.rf.c=='r'?t.rf.id:t.id);DB.sp=DB.sp.filter(x=>x!==t)})
 };
-// ===== SUPORTE EM FORMATO DE CHAT: cada membro tem uma conversa fixa com a administração (sala chat/sup_<id>), reaproveitando o motor do chat =====
-const SUCT='Chat de suporte';
-function suTh(uid){return DB.sp.find(x=>String(x.by)==String(uid)&&x.t==SUCT)}
-// índice leve da conversa em DB.sp (usa só os campos que o chamado já tinha: m=última msg do membro, rm=última resposta, s=status)
-function suTouch(room,m){try{const u=cur();if(!u||!isSup(room))return;const tid=room.slice(4),adm=isAdm(u)&&String(u.id)!=tid,pv=String(m.t||'').slice(0,600);let t=suTh(tid);
- if(adm){if(!t)return;t.rm=pv;t.rb=u.nick||u.name;t.ra=now();t.s='respondida'}
- else if(!t){DB.sp.push({id:nid(),by:String(u.id),k:'duvida',t:SUCT,m:pv,at:now(),s:'aberta'})}
- else{t.m=pv;t.at=now();t.s='aberta'}
- sv()}catch(e){}}
-function suSeenTh(u){const t=suTh(u.id);if(t&&suNew(t))suMark(t)}
-function supChatOn(p,a,u){return!!u&&((p=='sup'&&!SUS.den)||(p=='admin'&&a=='sup'&&!!SUS.ac&&isAdm(u)&&DB.u.some(x=>x.id==SUS.ac)))}
-function suPanel(u,tu){
- const adm=!!tu,uid=adm?tu.id:u.id,t=suTh(uid);
- const bar=adm
-  ?`<div class="su-bar">${t?supill(t.s):''}${t&&t.s!='resolvida'?ib('check','Resolver',`SUP.tres(${uid},1)`,1):t?ib('clock','Reabrir',`SUP.tres(${uid},0)`,1):''}${ib('trash','Apagar',`SUP.tdel(${uid})`,1)}</div>`
-  :`<div class="su-bar">${t?supill(t.s):''}${t&&t.s!='resolvida'?ib('check','Resolvido',`SUP.tdone(${uid})`,1):''}</div>`;
- const head=adm
-  ?`${av(tu,38)}<div style="min-width:0"><h3>${E(tu.nick||tu.name)}</h3><div class="m">${st(tu)[0]} ${st(tu)[1]} • @${E(tu.name)}</div></div>`
-  :`<i class="ri big">S</i><div style="min-width:0"><h3>Suporte VØRTEX</h3><div class="m">Converse com a administração</div></div>`;
- const note=adm?`Conversa de suporte com ${E(tu.nick||tu.name)}. O que você escrever aparece para o membro na página Suporte.`:'A conversa fica salva aqui. A administração responde assim que possível. Você pode mandar foto.';
- const qk=adm?'':`<div class="su-qk"><span class="m">Assunto:</span><button type="button" class="chip" onclick="SUP.qk('[Dúvida] ')">Dúvida</button><button type="button" class="chip" onclick="SUP.qk('[Sugestão] ')">Sugestão</button><button type="button" class="chip" onclick="SUP.qk('[Problema] ')">Problema no site</button><button type="button" class="chip" onclick="SUP.dev()">📱 Dados do aparelho</button></div>`;
- return`<div class="chat su-chat"><section class="cm"><div class="chd">${head}${bar}</div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${note}</div>${qk}<div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stkg" id="stp" hidden></div><div class="cin"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar foto">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" maxlength="600" placeholder="${adm?'Responder ao membro...':'Escreva sua mensagem para a administração...'}"></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`}
-const suAdTh=t=>{const a=DB.u.find(x=>x.id==t.by),lastAdm=t.ra&&Date.parse(t.ra)>=Date.parse(t.at),pv=lastAdm?(t.rb||'Admin')+': '+(t.rm||''):(t.m||'');
- return`<div class="c su-cv" role="button" tabindex="0" onclick="SUP.open('${t.by}')" onkeydown="if(event.key=='Enter')SUP.open('${t.by}')">${a?av(a,44):''}<span class="su-tm"><b>${E(a?a.nick||a.name:'Conta removida')}</b><small>${E(String(pv).replace(/\s+/g,' ').slice(0,90))}</small></span><span class="su-cs">${supill(t.s)}<small>${fd(t.at)}</small></span></div>`};
-Object.assign(SUP,{
- den(on){SUS.den=on?1:0;SUS.k=on?'denuncia':'duvida';go(1)},
- qk(p){const x=$('#ctx');if(!x)return;const v=x.value.replace(/^\[(Dúvida|Sugestão|Problema)\]\s*/,'');x.value=(p+v).slice(0,600);x.focus();x.oninput&&x.oninput()},
- dev(){const x=$('#ctx');if(!x)return;const l='[Aparelho: '+suDev()+']';if(x.value.includes('[Aparelho:'))return toast('Os dados do aparelho já estão na mensagem.');x.value=((x.value?x.value.trimEnd()+'\n':'')+l).slice(0,600);x.focus();x.oninput&&x.oninput()},
- open(id){SUS.ac=String(id);go(1)},
- back(){SUS.ac=null;go(1)},
- tdone:FA(async(u,id)=>{const t=suTh(id);if(!t||String(t.by)!=String(u.id))throw new Error('Conversa não encontrada.');t.s='resolvida';return'Conversa marcada como resolvida. Se precisar, é só escrever de novo.'}),
- tres:AM(async(o,id,on)=>{const t=suTh(id);if(!t)throw new Error('Conversa não encontrada.');t.s=on?'resolvida':(t.ra&&Date.parse(t.ra)>=Date.parse(t.at)?'respondida':'aberta');log(o.name,`Conversa de suporte ${on?'resolvida':'reaberta'}: ${uname(id)}`)}),
- tdel:AM(async(o,id)=>{await cf('A conversa inteira, com as fotos, será apagada do servidor. Isso não pode ser desfeito.',{t:'Apagar conversa',i:'🗑️',ok:'Apagar'});const r=await fbf(CHR('sup_'+id)+'.json',{method:'DELETE'});if(!r.ok)throw new Error('O servidor recusou apagar a conversa (erro '+r.status+'). Confira as regras do Firebase em chat/sup_*.');delete CMC['sup_'+id];const t=suTh(id);t&&(DB.sp=DB.sp.filter(x=>x!==t));SUS.ac=null;log(o.name,'Conversa de suporte apagada: '+uname(id))})
-});
 P.sup=()=>{
- const u=cur(),mine=u?DB.sp.filter(x=>x.by==u.id&&x.t!=SUCT).sort((a,b)=>b.id-a.id):[],nw=mine.filter(suNew).length;
- const head=`<div class="su-h"><h2>Suporte</h2><p class="m">Fale com a administração por aqui, como num chat. Mande texto e fotos, e a resposta chega na própria conversa.</p></div>`;
+ const u=cur(),mine=u?DB.sp.filter(x=>x.by==u.id).sort((a,b)=>b.id-a.id):[],nw=mine.filter(suNew).length;
+ const head=`<div class="su-h"><h2>Suporte</h2><p class="m">Tire dúvidas, mande sugestões, avise de problemas ou denuncie. A resposta da administração aparece aqui mesmo.</p></div>`;
  const faq=`<h3 class="sec" id="su-faq">Perguntas frequentes</h3><div class="rl">${SUF.map(([q,a],i)=>`<details class="c su-d" ${SUS.o['f'+i]?'open':''} ontoggle="SUS.o['f${i}']=this.open"><summary><span class="su-tm"><b style="white-space:normal">${q}</b></span></summary><div class="su-tb"><p class="su-msg">${a}</p></div></details>`).join('')}</div>`;
- if(!u)return head+`<div class="c su-new"><div><b>Entre para falar com a administração</b><p class="m">Você precisa de uma conta para conversar com o suporte e denunciar. As perguntas frequentes estão abertas para todos.</p></div><div class="row" style="gap:8px"><a class="btn" href="#login">Login</a><a class="btn o" href="#reg">Cadastro</a></div></div>`+faq;
- const banner=nw?`<div class="c su-new"><div><b>${nw==1?'Você tem 1 resposta nova':'Você tem '+nw+' respostas novas'}</b><p class="m">A administração respondeu a um chamado antigo.</p></div><button type="button" class="btn s" onclick="SUP.go('su-mine')">Ver resposta</button></div>`:'';
- const tabs=`<div class="chips su-fl" role="group" aria-label="Tipo de atendimento"><button type="button" class="chip${SUS.den?'':' on'}" aria-pressed="${!SUS.den}" onclick="SUP.den(0)">💬 Conversa</button><button type="button" class="chip${SUS.den?' on':''}" aria-pressed="${!!SUS.den}" onclick="SUP.den(1)">🚩 Fazer uma denúncia</button></div>`;
- let main;
- if(SUS.den){
-  SUS.k='denuncia';const ph=SUPH.denuncia;
-  const gen=`<label for="sut">Assunto</label><input id="sut" maxlength="80" value="${E(SUS.t)}" placeholder="${E(ph[0])}" autocomplete="off" enterkeyhint="next" oninput="SUP.inp('t',this.value)"><label for="sum">Mensagem</label><textarea id="sum" maxlength="600" rows="5" placeholder="${E(ph[1])}" oninput="SUP.inp('m',this.value)">${E(SUS.m)}</textarea><div class="su-cnt"><span id="suc">${SUS.m.length}/600</span><span>Seja claro e direto.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.send()">${ico('send',16)}Enviar denúncia</button></div>`;
-  const sub=`<div class="su-sub" role="group" aria-label="O que você quer denunciar">${[['membro','Um membro'],['chat','Mensagem no chat'],['outro','Outro caso']].map(([k,n])=>`<button type="button" class="chip${SUS.rk==k?' on':''}" aria-pressed="${SUS.rk==k}" onclick="SUP.rkind('${k}')">${n}</button>`).join('')}</div>`;
-  const sx=SUS.ru&&DB.u.find(x=>x.id==SUS.ru&&x.id!=u.id&&x.st=='ok');
-  const mem=`<label for="suq">Quem você quer denunciar?</label>${sx?`<div class="su-sel">${av(sx,34)}<span class="su-pn"><b>${E(sx.nick||sx.name)}</b><small>@${E(sx.name)}</small></span><button type="button" class="btn s o" onclick="SUP.unpick()">Trocar</button></div>`:`<input id="suq" type="search" placeholder="Buscar por nome ou nick" value="${E(SUS.rq)}" autocomplete="off" oninput="SUP.find(this.value)"><div class="su-pick" id="sup-res">${suList(SUS.rq)}</div>`}<label for="sur">O que aconteceu?</label><textarea id="sur" maxlength="200" rows="4" placeholder="Explique o que aconteceu (mínimo 5 caracteres)" oninput="SUP.inp('rm',this.value)">${E(SUS.rm)}</textarea><div class="su-cnt"><span id="surc">${SUS.rm.length}/200</span><span>A administração analisa a denúncia.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.rsend()">${ico('rep',16)}Enviar denúncia</button></div>`;
-  const chat=`<ol class="su-how"><li>Abra o Chat e ache a mensagem.</li><li>Toque na mensagem e depois na 🚩 que aparece ao lado dela.</li><li>Escreva o motivo e envie.</li></ol><p class="m" style="margin-bottom:14px">Só nesse caso a conversa (até 30 mensagens do momento) é salva para a administração analisar.</p><a class="btn su-b" href="#chat">Abrir o Chat</a>`;
-  main=`<div class="c su-f" id="suform">${sub+(SUS.rk=='membro'?mem:SUS.rk=='chat'?chat:gen)}</div>`;
- }else main=suPanel(u,null);
- return head+banner+tabs+main+(mine.length||SUS.den?`<h3 class="sec" id="su-mine">Minhas denúncias e chamados antigos</h3><div class="rl">${mine.map(suTk).join('')||emp('sup','Você ainda não abriu nenhum.')}</div>`:'')+faq;
+ if(!u)return head+`<div class="c su-new"><div><b>Entre para falar com a administração</b><p class="m">Você precisa de uma conta para abrir chamados e denunciar. As perguntas frequentes estão abertas para todos.</p></div><div class="row" style="gap:8px"><a class="btn" href="#login">Login</a><a class="btn o" href="#reg">Cadastro</a></div></div>`+faq;
+ const ph=SUPH[SUS.k],kinds=`<div class="su-kinds" role="group" aria-label="Tipo de contato">${Object.entries(SUK).map(([k,[i,n,d]])=>`<button type="button" class="su-k${SUS.k==k?' on':''}" aria-pressed="${SUS.k==k}" onclick="SUP.kind('${k}')">${ico(i,22)}<b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+ const gen=`<label for="sut">Assunto</label><input id="sut" maxlength="80" value="${E(SUS.t)}" placeholder="${E(ph[0])}" autocomplete="off" enterkeyhint="next" oninput="SUP.inp('t',this.value)"><label for="sum">Mensagem</label><textarea id="sum" maxlength="600" rows="5" placeholder="${E(ph[1])}" oninput="SUP.inp('m',this.value)">${E(SUS.m)}</textarea><div class="su-cnt"><span id="suc">${SUS.m.length}/600</span><span>${SUS.k=='problema'?'Quanto mais detalhes, mais rápido resolvemos.':'Seja claro e direto.'}</span></div>${SUS.k=='problema'?`<label class="su-ck"><input type="checkbox" ${SUS.dv?'checked':''} onchange="SUS.dv=this.checked?1:0">Enviar junto o aparelho e o navegador. Ajuda a achar o erro.</label>`:''}${SUS.k=='denuncia'?evBox():''}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.send()">${ico('send',16)}Enviar chamado</button></div>`;
+ const sub=`<div class="su-sub" role="group" aria-label="O que você quer denunciar">${[['membro','Um membro'],['chat','Mensagem no chat'],['outro','Outro caso']].map(([k,n])=>`<button type="button" class="chip${SUS.rk==k?' on':''}" aria-pressed="${SUS.rk==k}" onclick="SUP.rkind('${k}')">${n}</button>`).join('')}</div>`;
+ const sx=SUS.ru&&DB.u.find(x=>x.id==SUS.ru&&x.id!=u.id&&x.st=='ok');
+ const mem=`<label for="suq">Quem você quer denunciar?</label>${sx?`<div class="su-sel">${av(sx,34)}<span class="su-pn"><b>${E(sx.nick||sx.name)}</b><small>@${E(sx.name)}</small></span><button type="button" class="btn s o" onclick="SUP.unpick()">Trocar</button></div>`:`<input id="suq" type="search" placeholder="Buscar por nome ou nick" value="${E(SUS.rq)}" autocomplete="off" oninput="SUP.find(this.value)"><div class="su-pick" id="sup-res">${suList(SUS.rq)}</div>`}<label for="sur">O que aconteceu?</label><textarea id="sur" maxlength="200" rows="4" placeholder="Explique o que aconteceu (mínimo 5 caracteres)" oninput="SUP.inp('rm',this.value)">${E(SUS.rm)}</textarea><div class="su-cnt"><span id="surc">${SUS.rm.length}/200</span><span>A administração analisa a denúncia.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.rsend()">${ico('rep',16)}Enviar denúncia</button></div>`;
+ const chat=`<ol class="su-how"><li>Abra o Chat e ache a mensagem.</li><li>Toque na mensagem e depois na 🚩 que aparece ao lado dela.</li><li>Escreva o motivo e envie.</li></ol><p class="m" style="margin-bottom:14px">Só nesse caso a conversa (até 30 mensagens do momento) é salva para a administração analisar.</p><a class="btn su-b" href="#chat">Abrir o Chat</a>`;
+ const body=SUS.k=='denuncia'?sub+(SUS.rk=='membro'?mem:SUS.rk=='chat'?chat:gen):gen;
+ const banner=nw?`<div class="c su-new"><div><b>${nw==1?'Você tem 1 resposta nova':'Você tem '+nw+' respostas novas'}</b><p class="m">A administração respondeu ao seu chamado.</p></div><button type="button" class="btn s" onclick="SUP.go('su-mine')">Ver resposta</button></div>`:'';
+ {const ct=SUS.ct&&suTkOf(SUS.ct);if(ct&&String(ct.by)==String(u.id))return head+banner+suPanel(u,ct)+`<h3 class="sec" id="su-mine">Meus chamados</h3><div class="rl">${mine.map(suTk).join('')}</div>`+faq}
+ return head+banner+kinds+`<div class="c su-f" id="suform">${body}</div><h3 class="sec" id="su-mine">Meus chamados</h3><div class="rl">${mine.map(suTk).join('')||emp('sup','Você ainda não abriu nenhum chamado.')}</div>`+faq;
 };
-ADM.sup=()=>{EV.load();const u=cur();
- if(SUS.ac){const tu=DB.u.find(x=>x.id==SUS.ac);if(tu)return`<div class="row" style="margin-bottom:10px"><button type="button" class="btn s o" onclick="SUP.back()">← Voltar às conversas</button></div>`+suPanel(u,tu);SUS.ac=null}
- const F=SUS.f,C=SUS.c||'all',
-  TH=DB.sp.filter(x=>x.t==SUCT).sort((a,b)=>(b.s=='aberta')-(a.s=='aberta')||Date.parse(b.at)-Date.parse(a.at)),
-  A=DB.sp.filter(x=>x.t!=SUCT).sort((a,b)=>b.id-a.id),L=C=='all'?A:A.filter(x=>x.k==C),
-  cnt=s=>TH.filter(x=>x.s==s).length+L.filter(x=>x.s==s).length,flt=l=>F=='all'?l:l.filter(x=>x.s==F),cc=k=>A.filter(x=>x.k==k&&x.s=='aberta').length,
-  V=flt(L),VT=flt(TH);
- return`<div class="chips su-fl">${[['aberta','Aguardando'],['respondida','Respondidas'],['resolvida','Resolvidas'],['all','Todas']].map(([k,n])=>`<button type="button" class="chip${F==k?' on':''}" onclick="SUP.fil('${k}')">${n}${k=='all'?'':' ('+cnt(k)+')'}</button>`).join('')}</div>
-<h3 class="sec" style="margin-top:6px">Conversas (${VT.length})</h3><div class="rl">${VT.map(suAdTh).join('')||emp('check','Nenhuma conversa aqui.')}</div>
-<h3 class="sec">Denúncias e chamados (${V.length})</h3><div class="chips su-fl">${[['all','Todas as categorias'],...Object.keys(SUK).map(k=>[k,SUK[k][1]])].map(([k,n])=>`<button type="button" class="chip${C==k?' on':''}" onclick="SUP.cat('${k}')">${n}${k=='all'?'':' ('+cc(k)+')'}</button>`).join('')}</div><div class="rl">${V.map(suAdTk).join('')||emp('check','Nenhum chamado aqui.')}</div>`};
+ADM.sup=()=>{EV.load();if(SUS.ac){const t0=suTkOf(SUS.ac);if(t0)return suPanel(cur(),t0);SUS.ac=null}const F=SUS.f,C=SUS.c||'all',A=[...DB.sp].sort((a,b)=>b.id-a.id),L=C=='all'?A:A.filter(x=>x.k==C),cnt=s=>L.filter(x=>x.s==s).length,V=F=='all'?L:L.filter(x=>x.s==F),cc=k=>A.filter(x=>x.k==k&&x.s=='aberta').length;return`<div class="chips su-fl">${[['all','Todas as categorias'],...Object.keys(SUK).map(k=>[k,SUK[k][1]])].map(([k,n])=>`<button type="button" class="chip${C==k?' on':''}" onclick="SUP.cat('${k}')">${n}${k=='all'?'':' ('+cc(k)+')'}</button>`).join('')}</div><div class="chips su-fl">${[['aberta','Abertas'],['respondida','Respondidas'],['resolvida','Resolvidas'],['all','Todas']].map(([k,n])=>`<button type="button" class="chip${F==k?' on':''}" onclick="SUP.fil('${k}')">${n}${k=='all'?'':' ('+cnt(k)+')'}</button>`).join('')}</div><div class="rl">${V.map(suAdTk).join('')||emp('check','Nenhum chamado aqui.')}</div>`};
 
+// ===== CHAT DO CHAMADO: depois de enviar um chamado/denúncia, abre o chat dele (sala chat/sup_<uid>_<id>) =====
+const suTkOf=id=>DB.sp.find(x=>String(x.id)==String(id));
+function supChatOn(p,a,u){if(!u)return false;if(p=='sup'&&SUS.ct){const t=suTkOf(SUS.ct);return!!t&&String(t.by)==String(u.id)}if(p=='admin'&&a=='sup'&&SUS.ac&&isAdm(u))return!!suTkOf(SUS.ac);return false}
+function suTouch(room,m){try{const u=cur();if(!u||!isSup(room))return;const P3=room.split('_'),by=P3[1],id=P3[2],t=DB.sp.find(x=>String(x.id)==id&&String(x.by)==by);if(!t)return;
+ if(isAdm(u)&&String(u.id)!=by){t.rm=String(m.t||'').slice(0,600);t.rb=u.nick||u.name;t.ra=now();if(t.s!='resolvida')t.s='respondida'}
+ else if(t.s=='respondida')t.s='aberta';else return;
+ sv()}catch(e){}}
+function suPanel(u,t){
+ const adm=isAdm(u)&&String(u.id)!=String(t.by),au=DB.u.find(x=>x.id==t.by),k=SUK[t.k]||SUK.duvida,done=t.s=='resolvida';
+ const bar=adm?`<div class="su-bar">${supill(t.s)}${done?ib('clock','Reabrir',`SUP.res(${t.id},0)`,1):ib('check','Resolver',`SUP.res(${t.id},1)`,1)}</div>`:`<div class="su-bar">${supill(t.s)}${done?'':ib('check','Resolvido',`SUP.done(${t.id})`,1)}</div>`;
+ const head=adm&&au?`${av(au,38)}<div style="min-width:0"><h3>${E(au.nick||au.name)}</h3><div class="m">${st(au)[0]} ${st(au)[1]} • @${E(au.name)}</div></div>`:`<i class="ri big">S</i><div style="min-width:0"><h3>Chat do chamado</h3><div class="m">Converse com a administração</div></div>`;
+ const note=done&&!adm?'Chamado resolvido. Para um novo assunto, abra outro chamado.':'Este chat fica salvo no chamado. Você pode mandar foto.';
+ const cin=done&&!adm?'':`<div class="cin"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar foto">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" maxlength="300" placeholder="${adm?'Responder ao membro...':'Escreva sua mensagem...'}"></textarea><button class="btn" id="csend">Enviar</button></div>`;
+ const inp=cin||`<div hidden><textarea id="ctx"></textarea><button id="csend"></button><button id="cemo"></button><button id="cimg"></button><button id="cstk"></button><input id="cfile"><input id="sfile"></div>`;
+ return`<div class="row" style="margin-bottom:10px"><button type="button" class="btn s o" onclick="${adm?'SUP.aback()':'SUP.closeChat()'}">← Voltar</button></div><div class="chat su-chat"><section class="cm"><div class="chd">${head}${bar}</div><div class="su-tki"><b>${E(t.t)}</b><small>${k[1]}, ${fd(t.at)}</small><div class="su-msg">${E(t.m)}</div></div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${note}</div><div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stkg" id="stp" hidden></div>${inp}</section></div>`}
+Object.assign(SUP,{
+ chat(id){SUS.ct=String(id);go(1)},
+ closeChat(){SUS.ct=null;go(1)},
+ achat(id){SUS.ac=String(id);go(1)},
+ aback(){SUS.ac=null;go(1)}
+});
 
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==SS.vx);let lk='';
@@ -1338,7 +1311,7 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
  ensureM();seedT();ensureAll();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
- $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(supChatOn(p,a,u)){chatMount(p=='sup'?'sup':'sup'+SUS.ac);if(p=='sup'){suSeenTh(u);!keep&&document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}}if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
+ $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(supChatOn(p,a,u)){chatMount('sup'+(p=='sup'?SUS.ct:SUS.ac));!keep&&document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['games','Minigames'+(typeof mgNb=='function'?mgNb():'')],['rules','Regulamento'],['sup','Suporte'+suNb()]];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
  const nsl=$('#nav').scrollLeft;$('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');{const nv=$('#nav'),on=nv.querySelector('a.on');nv.scrollLeft=keep?nsl:on?Math.max(0,on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2):0}u&&(fxm(u),fnt(u))}
