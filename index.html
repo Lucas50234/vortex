@@ -419,6 +419,13 @@ html{color-scheme:dark}
 .sug{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-top:1px solid #ffffff0d;max-height:220px;overflow:auto}.sug[hidden]{display:none}.sug button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:8px 10px;border-radius:10px;font:inherit;cursor:pointer;text-align:left}.sug button:hover,.sug button:first-child{background:#ffffff14}
 .tk{margin-left:5px;font-weight:800;letter-spacing:-3px;color:var(--m);font-size:11px}.tk.rd{color:#53bdeb}.seen{font-size:11px;color:#53bdeb;margin:2px 4px 0;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:right}.seen:hover{text-decoration:underline}
 /* ===== suporte ===== */
+.su-chat{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;height:clamp(440px,74vh,660px)!important;min-height:440px!important;margin:6px 0 10px}
+.su-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
+.su-qk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px 2px;border-bottom:1px solid #ffffff0d}.su-qk .chip{min-height:34px;padding:0 12px;font-size:12px}
+.su-cv{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.su-cv:hover{border-color:#777}
+.su-cs{display:grid;gap:4px;justify-items:end;flex:none}.su-cs small{color:var(--m);font-size:11px}
+@media(max-width:600px){.su-bar{margin-left:0;width:100%;justify-content:flex-start}.su-chat{height:clamp(420px,78vh,640px)!important}}
+
 .su-h p{max-width:560px;margin-top:6px}
 #su-mine,#su-faq{scroll-margin-top:96px}
 .su-kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 14px}
@@ -884,11 +891,12 @@ const mtHTML=()=>{const m=DB.mt;return`<div class="lkc"><div class="lki gear">�
 // ===== CHAT (efêmero: só é salvo quando denunciado) =====
 const CTTL=18e5,CMAX=80,CHR=r=>FBU+'/chat/'+r;let CH={room:null},COFF=0;const CRAS={};
 const cnow=()=>Date.now()+COFF;
+const isSup=r=>/^sup_\d+$/.test(String(r||'')),ckeep=r=>r=='adm'||isSup(r),cmaxl=r=>r=='adm'?1e4:isSup(r)?600:300,CSUP=150;
 async function cclock(r,u){if(!FBU)return;try{const url=CHR(r)+'/clk/'+u+'.json',a=Date.now(),x=await fbf(url,{method:'PUT',body:'{".sv":"timestamp"}'});if(!x.ok)return;const v=await x.json();if(typeof v=='number')COFF=v-Math.round((a+Date.now())/2);fbf(url,{method:'DELETE'}).catch(()=>{})}catch(e){}}
 const lget=r=>{try{return JSON.parse(localStorage['vxc_'+r]||'{}')}catch(e){return{}}},lset=(r,d)=>localStorage['vxc_'+r]=JSON.stringify(d);
 const isAdm=u=>!!u&&(u.role=='OWNER'||!!u.adm);
 const rk=(a,b)=>'dm_'+Math.min(a,b)+'_'+Math.max(a,b);
-const chatRoom=(u,a)=>{if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
+const chatRoom=(u,a)=>{if(/^sup\d*$/.test(String(a||''))){const t=a=='sup'?+u.id:+a.slice(3);if(t&&(t==u.id||isAdm(u)))return{room:'sup_'+t,fid:0,sup:t}}if(a=='adm')return{room:'adm',fid:0};const id=+a;if(a&&a!='g'&&id){const f=rel(u.id,id),x=DB.u.find(y=>y.id==id);if(f&&f.s=='ok'&&x&&x.st=='ok')return{room:rk(u.id,id),fid:id}}return{room:'g',fid:0}};
 const CMC={};
 // Chat econômico: lista só as chaves (shallow), baixa apenas mensagens novas (imagens inclusas) e guarda em cache
 async function cfbf(r){if(FBU){const b=CHR(r),g=async p=>{const x=await fbf(b+p);if(!x.ok)throw 0;return x.json()};
@@ -922,7 +930,7 @@ function cmt(t){let h=E(t);const u=cur(),ns=[...new Set(DB.u.filter(x=>x.st=='ok
 const ment=(t,u)=>[u.nick,u.name].filter(Boolean).some(n=>new RegExp('(^|\\s)@'+rxe(n)+'(?![\\wÀ-ÿ-])','i').test(t));
 function cmsug(){const tx=$('#ctx'),b=$('#msug');if(!tx||!b)return;const m=!CH.fid&&tx.value.slice(0,tx.selectionStart).match(/(?:^|\s)@([^\s@]{0,15})$/);if(!m){b.hidden=true;return}const q=m[1].toLowerCase(),me=cur().id,L=DB.u.filter(x=>x.st=='ok'&&x.id!=me&&((x.nick||'')+' '+x.name).toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q)||(b.nick||'').toLowerCase().startsWith(q))-(a.name.toLowerCase().startsWith(q)||(a.nick||'').toLowerCase().startsWith(q))).slice(0,6);b.innerHTML=L.map(x=>`<button type="button" data-n="${E(x.nick||x.name)}">${av(x,26)}<span>${E(x.nick||x.name)}</span></button>`).join('');b.hidden=!L.length}
 function cpick(n){const tx=$('#ctx'),p=tx.selectionStart,a=tx.value.slice(0,p).replace(/@[^\s@]{0,15}$/,'@'+n+' ');tx.value=a+tx.value.slice(p);tx.setSelectionRange(a.length,a.length);$('#msug').hidden=true;tx.focus();tx.oninput()}
-function chatFit(){const c=$('.chat');if(c){c.style.minHeight='360px';c.style.height=Math.max(360,innerHeight-(c.getBoundingClientRect().top+scrollY)-16)+'px'}}
+function chatFit(){const c=$('.chat');if(c&&!c.classList.contains('su-chat')){c.style.minHeight='360px';c.style.height=Math.max(360,innerHeight-(c.getBoundingClientRect().top+scrollY)-16)+'px'}}
 addEventListener('resize',chatFit);
 function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a),C=CH={room:R.room,fid:R.fid,me:u.id,msgs:[],pend:[],seen:{},ts:{},rend:new Set(),first:1,lt:0,oc:0,busy:0};
  const tx=$('#ctx');tx.oninput=()=>{cmsug();CRAS[C.me+C.room]=tx.value;tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px';const n=Date.now();clearTimeout(C.tt);if(tx.value.trim()){if(n-C.lt>2200){C.lt=n;ctyp(C.room,C.me,1)}C.tt=setTimeout(()=>{C.lt=0;ctyp(C.room,C.me,0)},3500)}else{C.lt=0;ctyp(C.room,C.me,0)}};
@@ -933,11 +941,11 @@ function chatMount(a){const u=cur();if(!u)return;chatStop();const R=chatRoom(u,a
  $('#cfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{csendImg(await cimgProc(f),0)}catch(x){toast(x.message)}};
  $('#cstk').onclick=()=>{const p=$('#stp');p.hidden=!p.hidden;$('#emo').hidden=true;stRender()};
  $('#sfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>stEdit(r.result);r.readAsDataURL(f)};
- $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>300)return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
+ $('#stp').onclick=e=>{const L=stGet(),d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(e.target.closest('.stadd'))return $('#sfile').click();if(d){L.splice(+d.dataset.d,1);stSet(L);stRender()}else if(i){csendImg(L[+i.dataset.i],1);$('#stp').hidden=true}};$('#emo').onclick=e=>{if(e.target.tagName=='BUTTON'){if(C.room!='adm'&&(tx.value+e.target.textContent).length>cmaxl(C.room))return;tx.value+=e.target.textContent;tx.focus();tx.oninput()}};
  tx.value=CRAS[C.me+C.room]||'';if(tx.value){tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,120)+'px'}
  cclock(C.room,C.me).then(()=>{C===CH&&ctick()});C.iv=setInterval(()=>{document.hidden||ctick()},1500);C.iv2=setInterval(ctypr,600);chatFit();tx.focus({preventScroll:true})}
 function chatStop(){const C=CH;if(!C.room)return;clearInterval(C.iv);clearInterval(C.iv2);clearTimeout(C.tt);ctyp(C.room,C.me,0);CH={room:null}}
-async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(C.room!='adm'){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
+async function ctick(){const C=CH;if(!C.room||C.busy)return;C.busy=1;try{const d=await cfbf(C.room);if(C!==CH)return;const n=cnow();let ms=Object.entries(d.m||{}).map(([k,v])=>({k,...v})).filter(v=>typeof v.t=='string'&&v.t&&typeof v.at=='number'&&/^[\w-]+$/.test(v.k));ms.sort((a,b)=>a.at-b.at||(a.k<b.k?-1:1));if(!ckeep(C.room)){ms.filter(v=>v.at<n-CTTL).forEach(v=>cdel(C.room,v.k));ms=ms.filter(v=>v.at>=n-CTTL)}if(isSup(C.room)){if(ms.length>CSUP){ms.slice(0,ms.length-CSUP).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CSUP)}}else if(C.room!='adm'&&ms.length>CMAX){ms.slice(0,ms.length-CMAX).forEach(v=>cdel(C.room,v.k));ms=ms.slice(-CMAX)}
  const t=d.t||{};for(const[k,v]of Object.entries(t)){if(!(k in C.seen)){C.seen[k]=v;C.ts[k]=0}else if(C.seen[k]!==v){C.seen[k]=v;C.ts[k]=Date.now()}}for(const k of Object.keys(C.seen))if(!(k in t)){delete C.seen[k];delete C.ts[k]}
  C.msgs=ms;C.rd=d.r&&typeof d.r=='object'?d.r:{};crender();ctypr();cmark()}catch(e){}finally{C.busy=0}}
 
@@ -951,9 +959,9 @@ function cmark(){const C=CH;if(!C.room||document.visibilityState!='visible'||!C.
 document.addEventListener('visibilitychange',()=>{document.hidden||cmark()});addEventListener('focus',()=>cmark());
 function crender(){const C=CH,box=$('#cmsg');if(!box||!C.room)return;const all=[...C.msgs];C.pend=C.pend.filter(p=>!C.msgs.some(m=>m.u==p.u&&m.c==p.c));all.push(...C.pend);all.sort((a,b)=>a.at-b.at);let lsk=null;if(C.room!='adm'||isAdm(cur()))for(const m of all)if(m.u==C.me&&m.k&&C.room!=rk(C.me,C.fid||0)&&!C.fid&&crd(C,m).length)lsk=m.k;const sig=all.map(m=>(m.k||m.c)+(m._x?(m._x.w?'!':'~'):'')+(m.u==C.me&&m.k?':'+crd(C,m).join('.'):'')).join()+'|'+lsk;if(sig==C.sig)return;C.sig=sig;
  const near=box.scrollHeight-box.scrollTop-box.clientHeight<90,oc=all.filter(m=>m.u!=C.me).length;let prev=null,h='';
- for(const m of all){const own=m.u==C.me,us=DB.u.find(x=>x.id==m.u),key=m.c||m.k,grp=prev&&prev.u==m.u&&m.at-prev.at<12e4,nw=!C.first&&!C.rend.has(key),hora=new Date(m.at).toLocaleString('pt-BR',C.room=='adm'?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
-  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}${own&&m.k?ctk(crd(C,m).length):''}</div>${own&&m.k&&m.k==lsk?cseenH(C,m):''}</div></div>`;prev=m;C.rend.add(key)}
- box.innerHTML=h||'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>';
+ for(const m of all){const own=m.u==C.me,us=DB.u.find(x=>x.id==m.u),key=m.c||m.k,grp=prev&&prev.u==m.u&&m.at-prev.at<12e4,nw=!C.first&&!C.rend.has(key),hora=new Date(m.at).toLocaleString('pt-BR',ckeep(C.room)?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
+  h+=`<div class="cb${own?' mine':''}${grp?' gp':''}${nw?' nw':''}${m._x&&!m.k?' pd':''}"><div class="cav">${!grp&&us?av(us,34):''}</div><div>${!grp?`<div class="cn">${E(us?us.nick||us.name:'?')}${us&&us.role=='OWNER'?' <span class="rl">DONO</span>':us&&us.adm?' <span class="rl">ADM</span>':''}</div>`:''}<div class="ct${cmi(m)?(m.s?' stk':' im'):''}">${cmi(m)||cmt(m.t)}${C.room=='adm'?(m.k&&isAdm(cur())?`<button class="crp" style="${own?'right:auto;left:-28px':''}" title="Apagar aviso" onclick="admDel('${m.k}')">🗑️</button>`:''):isSup(C.room)?'':!own&&m.k?`<button class="crp" title="Denunciar mensagem" onclick="chatRep('${m.k}')">🚩</button>`:''}</div><div class="chora">${m._x&&!m.k?PDI+(m._x.w?'Aguardando conexão':''):hora}${own&&m.k?ctk(crd(C,m).length):''}</div>${own&&m.k&&m.k==lsk?cseenH(C,m):''}</div></div>`;prev=m;C.rend.add(key)}
+ box.innerHTML=h||(isSup(C.room)?'<div class="ce">Escreva sua dúvida, sugestão ou problema.<br>Pode mandar foto também. A administração responde aqui mesmo.</div>':'<div class="ce">Nenhuma mensagem ainda.<br>Seja o primeiro a falar.</div>');
  if(!C.first&&oc>C.oc)S.msg();C.oc=oc;if(near||C.first||(all.length&&all[all.length-1].u==C.me))box.scrollTop=box.scrollHeight;C.first=0}
 function ctypr(){const C=CH,el=$('#ctyp');if(!el||!C.room)return;const n=Date.now(),ns=Object.keys(C.seen).filter(k=>k!=C.me&&C.ts[k]&&n-C.ts[k]<4000).map(k=>{const x=DB.u.find(y=>y.id==k);return x?x.nick||x.name:null}).filter(Boolean);el.innerHTML=ns.length?`<span class="dots"><i></i><i></i><i></i></span><span><b>${ns.length>2?'Várias pessoas':ns.map(E).join(' e ')}</b> ${ns.length>1?'estão':'está'} digitando...</span>`:'&nbsp;'}
 
@@ -962,15 +970,15 @@ const PDI='<svg class="pdi" width="12" height="12" viewBox="0 0 24 24" fill="non
 const cnet=e=>{const s=e&&e.status;return s===undefined||s===0||s===408||s===429||s>=500};
 const CHQ=new Set();
 async function cdeliver(C,m){const X=m._x;if(!X||X.snd)return;X.snd=1;
- try{if(!C.msgs.some(x=>x.u==m.u&&x.c==m.c)){let err=null;for(const v of X.L||[null]){if(v)m.i=v;try{await cpost(C.room,m);err=null;break}catch(e){err=e;if(![400,401,403,413].includes(e&&e.status))break}}if(err)throw err}
+ try{if(!C.msgs.some(x=>x.u==m.u&&x.c==m.c)){let err=null;for(const v of X.L||[null]){if(v)m.i=v;try{await cpost(C.room,m);err=null;break}catch(e){err=e;if(![400,401,403,413].includes(e&&e.status))break}}if(err)throw err;isSup(C.room)&&suTouch(C.room,m)}
   X.snd=0;X.w=0;if(C===CH){try{await ctick()}catch(e){}}}
  catch(e){X.snd=0;
   if(cnet(e)&&Date.now()-X.t0<6e5){X.w=1;CHQ.add(C);clearTimeout(C.rt);C.rt=setTimeout(()=>cflush(C),3000);if(C===CH){C.sig=null;crender()}return}
   C.pend=C.pend.filter(x=>x!==m);if(C===CH){C.sig=null;crender();const tx=$('#ctx');if(tx&&!tx.value&&X.txt){tx.value=X.txt;tx.oninput()}}
-  toast(X.L?imgErr(e):'Não foi possível enviar a mensagem.')}}
+  toast(X.L?imgErr(e):isSup(C.room)&&(e.status==401||e.status==403)?'O servidor recusou a mensagem do suporte (erro '+e.status+'). As regras do Firebase precisam liberar o caminho chat/sup_*.':'Não foi possível enviar a mensagem.')}}
 async function cflush(C){clearTimeout(C.rt);const L=C.pend.filter(m=>m._x&&m._x.w&&!m._x.snd);for(const m of L){m._x.w=0;await cdeliver(C,m);if(m._x.w)break}if(!C.pend.some(m=>m._x&&m._x.w))CHQ.delete(C)}
 addEventListener('online',()=>CHQ.forEach(cflush));document.addEventListener('visibilitychange',()=>{document.hidden||CHQ.forEach(cflush)});
-async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,300),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
+async function csend(){const C=CH,tx=$('#ctx');if(!C.room||!tx)return;const t=tx.value.trim();if(!t)return;if(C.room=='adm'&&!isAdm(cur()))return toast('Só a administração pode escrever aqui.');const n=Date.now();if(n-(C.ls||0)<700)return toast('Calma! Mande uma mensagem de cada vez.');C.ls=n;tx.value='';tx.style.height='';CRAS[C.me+C.room]='';clearTimeout(C.tt);C.lt=0;ctyp(C.room,C.me,0);const m={u:String(C.me),t:C.room=='adm'?t:t.slice(0,cmaxl(C.room)),at:cnow(),c:n.toString(36)+Math.random().toString(36).slice(2,7)};m._x={snd:0,w:0,t0:Date.now(),txt:t};C.pend.push(m);crender();const bx=$('#cmsg');bx&&(bx.scrollTop=bx.scrollHeight);cdeliver(C,m)}
 function admDel(k){const C=CH;if(C.room!='adm'||!isAdm(cur()))return;if(confirm('Apagar este aviso?')){cdel('adm',k);setTimeout(ctick,600)}}
 async function chatRep(k){const C=CH,m=C.msgs.find(x=>x.k==k),me=cur();if(!m||!me)return toast('Essa mensagem já expirou.');if(DB.cr.some(x=>x.by==me.id&&x.fk==k))return toast('Você já denunciou essa mensagem.');const au=DB.u.find(x=>x.id==m.u);
  const r=await dlg({i:'🚩',t:'Denunciar mensagem',s:`Mensagem de ${au?au.nick||au.name:'?'}: “${m.t.slice(0,80)}”. Só neste caso a conversa é salva para a administração analisar.`,ok:'Enviar denúncia',f:[{k:'r',l:'Motivo',ta:1,max:200,req:1,p:'O que há de errado nessa mensagem?',q:['Ofensa','Spam','Ameaça','Conteúdo impróprio']}]});if(!r)return;
@@ -1029,6 +1037,7 @@ function vxPing(){if(vxMuted())return;const a=vxAC();if(!a||a.state!='running')r
 async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
  try{const rooms=['adm','g'];let gOn=0,ch=0;try{gOn=localStorage.vxng=='1'}catch(e){}
   DB.fr.filter(f=>f.s=='ok'&&(f.a==u.id||f.b==u.id)).slice(0,20).forEach(f=>rooms.push(rk(u.id,f.a==u.id?f.b:f.a)));
+  isAdm(u)?DB.sp.filter(t=>t.t==SUCT&&t.s!='resolvida'&&t.by!=u.id).slice(0,15).forEach(t=>rooms.push('sup_'+t.by)):rooms.push('sup_'+u.id);
   for(const room of rooms){
    try{const sk=VXS[room],x=await fbf(CHR(room)+'/m.json?orderBy=%22%24key%22&'+(sk?'startAt=%22'+encodeURIComponent(sk)+'-%22':'limitToLast=5'));if(!x.ok)continue;const d=(await x.json())||{};
     const ks=Object.keys(d).sort(),last=ks[ks.length-1];
@@ -1038,9 +1047,10 @@ async function vxWatch(){const u=cur();if(!u||!FBU||VXB)return;VXB=1;vxLoad(u);
     if(!fresh.length)continue;
     const m=d[fresh[fresh.length-1]],n=fresh.length,viewing=vxFocus()&&CH.room==room;
     if(viewing)continue;
-    VXQ[room]=(VXQ[room]||0)+n;ch=1;
+    isSup(room)||(VXQ[room]=(VXQ[room]||0)+n);ch=1;
     let title,hash;
     if(room=='adm'){title='📢 Aviso da administração';hash='#chat/adm'}
+    else if(isSup(room)){title='🛟 Suporte • '+uname(m.u);hash=isAdm(u)?'#admin/sup':'#sup'}
     else if(room=='g'){title=ment(m.t,u)?'🔔 '+uname(m.u)+' mencionou você':'Chat Global • '+uname(m.u);hash='#chat/g'}
     else{title=uname(m.u);hash='#chat/'+m.u}
     const body=n>1?n+' novas mensagens':String(m.t).slice(0,120);
@@ -1110,14 +1120,14 @@ const SUF=[
 ['Como ganho pontos?','Cumprindo as missões. Elas são confirmadas pelo dono ou pela administração, e os pontos entram no seu perfil e no Ranking.'],
 ['Como subo de classe?','As promoções dependem de avaliação da administração, não só de pontos. A aba Hierarquia mostra todas as classes e o que cada uma pede.'],
 ['Meu chat fica salvo?','Não. As conversas só são salvas quando alguém denuncia uma mensagem. Nesse caso, até 30 mensagens do momento vão para a administração analisar.'],
-['Como denuncio alguém?','Um membro: use a opção Denúncia aqui no Suporte ou o botão Denunciar no perfil dele. Uma mensagem: no Chat, toque na mensagem e depois na 🚩 ao lado dela. A administração analisa tudo. Em denúncia de membro ou de outro caso você pode anexar prints, vídeos ou gravações como prova.'],
+['Como denuncio alguém?','Um membro: use o botão Fazer uma denúncia aqui no Suporte ou o botão Denunciar no perfil dele. Uma mensagem: no Chat, toque na mensagem e depois na 🚩 ao lado dela. A administração analisa tudo. Em denúncia de membro ou de outro caso você pode anexar prints, vídeos ou gravações como prova.'],
 ['Como mudo meu nick, foto ou bio?','Abra o seu Perfil e toque em Editar perfil. O nick tem de 3 a 15 caracteres e não aceita emoji.'],
 ['Esqueci minha senha.','Na tela de Login, toque em esqueci a senha. Enviamos um link de redefinição para o e-mail do seu cadastro.'],
 ['Como instalo o app e ativo os avisos?','Abra a aba Baixar app e siga os passos. No iPhone, primeiro adicione o site à Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone. Precisa do iOS 16.4 ou mais recente.'],
-['O site travou ou está estranho.','Feche e abra o site de novo, ou recarregue a página. Se continuar, abra um chamado em Problema no site. O aparelho e o navegador vão junto e ajudam a achar o erro.'],
-['Em quanto tempo recebo resposta?','A administração responde assim que possível. Quando chegar, aparece um número no menu Suporte e a resposta fica dentro do seu chamado.']
+['O site travou ou está estranho.','Feche e abra o site de novo, ou recarregue a página. Se continuar, mande uma mensagem aqui no chat do Suporte e toque em Dados do aparelho. Isso ajuda a achar o erro.'],
+['Em quanto tempo recebo resposta?','A administração responde assim que possível. Quando chegar, aparece um número no menu Suporte e a resposta aparece na própria conversa, como num chat.']
 ];
-const SUS={c:'all',k:'duvida',t:'',m:'',dv:1,rk:'membro',ru:null,rq:'',rm:'',f:'aberta',o:{},ev:[]};
+const SUS={c:'all',k:'duvida',t:'',m:'',dv:1,rk:'membro',ru:null,rq:'',rm:'',f:'aberta',o:{},ev:[],ac:null,den:0};
 // ===== PROVAS (imagem, vídeo ou gravação anexados a uma denúncia) =====
 // Ficam em vx/ev/<id>, separadas das listas que todo membro baixa. Só a administração abre.
 const EVMAX=3,EVTOT=81e6,EVVID=20e6,EVCH=4e6,
@@ -1253,34 +1263,82 @@ const SUP={
  res:AM(async(o,id,on)=>{const t=DB.sp.find(x=>x.id==id);if(!t)throw new Error('Chamado não encontrado.');t.s=on?'resolvida':t.rm?'respondida':'aberta';log(o.name,`Chamado ${on?'resolvido':'reaberto'}: ${(DB.u.find(x=>x.id==t.by)||{}).name||'?'}`)}),
  adel:AM(async(o,id)=>{const t=DB.sp.find(x=>x.id==id);if(!t)throw new Error('Chamado não encontrado.');await cf('Excluir este chamado? Isso não pode ser desfeito.',{t:'Excluir chamado',i:'🗑️',ok:'Excluir'});EV.rm(t.rf&&t.rf.c=='r'?t.rf.id:t.id);DB.sp=DB.sp.filter(x=>x!==t)})
 };
+// ===== SUPORTE EM FORMATO DE CHAT: cada membro tem uma conversa fixa com a administração (sala chat/sup_<id>), reaproveitando o motor do chat =====
+const SUCT='Chat de suporte';
+function suTh(uid){return DB.sp.find(x=>String(x.by)==String(uid)&&x.t==SUCT)}
+// índice leve da conversa em DB.sp (usa só os campos que o chamado já tinha: m=última msg do membro, rm=última resposta, s=status)
+function suTouch(room,m){try{const u=cur();if(!u||!isSup(room))return;const tid=room.slice(4),adm=isAdm(u)&&String(u.id)!=tid,pv=String(m.t||'').slice(0,600);let t=suTh(tid);
+ if(adm){if(!t)return;t.rm=pv;t.rb=u.nick||u.name;t.ra=now();t.s='respondida'}
+ else if(!t){DB.sp.push({id:nid(),by:String(u.id),k:'duvida',t:SUCT,m:pv,at:now(),s:'aberta'})}
+ else{t.m=pv;t.at=now();t.s='aberta'}
+ sv()}catch(e){}}
+function suSeenTh(u){const t=suTh(u.id);if(t&&suNew(t))suMark(t)}
+function supChatOn(p,a,u){return!!u&&((p=='sup'&&!SUS.den)||(p=='admin'&&a=='sup'&&!!SUS.ac&&isAdm(u)&&DB.u.some(x=>x.id==SUS.ac)))}
+function suPanel(u,tu){
+ const adm=!!tu,uid=adm?tu.id:u.id,t=suTh(uid);
+ const bar=adm
+  ?`<div class="su-bar">${t?supill(t.s):''}${t&&t.s!='resolvida'?ib('check','Resolver',`SUP.tres(${uid},1)`,1):t?ib('clock','Reabrir',`SUP.tres(${uid},0)`,1):''}${ib('trash','Apagar',`SUP.tdel(${uid})`,1)}</div>`
+  :`<div class="su-bar">${t?supill(t.s):''}${t&&t.s!='resolvida'?ib('check','Resolvido',`SUP.tdone(${uid})`,1):''}</div>`;
+ const head=adm
+  ?`${av(tu,38)}<div style="min-width:0"><h3>${E(tu.nick||tu.name)}</h3><div class="m">${st(tu)[0]} ${st(tu)[1]} • @${E(tu.name)}</div></div>`
+  :`<i class="ri big">S</i><div style="min-width:0"><h3>Suporte VØRTEX</h3><div class="m">Converse com a administração</div></div>`;
+ const note=adm?`Conversa de suporte com ${E(tu.nick||tu.name)}. O que você escrever aparece para o membro na página Suporte.`:'A conversa fica salva aqui. A administração responde assim que possível. Você pode mandar foto.';
+ const qk=adm?'':`<div class="su-qk"><span class="m">Assunto:</span><button type="button" class="chip" onclick="SUP.qk('[Dúvida] ')">Dúvida</button><button type="button" class="chip" onclick="SUP.qk('[Sugestão] ')">Sugestão</button><button type="button" class="chip" onclick="SUP.qk('[Problema] ')">Problema no site</button><button type="button" class="chip" onclick="SUP.dev()">📱 Dados do aparelho</button></div>`;
+ return`<div class="chat su-chat"><section class="cm"><div class="chd">${head}${bar}</div><div class="m" id="clinfo" style="padding:0 18px"></div><div class="cnote">${note}</div>${qk}<div class="cmsg" id="cmsg"></div><div class="ctyp" id="ctyp">&nbsp;</div><div class="emo" id="emo" hidden>${['😀','😂','😎','🔥','👑','⚔️','💀','👍','❤️','😭','🤝','🏆'].map(e=>`<button type="button">${e}</button>`).join('')}</div><div class="sug" id="msug" hidden></div><div class="stkg" id="stp" hidden></div><div class="cin"><button class="btn o" id="cemo" type="button" aria-label="Emojis">😊</button><button class="btn o" id="cimg" type="button" aria-label="Enviar foto">🖼️</button><button class="btn o" id="cstk" type="button" aria-label="Figurinhas">🏷️</button><input id="cfile" type="file" accept="image/*" hidden><input id="sfile" type="file" accept="image/png,image/jpeg,image/webp" hidden><textarea id="ctx" rows="1" maxlength="600" placeholder="${adm?'Responder ao membro...':'Escreva sua mensagem para a administração...'}"></textarea><button class="btn" id="csend">Enviar</button></div></section></div>`}
+const suAdTh=t=>{const a=DB.u.find(x=>x.id==t.by),lastAdm=t.ra&&Date.parse(t.ra)>=Date.parse(t.at),pv=lastAdm?(t.rb||'Admin')+': '+(t.rm||''):(t.m||'');
+ return`<div class="c su-cv" role="button" tabindex="0" onclick="SUP.open('${t.by}')" onkeydown="if(event.key=='Enter')SUP.open('${t.by}')">${a?av(a,44):''}<span class="su-tm"><b>${E(a?a.nick||a.name:'Conta removida')}</b><small>${E(String(pv).replace(/\s+/g,' ').slice(0,90))}</small></span><span class="su-cs">${supill(t.s)}<small>${fd(t.at)}</small></span></div>`};
+Object.assign(SUP,{
+ den(on){SUS.den=on?1:0;SUS.k=on?'denuncia':'duvida';go(1)},
+ qk(p){const x=$('#ctx');if(!x)return;const v=x.value.replace(/^\[(Dúvida|Sugestão|Problema)\]\s*/,'');x.value=(p+v).slice(0,600);x.focus();x.oninput&&x.oninput()},
+ dev(){const x=$('#ctx');if(!x)return;const l='[Aparelho: '+suDev()+']';if(x.value.includes('[Aparelho:'))return toast('Os dados do aparelho já estão na mensagem.');x.value=((x.value?x.value.trimEnd()+'\n':'')+l).slice(0,600);x.focus();x.oninput&&x.oninput()},
+ open(id){SUS.ac=String(id);go(1)},
+ back(){SUS.ac=null;go(1)},
+ tdone:FA(async(u,id)=>{const t=suTh(id);if(!t||String(t.by)!=String(u.id))throw new Error('Conversa não encontrada.');t.s='resolvida';return'Conversa marcada como resolvida. Se precisar, é só escrever de novo.'}),
+ tres:AM(async(o,id,on)=>{const t=suTh(id);if(!t)throw new Error('Conversa não encontrada.');t.s=on?'resolvida':(t.ra&&Date.parse(t.ra)>=Date.parse(t.at)?'respondida':'aberta');log(o.name,`Conversa de suporte ${on?'resolvida':'reaberta'}: ${uname(id)}`)}),
+ tdel:AM(async(o,id)=>{await cf('A conversa inteira, com as fotos, será apagada do servidor. Isso não pode ser desfeito.',{t:'Apagar conversa',i:'🗑️',ok:'Apagar'});const r=await fbf(CHR('sup_'+id)+'.json',{method:'DELETE'});if(!r.ok)throw new Error('O servidor recusou apagar a conversa (erro '+r.status+'). Confira as regras do Firebase em chat/sup_*.');delete CMC['sup_'+id];const t=suTh(id);t&&(DB.sp=DB.sp.filter(x=>x!==t));SUS.ac=null;log(o.name,'Conversa de suporte apagada: '+uname(id))})
+});
 P.sup=()=>{
- const u=cur(),mine=u?DB.sp.filter(x=>x.by==u.id).sort((a,b)=>b.id-a.id):[],nw=mine.filter(suNew).length;
- const head=`<div class="su-h"><h2>Suporte</h2><p class="m">Tire dúvidas, mande sugestões, avise de problemas ou denuncie. A resposta da administração aparece aqui mesmo.</p></div>`;
+ const u=cur(),mine=u?DB.sp.filter(x=>x.by==u.id&&x.t!=SUCT).sort((a,b)=>b.id-a.id):[],nw=mine.filter(suNew).length;
+ const head=`<div class="su-h"><h2>Suporte</h2><p class="m">Fale com a administração por aqui, como num chat. Mande texto e fotos, e a resposta chega na própria conversa.</p></div>`;
  const faq=`<h3 class="sec" id="su-faq">Perguntas frequentes</h3><div class="rl">${SUF.map(([q,a],i)=>`<details class="c su-d" ${SUS.o['f'+i]?'open':''} ontoggle="SUS.o['f${i}']=this.open"><summary><span class="su-tm"><b style="white-space:normal">${q}</b></span></summary><div class="su-tb"><p class="su-msg">${a}</p></div></details>`).join('')}</div>`;
- if(!u)return head+`<div class="c su-new"><div><b>Entre para falar com a administração</b><p class="m">Você precisa de uma conta para abrir chamados e denunciar. As perguntas frequentes estão abertas para todos.</p></div><div class="row" style="gap:8px"><a class="btn" href="#login">Login</a><a class="btn o" href="#reg">Cadastro</a></div></div>`+faq;
- const ph=SUPH[SUS.k],kinds=`<div class="su-kinds" role="group" aria-label="Tipo de contato">${Object.entries(SUK).map(([k,[i,n,d]])=>`<button type="button" class="su-k${SUS.k==k?' on':''}" aria-pressed="${SUS.k==k}" onclick="SUP.kind('${k}')">${ico(i,22)}<b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
- const gen=`<label for="sut">Assunto</label><input id="sut" maxlength="80" value="${E(SUS.t)}" placeholder="${E(ph[0])}" autocomplete="off" enterkeyhint="next" oninput="SUP.inp('t',this.value)"><label for="sum">Mensagem</label><textarea id="sum" maxlength="600" rows="5" placeholder="${E(ph[1])}" oninput="SUP.inp('m',this.value)">${E(SUS.m)}</textarea><div class="su-cnt"><span id="suc">${SUS.m.length}/600</span><span>${SUS.k=='problema'?'Quanto mais detalhes, mais rápido resolvemos.':'Seja claro e direto.'}</span></div>${SUS.k=='problema'?`<label class="su-ck"><input type="checkbox" ${SUS.dv?'checked':''} onchange="SUS.dv=this.checked?1:0">Enviar junto o aparelho e o navegador. Ajuda a achar o erro.</label>`:''}${SUS.k=='denuncia'?evBox():''}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.send()">${ico('send',16)}Enviar chamado</button></div>`;
- const sub=`<div class="su-sub" role="group" aria-label="O que você quer denunciar">${[['membro','Um membro'],['chat','Mensagem no chat'],['outro','Outro caso']].map(([k,n])=>`<button type="button" class="chip${SUS.rk==k?' on':''}" aria-pressed="${SUS.rk==k}" onclick="SUP.rkind('${k}')">${n}</button>`).join('')}</div>`;
- const sx=SUS.ru&&DB.u.find(x=>x.id==SUS.ru&&x.id!=u.id&&x.st=='ok');
- const mem=`<label for="suq">Quem você quer denunciar?</label>${sx?`<div class="su-sel">${av(sx,34)}<span class="su-pn"><b>${E(sx.nick||sx.name)}</b><small>@${E(sx.name)}</small></span><button type="button" class="btn s o" onclick="SUP.unpick()">Trocar</button></div>`:`<input id="suq" type="search" placeholder="Buscar por nome ou nick" value="${E(SUS.rq)}" autocomplete="off" oninput="SUP.find(this.value)"><div class="su-pick" id="sup-res">${suList(SUS.rq)}</div>`}<label for="sur">O que aconteceu?</label><textarea id="sur" maxlength="200" rows="4" placeholder="Explique o que aconteceu (mínimo 5 caracteres)" oninput="SUP.inp('rm',this.value)">${E(SUS.rm)}</textarea><div class="su-cnt"><span id="surc">${SUS.rm.length}/200</span><span>A administração analisa a denúncia.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.rsend()">${ico('rep',16)}Enviar denúncia</button></div>`;
- const chat=`<ol class="su-how"><li>Abra o Chat e ache a mensagem.</li><li>Toque na mensagem e depois na 🚩 que aparece ao lado dela.</li><li>Escreva o motivo e envie.</li></ol><p class="m" style="margin-bottom:14px">Só nesse caso a conversa (até 30 mensagens do momento) é salva para a administração analisar.</p><a class="btn su-b" href="#chat">Abrir o Chat</a>`;
- const body=SUS.k=='denuncia'?sub+(SUS.rk=='membro'?mem:SUS.rk=='chat'?chat:gen):gen;
- const banner=nw?`<div class="c su-new"><div><b>${nw==1?'Você tem 1 resposta nova':'Você tem '+nw+' respostas novas'}</b><p class="m">A administração respondeu ao seu chamado.</p></div><button type="button" class="btn s" onclick="SUP.go('su-mine')">Ver resposta</button></div>`:'';
- return head+banner+kinds+`<div class="c su-f" id="suform">${body}</div><h3 class="sec" id="su-mine">Meus chamados</h3><div class="rl">${mine.map(suTk).join('')||emp('sup','Você ainda não abriu nenhum chamado.')}</div>`+faq;
+ if(!u)return head+`<div class="c su-new"><div><b>Entre para falar com a administração</b><p class="m">Você precisa de uma conta para conversar com o suporte e denunciar. As perguntas frequentes estão abertas para todos.</p></div><div class="row" style="gap:8px"><a class="btn" href="#login">Login</a><a class="btn o" href="#reg">Cadastro</a></div></div>`+faq;
+ const banner=nw?`<div class="c su-new"><div><b>${nw==1?'Você tem 1 resposta nova':'Você tem '+nw+' respostas novas'}</b><p class="m">A administração respondeu a um chamado antigo.</p></div><button type="button" class="btn s" onclick="SUP.go('su-mine')">Ver resposta</button></div>`:'';
+ const tabs=`<div class="chips su-fl" role="group" aria-label="Tipo de atendimento"><button type="button" class="chip${SUS.den?'':' on'}" aria-pressed="${!SUS.den}" onclick="SUP.den(0)">💬 Conversa</button><button type="button" class="chip${SUS.den?' on':''}" aria-pressed="${!!SUS.den}" onclick="SUP.den(1)">🚩 Fazer uma denúncia</button></div>`;
+ let main;
+ if(SUS.den){
+  SUS.k='denuncia';const ph=SUPH.denuncia;
+  const gen=`<label for="sut">Assunto</label><input id="sut" maxlength="80" value="${E(SUS.t)}" placeholder="${E(ph[0])}" autocomplete="off" enterkeyhint="next" oninput="SUP.inp('t',this.value)"><label for="sum">Mensagem</label><textarea id="sum" maxlength="600" rows="5" placeholder="${E(ph[1])}" oninput="SUP.inp('m',this.value)">${E(SUS.m)}</textarea><div class="su-cnt"><span id="suc">${SUS.m.length}/600</span><span>Seja claro e direto.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.send()">${ico('send',16)}Enviar denúncia</button></div>`;
+  const sub=`<div class="su-sub" role="group" aria-label="O que você quer denunciar">${[['membro','Um membro'],['chat','Mensagem no chat'],['outro','Outro caso']].map(([k,n])=>`<button type="button" class="chip${SUS.rk==k?' on':''}" aria-pressed="${SUS.rk==k}" onclick="SUP.rkind('${k}')">${n}</button>`).join('')}</div>`;
+  const sx=SUS.ru&&DB.u.find(x=>x.id==SUS.ru&&x.id!=u.id&&x.st=='ok');
+  const mem=`<label for="suq">Quem você quer denunciar?</label>${sx?`<div class="su-sel">${av(sx,34)}<span class="su-pn"><b>${E(sx.nick||sx.name)}</b><small>@${E(sx.name)}</small></span><button type="button" class="btn s o" onclick="SUP.unpick()">Trocar</button></div>`:`<input id="suq" type="search" placeholder="Buscar por nome ou nick" value="${E(SUS.rq)}" autocomplete="off" oninput="SUP.find(this.value)"><div class="su-pick" id="sup-res">${suList(SUS.rq)}</div>`}<label for="sur">O que aconteceu?</label><textarea id="sur" maxlength="200" rows="4" placeholder="Explique o que aconteceu (mínimo 5 caracteres)" oninput="SUP.inp('rm',this.value)">${E(SUS.rm)}</textarea><div class="su-cnt"><span id="surc">${SUS.rm.length}/200</span><span>A administração analisa a denúncia.</span></div>${evBox()}<div class="su-go"><button type="button" class="btn su-b" onclick="SUP.rsend()">${ico('rep',16)}Enviar denúncia</button></div>`;
+  const chat=`<ol class="su-how"><li>Abra o Chat e ache a mensagem.</li><li>Toque na mensagem e depois na 🚩 que aparece ao lado dela.</li><li>Escreva o motivo e envie.</li></ol><p class="m" style="margin-bottom:14px">Só nesse caso a conversa (até 30 mensagens do momento) é salva para a administração analisar.</p><a class="btn su-b" href="#chat">Abrir o Chat</a>`;
+  main=`<div class="c su-f" id="suform">${sub+(SUS.rk=='membro'?mem:SUS.rk=='chat'?chat:gen)}</div>`;
+ }else main=suPanel(u,null);
+ return head+banner+tabs+main+(mine.length||SUS.den?`<h3 class="sec" id="su-mine">Minhas denúncias e chamados antigos</h3><div class="rl">${mine.map(suTk).join('')||emp('sup','Você ainda não abriu nenhum.')}</div>`:'')+faq;
 };
-ADM.sup=()=>{EV.load();const F=SUS.f,C=SUS.c||'all',A=[...DB.sp].sort((a,b)=>b.id-a.id),L=C=='all'?A:A.filter(x=>x.k==C),cnt=s=>L.filter(x=>x.s==s).length,V=F=='all'?L:L.filter(x=>x.s==F),cc=k=>A.filter(x=>x.k==k&&x.s=='aberta').length;return`<div class="chips su-fl">${[['all','Todas as categorias'],...Object.keys(SUK).map(k=>[k,SUK[k][1]])].map(([k,n])=>`<button type="button" class="chip${C==k?' on':''}" onclick="SUP.cat('${k}')">${n}${k=='all'?'':' ('+cc(k)+')'}</button>`).join('')}</div><div class="chips su-fl">${[['aberta','Abertas'],['respondida','Respondidas'],['resolvida','Resolvidas'],['all','Todas']].map(([k,n])=>`<button type="button" class="chip${F==k?' on':''}" onclick="SUP.fil('${k}')">${n}${k=='all'?'':' ('+cnt(k)+')'}</button>`).join('')}</div><div class="rl">${V.map(suAdTk).join('')||emp('check','Nenhum chamado aqui.')}</div>`};
+ADM.sup=()=>{EV.load();const u=cur();
+ if(SUS.ac){const tu=DB.u.find(x=>x.id==SUS.ac);if(tu)return`<div class="row" style="margin-bottom:10px"><button type="button" class="btn s o" onclick="SUP.back()">← Voltar às conversas</button></div>`+suPanel(u,tu);SUS.ac=null}
+ const F=SUS.f,C=SUS.c||'all',
+  TH=DB.sp.filter(x=>x.t==SUCT).sort((a,b)=>(b.s=='aberta')-(a.s=='aberta')||Date.parse(b.at)-Date.parse(a.at)),
+  A=DB.sp.filter(x=>x.t!=SUCT).sort((a,b)=>b.id-a.id),L=C=='all'?A:A.filter(x=>x.k==C),
+  cnt=s=>TH.filter(x=>x.s==s).length+L.filter(x=>x.s==s).length,flt=l=>F=='all'?l:l.filter(x=>x.s==F),cc=k=>A.filter(x=>x.k==k&&x.s=='aberta').length,
+  V=flt(L),VT=flt(TH);
+ return`<div class="chips su-fl">${[['aberta','Aguardando'],['respondida','Respondidas'],['resolvida','Resolvidas'],['all','Todas']].map(([k,n])=>`<button type="button" class="chip${F==k?' on':''}" onclick="SUP.fil('${k}')">${n}${k=='all'?'':' ('+cnt(k)+')'}</button>`).join('')}</div>
+<h3 class="sec" style="margin-top:6px">Conversas (${VT.length})</h3><div class="rl">${VT.map(suAdTh).join('')||emp('check','Nenhuma conversa aqui.')}</div>
+<h3 class="sec">Denúncias e chamados (${V.length})</h3><div class="chips su-fl">${[['all','Todas as categorias'],...Object.keys(SUK).map(k=>[k,SUK[k][1]])].map(([k,n])=>`<button type="button" class="chip${C==k?' on':''}" onclick="SUP.cat('${k}')">${n}${k=='all'?'':' ('+cc(k)+')'}</button>`).join('')}</div><div class="rl">${V.map(suAdTk).join('')||emp('check','Nenhum chamado aqui.')}</div>`};
+
 
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
  const me=AU&&DB.u.find(x=>x.id==SS.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
  else if(DB.mt&&DB.mt.on&&!(u&&(u.role=='OWNER'||u.adm))&&!(LK.pass&&p=='login'))lk=mtHTML();
  if(p!='login')LK.pass=0;
- $('#lk').className=lk?'on':'';$('#lk').innerHTML=lk;(lk||p!='chat')&&chatStop();if(lk)return;
+ $('#lk').className=lk?'on':'';$('#lk').innerHTML=lk;(lk||(p!='chat'&&!supChatOn(p,a,u)))&&chatStop();if(lk)return;
  if(PRIV[p]&&!u){if(AU&&SS.vx&&!SYNCED)return;location.hash='#login';return}
  if(p=='admin'&&u.role!='OWNER'&&!u.adm){location.hash='#prof';return}
  if(['login','reg','rec'].includes(p)&&u&&p!='rec'){location.hash=u.role=='OWNER'?'#admin':'#prof';return}
  ensureM();seedT();ensureAll();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
- $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
+ $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(supChatOn(p,a,u)){chatMount(p=='sup'?'sup':'sup'+SUS.ac);if(p=='sup'){suSeenTh(u);!keep&&document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}}if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['games','Minigames'+(typeof mgNb=='function'?mgNb():'')],['rules','Regulamento'],['sup','Suporte'+suNb()]];vxStd()||L.push(['app','📲 Baixar app']);
  if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
  const nsl=$('#nav').scrollLeft;$('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');{const nv=$('#nav'),on=nv.querySelector('a.on');nv.scrollLeft=keep?nsl:on?Math.max(0,on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2):0}u&&(fxm(u),fnt(u))}
@@ -1309,8 +1367,8 @@ async function applyPr(){if(!AU)return;try{const r=await fbf(FBU+'/pr.json');if(
 async function reload(){const d=norm(await pull());DB=d;await applyPr();SNAP=mksnap();SYNCED=1}
 function push(){if(FBU&&!SYNCED){toast('Sem sincronia com o servidor. Nada foi salvo. Recarregue a página.');return}if(!AU){toast('Entre na sua conta para salvar.');return}if(PB){PQ=1;return}PB=1;(async()=>{try{const up={...mkup(),...EXTRA};EXTRA={};if(Object.keys(up).length){const nx=mksnap();up.ver={'.sv':'timestamp'};const r=await fbf(FBU+'/vx.json',{method:'PATCH',body:JSON.stringify(up)});if(r.ok)SNAP=nx;else{NOEM=Date.now()+6e4;await reload();go(1);toast(r.status==401||r.status==403?'O servidor recusou a ação (sem permissão). Os dados foram recarregados.':'Erro ao salvar no servidor ('+r.status+').')}}}catch(e){toast('Sem conexão com o servidor.')}PB=0;if(PQ){PQ=0;push()}})()}
 const pres=u=>fbf(FBU+'/pr/'+u.id+'.json',{method:'PUT',body:JSON.stringify(u.last)}).catch(()=>{});
-async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();SYNCED=1;ch=1}if(ch||Date.now()-PRT>3e4){PRT=Date.now();await applyPr()}const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!/^#chat/.test(location.hash)||lockNow()))go(1)}catch(e){}}
-let LDAY=day();setInterval(()=>{if(document.hidden||!SYNCED||PB)return;const u=cur();if(!u)return;const c=u.role=='OWNER'?ensureAll():ensureM(),nd=LDAY!=day();if(c||nd){LDAY=day();const a=document.activeElement;if(!$('#md')&&$('#ov').style.display!='grid'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!/^#chat/.test(location.hash))go(1)}},3e4);
+async function poll(){if(PB||document.hidden||$('#md'))return;try{const r=await fbf(FBU+'/vx/ver.json');if(!r.ok)return;const v=await r.json();let ch=0;if(v!==LV){const d=norm(await pull());if(PB)return;DB=d;SNAP=mksnap();SYNCED=1;ch=1}if(ch||Date.now()-PRT>3e4){PRT=Date.now();await applyPr()}const a=document.activeElement;if(ch&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!='sq')&&$('#ov').style.display!='grid'&&(!(/^#chat/.test(location.hash)||(CH.room&&isSup(CH.room)))||lockNow()))go(1)}catch(e){}}
+let LDAY=day();setInterval(()=>{if(document.hidden||!SYNCED||PB)return;const u=cur();if(!u)return;const c=u.role=='OWNER'?ensureAll():ensureM(),nd=LDAY!=day();if(c||nd){LDAY=day();const a=document.activeElement;if(!$('#md')&&$('#ov').style.display!='grid'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!/^#chat/.test(location.hash)&&!(CH.room&&isSup(CH.room)))go(1)}},3e4);
 (async()=>{try{AU=JSON.parse(SS.vxa||'null')}catch(e){AU=null}
  if(!AU||!AU.rt){AU=null;const b=await LGB.load();if(b&&b.rt)AU={tk:'',rt:b.rt,ex:0,uid:b.uid||''}}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
