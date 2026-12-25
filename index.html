@@ -500,7 +500,7 @@ html{color-scheme:dark}
 .g2>.c{min-width:0}
 .md .ms{display:block;padding:0;border:0;background:none;border-radius:0;font-size:14px;gap:0}
 </style></head><body>
-<header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="rg"></div><b>VØRTEX</b></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
+<header><a class="brand" href="#home">VØRTEX</a><nav id="nav"></nav><div class="snd"><button class="btn s o" id="sb" aria-label="Ativar ou desativar sons">🔊</button><input type="range" id="sv" min="0" max="100" aria-label="Volume dos sons"></div></header><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="wipe"></div><div id="ld"><div class="vxp"><div class="rg"></div><h1>VØRTEX</h1><p class="m">Conectando ao servidor…</p><p class="m vxslow">Está demorando. Verifique sua internet.</p></div></div><main id="app"></main><div id="t"></div><div id="ov"></div><div id="lk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ===== SERVIDOR ONLINE (Firebase Realtime Database) =====
@@ -642,7 +642,8 @@ const bdi=b=>{const f=BDF[b.id]||[];return{d:b.d||f[0]||'Emblema oficial do VØR
 const bdx=r=>{const o={},c=s=>String(s||'').replace(/[<>]/g,'').trim().slice(0,200);if(c(r.d))o.d=c(r.d);if(c(r.h))o.h=c(r.h);const x=BXL[String(r.x||'').toLowerCase()];if(x)o.x=x;return o};
 const bdo=(e,h)=>{e.preventDefault();e.stopPropagation();location.hash='#'+h};
 const bxt=(b,c='')=>`<span class="bx${c}" role="link" tabindex="0" title="${E(b.n)}" aria-label="Emblema ${E(b.n)}" onclick="bdo(event,'badge/${E(b.id)}')" onkeydown="event.key=='Enter'&&bdo(event,'badge/${E(b.id)}')">${E(b.i)}</span>`;
-const bd=(u,nb)=>(u.role=='OWNER'?'<span class="bd ow" title="OWNER">'+ico('crown',12)+' OWNER</span>':u.adm?'<span class="bd ad" title="ADMINISTRADOR">'+ico('shield',12)+' ADMINISTRADOR</span>':'')+(nb?'':(()=>{const L=(u.b||[]).map(id=>DB.bd.find(x=>x.id==id)).filter(Boolean);return L.slice(0,5).map(b=>bxt(b)).join('')+(L.length>5?`<span class="bx mo" role="link" tabindex="0" title="Ver todos os emblemas" onclick="bdo(event,'prof/${u.id}')">+${L.length-5}</span>`:'')})());
+const rl=(c,t,i)=>`<span class="vxrl ${c}" role="img" title="${t}" aria-label="${t}">${ico(i,13)}</span>`;
+const bd=(u,nb)=>(u.role=='OWNER'?rl('o','Owner','crown'):u.adm?rl('a','Administrador','shield'):u.tg=='mod'?rl('m','Moderador','zap'):u.tg=='staff'?rl('s','Staff','wrench'):'')+(nb?'':(()=>{const L=(u.b||[]).map(id=>DB.bd.find(x=>x.id==id)).filter(Boolean);return L.slice(0,5).map(b=>bxt(b)).join('')+(L.length>5?`<span class="bx mo" role="link" tabindex="0" title="Ver todos os emblemas" onclick="bdo(event,'prof/${u.id}')">+${L.length-5}</span>`:'')})());
 const nm=u=>E(u.nick||u.name)+bd(u);
 let EXTRA={};const nkchg=(u,old,nw)=>{const o=String(old).toLowerCase(),n=String(nw).toLowerCase();if(o==n)return;EXTRA['nk/'+n]=String(u.id);if(o!=String(u.name).toLowerCase())EXTRA['nk/'+o]=null};
 const nickOk=(n,id)=>{n=n.replace(/[<>]/g,'').trim();if(!NAMEOK.test(n))throw new Error('Nickname: '+NAMEMSG);if(DB.u.some(x=>x.id!=id&&(x.name.toLowerCase()==n.toLowerCase()||(x.nick||'').toLowerCase()==n.toLowerCase())))throw new Error('Nickname já em uso.');return n};
@@ -749,7 +750,7 @@ mem(){const q=(window.q||'').toLowerCase(),cl=(window.fcl==null?'':window.fcl),f
 return`<div class="row flt">${sbox('Buscar por nome ou nick').replace('class="sbx"','class="sbx" style="flex:2;min-width:170px"')}<select style="flex:1;min-width:140px" onchange="window.fcl=this.value;go(1)"><option value="">Todas as classes</option>${CL.map((c,i)=>`<option value="${i}" ${cl!==''&&cl==i?'selected':''}>${c}</option>`).join('')}</select><select style="flex:1;min-width:120px" onchange="window.fs=this.value;go(1)"><option value="">Todos</option><option value="ok" ${fs=='ok'?'selected':''}>Ativos</option><option value="sus" ${fs=='sus'?'selected':''}>Banidos</option></select></div><p class="m" style="margin:0 0 14px">${L.length} membro(s)</p>
 <div class="g gm">${L.map(u=>{const s=st(u)[1];return`<div class="c mb${u.st!='ok'?' ban':''}"><div class="row" style="gap:12px;flex-wrap:nowrap">${av(u,52)}<div class="grow"><h3 style="font-size:17px">${nm(u)}</h3><div class="m">@${E(u.name)}</div></div>${u.st!='ok'?`<span class="sp n">${ico('ban',13)}Banido</span>`:`<span class="on2${s=='Online'?' o':''}" title="${s}"></span>`}</div>
 <div class="mbs"><div><div class="m">Pontos</div><div class="big2">${u.pts}</div></div><div><div class="m">Classe</div>${O?`<select onchange="ad.cls(${u.id},this.value)">${CL.map((c,i)=>`<option value="${i}" ${i==u.cls?'selected':''}>${c}</option>`).join('')}</select>`:`<b>${CL[u.cls]}</b>`}</div></div>
-<div class="mba"><a class="btn s o" href="#prof/${u.id}">${ico('user',14)}Perfil</a>${O?ib('plus','Pontos',`ad.pts(${u.id},'add')`)+ib('minus','Pontos',`ad.pts(${u.id},'rem')`,1)+ib('edit','Definir',`ad.pts(${u.id},'set')`,1)+ib('edit','Nick',`ad.nick(${u.id})`,1)+ib('shield',u.adm?'Tirar admin':'Tornar admin',`ad.adm(${u.id})`,1):''}${!u.adm||O?ib('ban',u.st=='ok'?'Banir':'Desbanir',`ad.sus(${u.id})`,1):''}</div></div>`}).join('')||emp('mem','Nenhum membro encontrado.')}</div>`},
+<div class="mba"><a class="btn s o" href="#prof/${u.id}">${ico('user',14)}Perfil</a>${O?ib('plus','Pontos',`ad.pts(${u.id},'add')`)+ib('minus','Pontos',`ad.pts(${u.id},'rem')`,1)+ib('edit','Definir',`ad.pts(${u.id},'set')`,1)+ib('edit','Nick',`ad.nick(${u.id})`,1)+ib('shield',u.adm?'Tirar admin':'Tornar admin',`ad.adm(${u.id})`,1)+ib('star','Cargo: Moderador, Staff ou nenhum',`ad.tag(${u.id})`,1):''}${!u.adm||O?ib('ban',u.st=='ok'?'Banir':'Desbanir',`ad.sus(${u.id})`,1):''}</div></div>`}).join('')||emp('mem','Nenhum membro encontrado.')}</div>`},
 
 mis(){const np=DB.m.filter(m=>m.s=='PENDENTE'&&m.date>=day()).length,head=`<div class="c hd"><div class="ti">${ico('mis',22)}</div><div class="grow"><h3>Painel de missões</h3><p class="m" style="margin-top:4px">${np} em progresso aguardando sua decisão. Concluir paga a recompensa uma única vez e atualiza o ranking.</p></div><div class="row" style="gap:8px">${ib('plus','Dar missões a quem não tem',"ad.gen('missing')")}${ib('zap','Sortear novas para todos',"ad.gen('new')",1)}</div></div>`,mem=DB.u.filter(u=>u.role=='MEMBER'),sel=MV.u&&mem.find(u=>String(u.id)==String(MV.u));
 if(!sel){MV.u=null;const rows=mem.map(u=>({u,c:msum(DB.m.filter(m=>String(m.uid)==String(u.id)))})).sort((a,b)=>b.c.P-a.c.P||b.c.T-a.c.T);
@@ -870,7 +871,7 @@ function pgfx(){scrollTo(0,0);const w=$('#wipe'),m=$('#app');[[w,'on'],[m,'pg']]
 let lc;if(matchMedia('(pointer:fine)').matches&&!rm)addEventListener('pointermove',e=>{const R=document.documentElement.style;R.setProperty('--ry',(e.clientX/innerWidth-.5)*16+'deg');R.setProperty('--rx',(.5-e.clientY/innerHeight)*10+'deg');const c=(e.target.closest&&e.target.closest('.g>.c'));if(lc&&lc!=c)lc.style.transform='';if(!c){lc=0;return}c!=lc&&S.tick();lc=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(700px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) translateZ(8px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});
 window.vxUp=1;setTimeout(()=>$('#ld').classList.add('x'),1200);
 // Cena 3D (Three.js): funil de partículas + símbolo metálico
-(function(){const lite=()=>document.body.classList.add('lite');if(!window.THREE)return lite();let R;try{R=new THREE.WebGLRenderer({canvas:$('#bg'),alpha:true,powerPreference:'low-power'})}catch(e){return lite()}
+(function(){const lite=()=>document.body.classList.add('lite');if(!window.THREE||(navigator.deviceMemory||8)<=4||(navigator.connection||{}).saveData||innerWidth<760)return lite();let R;try{R=new THREE.WebGLRenderer({canvas:$('#bg'),alpha:true,powerPreference:'low-power'})}catch(e){return lite()}
 const lo=innerWidth<700||(navigator.hardwareConcurrency||4)<4;R.setPixelRatio(Math.min(devicePixelRatio,lo?1:1.5));
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=10;
 const N=lo?800:2400,a=new Float32Array(N*3);for(let i=0;i<N;i++){const t=Math.random(),r=.5+t*5.5+Math.random()*.5,an=t*30+Math.random()*.5;a[i*3]=Math.cos(an)*r;a[i*3+1]=(t-.5)*13;a[i*3+2]=Math.sin(an)*r}
@@ -884,8 +885,9 @@ const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/inne
 function draw(t=0){tx+=(mx-tx)*.05;ty+=(my-ty)*.05;const w=innerWidth>800,h=S3h;k+=((h?1:.35)-k)*.06;core.scale.setScalar(k);core.position.x+=((h&&w?3.4:0)-core.position.x)*.05;core.position.y+=((h&&!w?2.4:0)-core.position.y)*.05;core.position.z+=((h?0:-5)-core.position.z)*.05;core.rotation.x=ty*.6;core.rotation.y=tx;core.rotation.z=Math.sin(t*4e-4)*.04;V.rotation.y=t*1.2e-4+scrollY*6e-4;V.position.x=-tx*1.2;cam.position.set(tx*1.5,-ty*1.2,10);cam.lookAt(0,0,0);L.position.set(tx*14,-ty*10,5);R.render(sc,cam)}
 if(rm){draw();return}(function loop(t){document.hidden||draw(t);requestAnimationFrame(loop)})(0)})();
 const LK={pass:0};
-const banHTML=u=>{const b=u.bn||{};return`<div class="lkc"><div class="lki ban">🚫</div><div class="lkt">VOCÊ FOI BANIDO</div><p class="m">A conta <b>@${E(u.name)}</b> não tem mais acesso ao VØRTEX.</p><div class="lkb"><div class="lkh">MOTIVO</div><p>${E(b.r||'Não informado pela administração.')}</p></div>${b.at?`<p class="m" style="margin-top:14px">Banido em ${fd(b.at)}</p>`:''}<p class="m" style="margin-top:18px">Acha que foi um engano? Fale com a administração do clã.</p><div class="row" style="justify-content:center;margin-top:22px"><button class="btn o" onclick="out()">Sair da conta</button></div><div class="lkf">VØRTEX</div></div>`};
-const mtHTML=()=>{const m=DB.mt;return`<div class="lkc"><div class="lki gear">⚙️</div><div class="lkt">EM MANUTENÇÃO</div><p class="m">Estamos fazendo melhorias no VØRTEX. Voltamos já.</p><div class="lkb"><div class="lkh">MOTIVO</div><p>${E(m.r||'Manutenção programada.')}</p></div>${m.eta?`<p style="margin-top:14px"><span class="tag ok">Previsão: ${E(m.eta)}</span></p>`:''}<div class="row" style="justify-content:center;margin-top:22px"><button class="btn s o" onclick="LK.pass=1;location.hash='#login';go()">Acesso da administração</button></div><div class="lkf">VØRTEX</div></div>`};
+const lkP=(ic,t,sub,rows,btn)=>`<div class="vxp"><div class="vxi">${ic}</div><h1>${t}</h1><p class="m">${sub}</p><dl>${rows.filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>${btn}<small>VØRTEX</small></div>`;
+const banHTML=u=>{const b=u.bn||{};return lkP(ico('ban',34),'Conta banida',`<b>@${E(u.name)}</b> não tem mais acesso ao VØRTEX.`,[['Motivo',E(b.r||'Não informado pela administração.')],['Banido em',b.at?fd(b.at):'']],`<p class="m">Acha que foi um engano? Fale com a administração do clã.</p><button class="btn o" onclick="out()">Sair da conta</button>`)};
+const mtHTML=()=>{const m=DB.mt;return lkP(ico('wrench',34),'Em manutenção','Estamos melhorando o VØRTEX. Voltamos já.',[['Motivo',E(m.r||'Manutenção programada.')],['Previsão',m.eta?E(m.eta):'']],`<button class="btn o" onclick="LK.pass=1;location.hash='#login';go()">Acesso da administração</button>`)};
 // ===== CHAT (efêmero: só é salvo quando denunciado) =====
 const CTTL=18e5,CMAX=80,CHR=r=>FBU+'/chat/'+r;let CH={room:null},COFF=0;const CRAS={};
 const cnow=()=>Date.now()+COFF;
@@ -1604,7 +1606,7 @@ P.badge=function(id){const back=`<button class="btn s o" onclick="history.length
 <h3 class="sec">Quem tem (${H.length})</h3><div class="c">${H.map(x=>`<a href="#prof/${x.id}" class="fchip">${av(x,26)}${E(x.nick||x.name)}</a>`).join('')||'<p class="m">Ninguém tem este emblema ainda.</p>'}</div>`};
 </script>
 <!-- PWA: registro do service worker + bloqueio SOMENTE ONLINE -->
-<div id="vx-off" role="status" style="position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#b00020;color:#fff;display:none;justify-content:center;align-items:center;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));font:600 13px system-ui,Segoe UI,Roboto,sans-serif">⚠️ Sem conexão ou internet lenta. Reconectando…</div>
+<div id="vx-off" role="alertdialog" aria-label="Sem conexão" style="position:fixed;inset:0;z-index:2147483647;background:#000;display:none;align-items:center;justify-content:center;padding:20px"><div class="vxp"><div class="vxi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l20 20M5 12.5a10 10 0 0 1 5-2.7M2 8.8a15 15 0 0 1 4-2.5M19 12.5a10 10 0 0 0-2-1.5M22 8.8A15 15 0 0 0 11 5M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg></div><h1>Sem internet</h1><p class="m">Sua conexão caiu ou está muito lenta. Estamos tentando reconectar.</p><button class="btn" onclick="dispatchEvent(new Event('online'))">Tentar de novo</button><small>VØRTEX</small></div></div>
 <script>
 (function(){
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
@@ -1780,4 +1782,205 @@ setInterval(mgQ,9e4);setTimeout(mgQ,4000);
 setInterval(()=>{if(AU&&cur()&&!document.hidden&&(mgAd()||/^#games/.test(location.hash))&&Date.now()-MG.t>12e4)mgLoad(1)},15000);
 try{if(/^#games/.test(location.hash))go()}catch(e){}
 </script>
+<style id="vx-ui">
+.vxp{width:min(400px,100%);margin:auto;text-align:center;background:#111;color:#fff;border:1px solid #2a2a2a;border-radius:20px;padding:28px 22px;letter-spacing:normal;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.vxp h1{font-size:28px}.vxp .vxi{width:68px;height:68px;border-radius:50%;background:#1a1a1a;border:1px solid #2a2a2a;display:grid;place-items:center;font-size:32px}
+.vxp dl{width:100%;margin:0;text-align:left}.vxp dl>div{background:#000;border:1px solid #2a2a2a;border-radius:12px;padding:10px 14px;margin-top:8px}.vxp dt{font-size:12px;color:#8c8c8c}.vxp dd{margin:0;overflow-wrap:anywhere}
+.vxp .btn{width:100%;min-height:46px;justify-content:center}.vxp small{color:#8c8c8c}
+#ld .vxp{background:none;border:0}.vxslow{opacity:0;animation:vxin .4s 8s forwards}@keyframes vxin{to{opacity:1}}
+.vxm,.vxab{display:none}
+@media(max-width:760px){
+html,body{overflow-x:hidden}main{padding:14px 12px 40px}
+h1{font-size:clamp(24px,7.5vw,34px)}h2{font-size:21px}.c{padding:13px;border-radius:14px}.g{gap:8px}.sec{margin:18px 0 8px}
+header{flex-wrap:wrap;padding:8px 12px}.snd{order:1}.snd input{display:none}
+.vxm{display:block;order:2;min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #2a2a2a;background:#111;color:#fff;font:700 14px system-ui}
+.vxm.n::after{content:" •"}
+header nav{display:none;order:3;flex:0 0 100%;margin:0;padding:8px 0 2px;max-height:70vh;overflow-y:auto}
+header.vxo nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+header nav a{background:#111;border:1px solid #2a2a2a;text-align:center;white-space:normal;padding:11px 8px}header nav a.on{background:#fff;color:#000;font-weight:700}
+.vxab{display:flex;width:100%;justify-content:space-between;min-height:44px;align-items:center;padding:0 14px;border-radius:12px;border:1px solid #2a2a2a;background:#111;color:#fff;font:700 15px system-ui}
+.ad:not(.bd){gap:12px;grid-template-columns:minmax(0,1fr)}
+.ad:not(.bd) .sb{position:static;display:block;overflow:visible;padding:0;border:0;background:none}
+.ad:not(.bd) .sb>a,.ad:not(.bd) .sb>h4{display:none}
+.ad:not(.bd) .sb.vxo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sb.vxo>.vxab,.sb.vxo>h4{grid-column:1/-1}.ad:not(.bd) .sb.vxo>h4{display:block;margin:6px 4px 0}
+.ad:not(.bd) .sb.vxo>a{display:flex;white-space:normal;border:1px solid #2a2a2a;padding:10px;font-size:13px}
+.ad section{min-width:0}.ad .g.gm{grid-template-columns:1fr}
+.ad section .g:has(.big){grid-template-columns:1fr 1fr}.ad section .g .c .big{font-size:26px}
+.vxt,.vxt tbody,.vxt tr,.vxt td{display:block;width:100%;min-width:0}.vxt tr:first-child{display:none}
+.vxt tr{padding:8px 0;border-bottom:1px solid #2a2a2a}
+.vxt td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border:0;padding:4px 0;overflow-wrap:anywhere}
+.vxt td[data-l]:not([data-l=""])::before{content:attr(data-l);color:#8c8c8c;font-size:12px}
+.c.w{overflow:visible}
+.chips{flex-wrap:wrap;overflow:visible}
+.chat:not(.su-chat) .cl{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:108px;gap:6px}
+input,select,textarea{font-size:16px;max-width:100%}
+}
+
+header nav a,.ad:not(.bd) .sb>a,.vxm,.vxab{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#2a2a2a,#111);border:1px solid #2a2a2a;border-top-color:#8c8c8c;border-radius:12px;box-shadow:0 4px 0 #000,0 4px 0 1px #2a2a2a,0 10px 18px #000;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s,box-shadow .12s}
+header nav a.on,.ad:not(.bd) .sb>a.on{background:linear-gradient(180deg,#fff,#c4c4c4);color:#000;border-color:#fff;box-shadow:0 4px 0 #8c8c8c,0 0 22px #fff6}
+header nav a:active,.ad:not(.bd) .sb>a:active,.vxm:active,.vxab:active{transform:translateY(4px) scale(.97);box-shadow:0 0 0 #000}
+header nav a{display:flex;align-items:center;gap:7px}header nav{gap:8px;padding-bottom:6px}
+.ad:not(.bd) .sb{gap:8px}
+header nav a::after,.ad .sb>a.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff5 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+header nav a:hover::after,header nav a.on::after,.ad .sb>a.on::after{animation:vxsh 2.6s ease-in-out infinite}@keyframes vxsh{40%,100%{transform:translateX(120%)}}
+.vxr{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#8c8c8c;pointer-events:none;animation:vxrp .5s ease-out forwards}@keyframes vxrp{to{transform:scale(18);opacity:0}}
+.vxc{display:flex;transition:transform .2s}.vxc.up{transform:rotate(180deg)}
+@media(max-width:760px){
+.vxm{display:flex;align-items:center;gap:8px;min-height:42px}.vxab{display:flex}
+header.vxo nav{grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 2px 10px}
+header nav a{flex-direction:column;justify-content:center;gap:5px;min-height:70px;padding:8px 4px;font-size:12px;line-height:1.2}
+header nav a svg{width:24px;height:24px}
+.ad:not(.bd) .sb.vxo{gap:10px;padding:2px 2px 8px}.ad:not(.bd) .sb.vxo>a{min-height:50px}
+.ad .sb>.vxab .sbl{display:flex;align-items:center;gap:8px}
+header.vxo nav a,.sb.vxo>a{animation:vxpop .35s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*30ms)}
+}
+@keyframes vxpop{from{opacity:0;transform:perspective(500px) rotateX(-70deg) translateY(10px)}}
+@media(prefers-reduced-motion:reduce){header nav a,.sb>a,.vxr{animation:none!important;transition:none!important}.vxr{display:none}}
+
+header nav h6{display:none}
+.vxg{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#000;color:#fff;border:1px solid #2a2a2a;flex:none}
+.vxb{min-width:20px;padding:0 6px;border-radius:10px;background:#fff;color:#000;font:800 11px/20px system-ui;text-align:center}header nav a.on .vxb{background:#000;color:#fff}
+header nav a{padding:6px 12px 6px 7px}
+@media(min-width:761px){header nav{order:5;flex:0 0 100%;justify-content:center;padding-top:4px}}
+#ept{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;padding:6px;background:#000;border:1px solid #2a2a2a;border-radius:14px}
+#ept .btn{width:100%;margin:0;min-height:40px;justify-content:center;text-align:center;border-radius:10px}
+@media(max-width:760px){
+header.vxo nav{grid-template-columns:1fr 1fr;gap:8px;max-height:75vh;padding:6px 2px 10px}
+header.vxo nav h6{display:flex;grid-column:1/-1;align-items:center;gap:10px;margin:6px 2px 0;font-size:12px;color:#8c8c8c}
+header nav h6::after{content:"";flex:1;height:1px;background:#2a2a2a}
+header nav a{flex-direction:row;justify-content:flex-start;gap:8px;min-height:48px;padding:7px;font-size:13px;text-align:left}
+header nav a>span{flex:1;min-width:0;overflow-wrap:anywhere}header nav a svg{width:18px;height:18px}
+.ad:not(.bd) .sb.vxo>h4{color:#8c8c8c;border-bottom:1px solid #2a2a2a;padding-bottom:4px}
+.ad:not(.bd) .sb.vxo>a{justify-content:space-between;min-height:48px;text-align:left}
+.sb>a .sbl{display:flex;align-items:center;gap:8px;min-width:0}
+}
+</style>
+<script>
+(function(){
+var h=document.querySelector('header'),n=document.getElementById('nav'),app=document.getElementById('app');
+var P=function(d){return'<path d="'+d+'"/>'};
+Object.assign(IC,{home:P('M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6'),game:P('M6 7h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.5 2H7.5A3 3 0 0 1 2 14v-3a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h.01M18 13h.01'),exit:P('M9 21H4V3h5M16 17l5-5-5-5M21 12H9'),login:P('M15 3h5v18h-5M10 17l5-5-5-5M15 12H3')});
+var K={home:'home',rank:'trophy',hier:'crown',miss:'mis',games:'game',rules:'log',sup:'sup',app:'phoneapp',chat:'msg',friends:'mem',prof:'user',admin:'shield',login:'login',reg:'edit','':'exit'};
+function deco(){if(!n.querySelector('a:not(.vxn)'))return;
+var L=Array.from(n.querySelectorAll('a'));n.textContent='';var c=0;
+[['Clã',['home','rank','hier','miss','games','rules']],['Social',['chat','friends']],['Conta e ajuda',['prof','admin','sup','app','login','reg','']]].forEach(function(g){
+ var l=[];g[1].forEach(function(k){L.forEach(function(a){if(a.getAttribute('href').slice(1)==k)l.push(a)})});if(!l.length)return;
+ var h6=document.createElement('h6');h6.textContent=g[0];n.appendChild(h6);
+ l.forEach(function(a){var k=a.getAttribute('href').slice(1),t=window.nz?nz(a.textContent):a.textContent,b=t.match(/\s*\((\d+\+?)\)$/);if(b)t=t.slice(0,b.index);
+  a.classList.add('vxn');a.style.setProperty('--i',c++);a.innerHTML='<i class="vxg">'+ico(K[k]||'star',18)+'</i><span></span>';a.children[1].textContent=t;
+  if(b){var e=document.createElement('b');e.className='vxb';e.textContent=b[1];a.appendChild(e)}n.appendChild(a)})})}
+function snd(up){if(typeof tn=='function'){tn(up?260:800,.22,'sine',.12,up?900:240);tn(up?900:500,.08,'triangle',.06,0,.08)}}
+var m=document.createElement('button');m.type='button';m.className='vxm';h.appendChild(m);
+function lab(){deco();var a=n.querySelector('a.on'),o=h.classList.contains('vxo'),k=o?'x':a?a.getAttribute('href'):'',t=o?'Fechar':a?a.textContent:'Menu';
+if(m.dataset.k!=k+t){m.dataset.k=k+t;m.innerHTML=(o?ico('x',18):a?a.querySelector('svg').outerHTML:ico('layers',18))+'<span></span>';m.lastChild.textContent=t}
+m.setAttribute('aria-expanded',o);m.classList.toggle('n',!!n.querySelector('.vxb'))}
+m.onclick=function(){snd(h.classList.toggle('vxo'));lab()};
+addEventListener('hashchange',function(){h.classList.remove('vxo');lab()});
+n.addEventListener('click',function(e){if(e.target.closest('a')){h.classList.remove('vxo');lab()}});
+var open=false,last='';
+function fix(){
+ if(location.hash!=last){last=location.hash;open=false}
+ app.querySelectorAll('.ad:not(.bd) .sb').forEach(function(s){
+  if(s.querySelector('.vxab'))return;
+  var b=document.createElement('button'),a=s.querySelector('a.on');b.type='button';b.className='vxab';
+  function t(){var o=s.classList.contains('vxo'),l=a&&a.querySelector('.sbl');b.innerHTML='<span class="sbl">'+(l?l.innerHTML:'Painel')+'</span><span class="vxc'+(o?' up':'')+'">'+ico('chev',18)+'</span>';b.setAttribute('aria-expanded',o)}
+  s.classList.toggle('vxo',open);t();b.onclick=function(){open=s.classList.toggle('vxo');snd(open);t()};s.querySelectorAll('a').forEach(function(x,i){x.style.setProperty('--i',i)});s.prepend(b)});
+ app.querySelectorAll('table').forEach(function(tb){
+  var th=tb.rows[0]?tb.rows[0].querySelectorAll('th'):[];if(!th.length)return;tb.classList.add('vxt');
+  Array.from(tb.rows).slice(1).forEach(function(r){Array.from(r.cells).forEach(function(c,i){c.dataset.l=th[i]?th[i].textContent.trim():''})})});
+ lab()}
+new MutationObserver(fix).observe(app,{childList:true,subtree:true});
+new MutationObserver(lab).observe(n,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+fix();
+var T='header nav a,.sb>a,.vxm,.vxab';
+addEventListener('click',function(e){var x=e.target.closest(T);if(!x)return;
+ var r=x.getBoundingClientRect(),w=document.createElement('i');w.className='vxr';w.style.left=e.clientX-r.left+'px';w.style.top=e.clientY-r.top+'px';x.appendChild(w);setTimeout(function(){w.remove()},500);
+ if(x.matches('.sb>a')&&typeof S!='undefined'){S.click();typeof burst=='function'&&burst(e.clientX,e.clientY,14,1)}},true);
+addEventListener('pointermove',function(e){if(e.pointerType!='mouse')return;var x=e.target.closest(T);if(!x)return;var r=x.getBoundingClientRect();x.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');x.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*16+'deg')});
+addEventListener('pointerover',function(e){var x=e.target.closest(T);if(x&&e.pointerType=='mouse'&&!x.contains(e.relatedTarget)&&typeof S!='undefined')S.tick()});
+addEventListener('pointerout',function(e){var x=e.target.closest(T);if(x&&!x.contains(e.relatedTarget)){x.style.removeProperty('--rx');x.style.removeProperty('--ry')}});
+})();
+</script>
 </body></html>
+<style id="vx-3d">
+main .c,main .hero{background:linear-gradient(160deg,#1a1a1a,#111 55%,#000);border:1px solid #2a2a2a;border-top-color:#8c8c8c;box-shadow:0 5px 0 #000,0 5px 0 1px #2a2a2a,0 16px 28px #000;transition:transform .15s,box-shadow .15s}
+main .g,main .pod{row-gap:18px}
+main .vx3{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important}
+main .hero{position:relative;overflow:hidden;text-align:center;border-radius:24px}
+main .hero .row{justify-content:center}main .hero p{margin-inline:auto}
+main .hero h1{text-shadow:0 1px 0 #c4c4c4,0 2px 0 #8c8c8c,0 3px 0 #8c8c8c,0 4px 0 #2a2a2a,0 5px 0 #2a2a2a,0 16px 24px #000;animation:vxfl 4s ease-in-out infinite}
+@keyframes vxfl{50%{translate:0 -5px}}
+main .btn{box-shadow:0 4px 0 #8c8c8c,0 10px 18px #000}main .btn.o{box-shadow:0 4px 0 #2a2a2a,0 10px 18px #000}main .btn:active{translate:0 4px;box-shadow:none}
+main .how .st{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#fff,#c4c4c4);color:#000;font-weight:900;box-shadow:0 4px 0 #8c8c8c;margin-bottom:10px}
+@media(max-width:760px){main .hero{padding:28px 16px}main .hero h1{font-size:44px}main .hero p{font-size:14px;line-height:1.5}main .hero .row{flex-direction:column;align-items:stretch;gap:12px}main .hero .btn{text-align:center;min-height:46px}
+main .how{grid-template-columns:1fr}main .how .c{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}main .how .st{grid-row:span 2;margin:0}}
+@media(prefers-reduced-motion:reduce){main .hero h1{animation:none}main .vx3{transform:none!important}}
+</style>
+<script>
+(function(){var cur3;function off(){if(cur3){cur3.classList.remove('vx3');cur3=null}}
+function mv(e){var x=e.target.closest&&e.target.closest('main .c,main .hero');if(x&&x.querySelector('input,select,textarea,table'))x=null;if(x!=cur3)off();if(!x)return;cur3=x;var r=x.getBoundingClientRect();x.classList.add('vx3');x.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');x.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')}
+addEventListener('pointermove',mv);addEventListener('pointerdown',mv);['pointerup','pointercancel'].forEach(function(t){addEventListener(t,function(e){e.pointerType!='mouse'&&off()})})})();
+</script>
+<style id="vx-v5">
+.vxrl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;margin-left:5px;vertical-align:middle;background:#111;color:#fff;border:1px solid #8c8c8c;box-shadow:0 2px 0 #000}.vxrl.o{background:#fff;color:#000;box-shadow:0 0 10px #fff8}.vxrl.a{background:#c4c4c4;color:#000}.vxrl.s{border-style:dashed}
+#sv{display:none!important}header .snd{order:9;margin:0}#sb{width:30px;height:30px;min-height:0;padding:0;border-radius:8px;display:grid;place-items:center;font-size:14px}
+.au{border-radius:24px;overflow:hidden;box-shadow:0 8px 0 #000,0 8px 0 1px #2a2a2a,0 30px 60px #000}
+.auf{background:linear-gradient(170deg,#1a1a1a,#000)}.auf input:not([type=checkbox]){min-height:50px;border-radius:12px;background:#000;border:1px solid #2a2a2a}.auf input:focus{border-color:#fff;box-shadow:0 0 0 3px #fff3}.auf .btn{width:100%;min-height:50px;font-weight:800}
+.vxh{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#c4c4c4);color:#000;box-shadow:0 5px 0 #8c8c8c,0 0 30px #fff4}.vxc1{text-align:center}
+.vxpw{position:relative}.vxpw button{position:absolute;right:6px;top:50%;translate:0 -50%;background:none;border:0;color:#8c8c8c;padding:8px}
+.vxck{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px;text-align:left}.vxck input{width:20px;height:20px;flex:none;margin:0}
+#vxtc{position:fixed;inset:0;z-index:50;background:#000e;display:grid;place-items:center;padding:16px}#vxtc .vxp{max-height:92vh;overflow:auto}
+.vxtx{text-align:left;font-size:13px;max-height:34vh;overflow:auto;background:#000;border:1px solid #2a2a2a;border-radius:12px;padding:12px}
+.vxrs{display:grid;gap:14px;margin-top:16px}.vxrs details{background:#111;border:1px solid #2a2a2a;border-top-color:#8c8c8c;border-radius:16px;box-shadow:0 4px 0 #000}.vxrs summary{display:flex;gap:12px;align-items:center;padding:14px;font-weight:800;cursor:pointer;list-style:none}.vxrs summary i{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#fff;color:#000;font-style:normal}.vxrs details>div{padding:0 16px 16px}.vxrs ul{padding-left:18px}.vxrs p{margin-top:10px;padding:10px 12px;background:#000;border-radius:10px;color:#8c8c8c;font-size:14px}
+#vxbar{display:none}
+@media(max-width:760px){
+header{backdrop-filter:none;background:#000;flex-wrap:nowrap}header .snd{margin-left:auto}.vxm{display:none!important}
+header.vxo nav{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:70vh;margin:0;padding:14px;background:#000;border:1px solid #8c8c8c;border-radius:20px;box-shadow:0 0 0 100vmax #000a}
+#vxbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#111;border-top:1px solid #2a2a2a;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#vxbar>*{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:0;border-radius:14px;background:none;color:#8c8c8c;font:600 11px system-ui}
+#vxbar>.on{background:linear-gradient(180deg,#fff,#c4c4c4);color:#000;box-shadow:0 3px 0 #8c8c8c}
+body{padding-bottom:74px}}
+</style>
+<script>
+(function(){
+function q(x){return document.querySelector(x)}
+var mob=matchMedia('(max-width:760px)');
+var cf0=window.chatFit;window.chatFit=function(){cf0();var c=q('.chat:not(.su-chat)');if(c&&mob.matches){c.style.minHeight='300px';c.style.height=Math.max(300,parseFloat(c.style.height)-74)+'px'}};
+/* barra inferior */
+var bar=document.createElement('div');bar.id='vxbar';document.body.appendChild(bar);
+function draw(){var u=cur(),h=(location.hash.slice(1)||'home').split('/')[0],L=[['home','Início','home'],['rank','Ranking','trophy'],['miss','Missões','mis'],u?['chat','Chat','msg']:['login','Entrar','login']];
+ var html=L.map(function(l){return'<a href="#'+l[0]+'" class="'+(h==l[0]?'on':'')+'">'+ico(l[2],22)+'<span>'+l[1]+'</span></a>'}).join('')+'<button type="button">'+ico('layers',22)+'<span>Mais</span></button>';
+ if(bar.dataset.h!=html){bar.dataset.h=html;bar.innerHTML=html}}
+bar.addEventListener('click',function(e){if(e.target.closest('button')){e.stopPropagation();q('.vxm').click();typeof S!='undefined'&&S.click()}else q('header').classList.remove('vxo')});
+addEventListener('click',function(e){var h=q('header');if(h.classList.contains('vxo')&&!e.target.closest('header,#vxbar'))h.classList.remove('vxo')});
+/* termos */
+var TERMS='<p><b>1. Dados guardados:</b> nome de usuário, email, foto, bio, pontos, missões, amizades e registros de atividade.</p><p><b>2. Para quê:</b> fazer o site do clã funcionar (login, ranking, missões, chat e suporte).</p><p><b>3. Quem vê:</b> seu perfil e pontuação ficam visíveis aos membros. Mensagens e provas enviadas em denúncias podem ser vistas pela administração.</p><p><b>4. Conduta:</b> siga o regulamento. Ofensas, golpes e conteúdo impróprio podem causar banimento.</p><p><b>5. Seus direitos:</b> você pode pedir a correção ou a exclusão dos seus dados pelo Suporte.</p><p><b>6. Menores de idade:</b> precisam da autorização de um responsável.</p>';
+function ok(id){try{return localStorage['vxtc:'+id]=='1'}catch(e){return false}}
+function accept(u){try{localStorage['vxtc:'+u.id]='1'}catch(e){}u.tc=new Date().toISOString();sv()}
+function terms(){var u=cur(),el=q('#vxtc');if(!u||u.tc||ok(u.id)){if(u&&!u.tc&&ok(u.id))accept(u);el&&el.remove();return}if(el)return;
+ el=document.createElement('div');el.id='vxtc';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+ el.innerHTML='<div class="vxp"><div class="vxi">'+ico('shield',34)+'</div><h1>Termos de uso</h1><p class="m">Para continuar, leia e aceite.</p><div class="vxtx">'+TERMS+'</div><label class="vxck"><input type="checkbox"><span>Li e aceito os termos e o regulamento.</span></label><button class="btn" disabled>Aceitar e continuar</button><button class="btn o">Recusar e sair</button></div>';
+ document.body.appendChild(el);var c=el.querySelector('input'),b=el.querySelectorAll('.btn');c.onchange=function(){b[0].disabled=!c.checked};b[0].onclick=function(){accept(cur());el.remove()};b[1].onclick=function(){el.remove();outNow()}}
+/* login, cadastro, senha, regras */
+function head(i,t,p){return'<div class="vxc1"><div class="vxh">'+ico(i,30)+'</div><h2>'+t+'</h2><p class="m">'+p+'</p></div>'}
+P.login=function(){return'<div class="au" style="grid-template-columns:1fr;max-width:420px;margin-inline:auto"><div class="auf">'+head('user','Bem-vindo de volta','Entre na sua conta VØRTEX.')+'<label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="voce@email.com"><label for="pw">Senha</label><div class="vxpw"><input id="pw" type="password" autocomplete="current-password" placeholder="Sua senha" onkeydown="event.key==\'Enter\'&&doLogin()"><button type="button" aria-label="Mostrar senha" onclick="var p=this.previousElementSibling;p.type=p.type==\'password\'?\'text\':\'password\'">'+ico('eye',20)+'</button></div><button class="btn" onclick="doLogin()">Entrar</button><div class="aul2"><a href="#rec">Esqueci a senha</a><a href="#reg">Criar conta</a></div></div></div>'};
+P.rec=function(){return'<div class="au" style="grid-template-columns:1fr;max-width:420px;margin-inline:auto"><div class="auf" id="vxrec">'+head('send','Esqueceu a senha?','Sem problema. Digite o email da conta e enviaremos um link para criar uma nova.')+'<label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="voce@email.com"><button class="btn" onclick="doRec()">Enviar link</button><div class="aul2"><a href="#login">Voltar ao login</a></div></div></div>'};
+var last=0;window.doRec=async function(){var i=q('#em'),em=i?i.value.trim().toLowerCase():'';if(!/^\S+@\S+\.\S+$/.test(em))return toast('Digite um email válido.');if(Date.now()-last<60000)return toast('Aguarde um minuto para reenviar.');
+ try{await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email:em});last=Date.now();q('#vxrec').innerHTML=head('check','Confira seu email','Se existir uma conta com esse email, o link chega em alguns minutos.')+'<div class="vxtx">1. Abra o email e toque no link.<br>2. Crie uma senha com 8 ou mais caracteres.<br>3. Volte aqui e entre.<br><br>Não achou? Olhe a caixa de spam.</div><a class="btn" href="#login">Voltar ao login</a>'}catch(e){toast(e.message)}};
+var reg0=window.doReg;window.doReg=async function(){var c=q('#vxac');if(c&&!c.checked)return toast('Aceite os termos para criar a conta.');await reg0();var u=cur();u&&c&&accept(u)};
+function regbox(){var p=q('#pw');if(location.hash!='#reg'||!p||q('#vxac'))return;var b=q('.auf .btn');if(!b)return;var d=document.createElement('div');d.innerHTML='<details class="vxtx"><summary>Ler os termos de uso</summary>'+TERMS+'</details><label class="vxck"><input type="checkbox" id="vxac"><span>Li e aceito os termos e o <a href="#rules"><u>regulamento</u></a>.</span></label>';b.before(d)}
+var EX=['Vale para qualquer partida do clã: cada Brawler aparece só uma vez. Quer usar o favorito de alguém? Pergunte antes.','Favorito é o Brawler reservado para você. A reserva só vale depois de autorizada.','É um duelo valendo pontos e favorito. Só conta com aprovação.','Você pode votar e opinar, mas a palavra final é do Dono.','Para subir de classe, jogue bem e peça avaliação. Guarde provas se for se autoavaliar.','Jogue pelo menos uma vez por semana. Se for ficar fora, avise a administração.','Cargo de ajuda ao Dono, renovado conforme o formulário do mês.','Na dúvida, pergunte à administração antes de agir.'];
+P.rules=function(){return'<div class="vxc1">'+head('log','Regulamento do VØRTEX','Toque em um tema para ver a regra e a explicação. O cumprimento é obrigatório para todos.')+'</div><div class="vxrs">'+RULES.map(function(r,i){return'<details'+(i?'':' open')+'><summary><i>'+(i+1)+'</i>'+r[0].replace(/^\d+\.\s*/,'')+'</summary><div><ul>'+r[1].map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><p><b>Na prática:</b> '+(EX[i]||'')+'</p></div></details>'}).join('')+'</div>'};
+ad.tag=A(async function(o,id){var u=DB.u.find(function(x){return x.id==id});if(!u)return;u.tg=u.tg=='mod'?'staff':u.tg=='staff'?'':'mod';log(o.name,'Cargo de '+u.name+': '+(u.tg||'nenhum'))});
+/* sessão: recupera o login se o celular perder os dados ou a rede falhar na volta */
+var busy=0;async function heal(){if(busy||document.hidden)return;busy=1;try{
+ if(!AU){var b=await LGB.load();if(b&&b.rt)AU={tk:'',rt:b.rt,ex:0,uid:b.uid||''}}
+ if(AU&&!cur()&&!(SS.vx&&DB.u.some(function(x){return x.id==SS.vx}))){saveAU();if(!SS.vx){var r=await fbf(FBU+'/vx/auth/'+AU.uid+'.json');if(r.ok){var id=await r.json();if(id)SS.vx=id}}if(SS.vx){await reload();cur()&&go(1)}}}catch(e){}busy=0}
+addEventListener('pageshow',heal);addEventListener('online',heal);document.addEventListener('visibilitychange',heal);setInterval(heal,8000);
+function tick(){draw();regbox();terms()}
+new MutationObserver(tick).observe(q('#app'),{childList:true});addEventListener('hashchange',tick);setInterval(tick,1500);
+if(['login','rec','rules'].indexOf(location.hash.slice(1))>=0&&q('#app').firstChild)go(1);tick();
+})();
+</script>
+<style>@media(max-width:760px){.ad section .g .c{padding:12px 10px}.ad section .g .c .m{font-size:12px;line-height:1.35}}</style>
