@@ -2002,7 +2002,7 @@ main .how{grid-template-columns:repeat(3,1fr);gap:18px}
 }
 </style>
 <style>@media(min-width:761px) and (max-height:820px){header{padding:12px 10px;gap:6px}header nav{gap:5px}header nav a{min-height:34px;padding-block:2px}header nav a .vxg{width:24px;height:24px}header nav h6{margin-top:4px}header .snd{position:absolute;top:10px;right:8px}}</style>
-<meta name="vx-versao" content="2026.12.25.2">
+<meta name="vx-versao" content="2026.12.25.3">
 <style>
 #vxup{position:fixed;inset:0;z-index:2147483646;background:#000e;display:grid;place-items:center;padding:20px;overflow:auto}
 #vxup .vxi svg{animation:vxgira 2.4s linear infinite}@keyframes vxgira{to{rotate:360deg}}
@@ -2021,7 +2021,6 @@ window.vxUpdBanner=function(){if(document.getElementById('vxup'))return;
 window.vxUpdateNow=async function(){var b=document.getElementById('vxup'),x=document.getElementById('vxupy');if(!navigator.onLine)return toast('Conecte-se à internet para atualizar.');
  if(x){x.disabled=true;x.textContent='Atualizando…';b.classList.add('indo')}
  try{var r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}
- try{var k=await caches.keys();await Promise.all(k.map(function(n){return caches.delete(n)}))}catch(e){}
  try{await Promise.all([location.href.split('#')[0],'sw.js','manifest.json'].map(function(u){return fetch(u,{cache:'reload'})}))}catch(e){}
  location.reload()};
 /* pega também quem abriu uma cópia antiga guardada no aparelho */
