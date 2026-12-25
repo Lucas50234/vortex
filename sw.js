@@ -1,6 +1,6 @@
 // VØRTEX - Service Worker (SOMENTE ONLINE + AVISOS)
 // Não guarda o app em cache: sem internet, mostra a tela "Sem conexão".
-const CACHE = 'vortex-offline-v4';
+const CACHE = 'vortex-offline-v5';
 const OFFLINE_FILES = ['offline.html', 'vx-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -18,7 +18,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('offline.html')));
+    // no-store: sempre busca a página no servidor, sem usar a cópia guardada pelo navegador
+    e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match('offline.html')));
   }
 });
 
