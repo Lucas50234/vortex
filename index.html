@@ -518,7 +518,10 @@ let DB={u:[],h:[],m:[],l:[],p:[],t:T0()};DB.bd=DB.bd||[{id:-1,n:'Veterano',i:'�
 let NI=0;const sv=()=>{FBU&&push()},nid=()=>Date.now()*1000+((NI=(NI+1)%100)*10+Math.floor(Math.random()*10)),now=()=>new Date().toISOString(),day=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fd=s=>new Date(s).toLocaleString('pt-BR');
 const log=(by,a)=>{DB.l.unshift({id:nid(),at:now(),by,a});DB.l=DB.l.slice(0,500)};
 // Sessão persistente: guarda o login no localStorage (sobrevive a fechar o site/app)
-const SS=(()=>{try{localStorage.setItem('_vt','1');localStorage.removeItem('_vt');return localStorage}catch(e){return sessionStorage}})();
+// Armazenamento cheio não troca mais para sessionStorage (isso apagava o login ao fechar o app)
+const SS=(()=>{let L;try{L=localStorage;L.getItem('_vt')}catch(e){L=sessionStorage}
+const mem={},get=k=>{if(k in mem)return mem[k];const v=L.getItem(k);return v==null?undefined:v},set=(k,v)=>{v=String(v);try{L.setItem(k,v);delete mem[k]}catch(e){mem[k]=v}},del=k=>{delete mem[k];try{L.removeItem(k)}catch(e){}};
+return{get vx(){return get('vx')},set vx(v){set('vx',v)},get vxa(){return get('vxa')},setItem:set,removeItem:del}})();
 const cur=()=>{const u=AU&&DB.u.find(x=>x.id==SS.vx);return u&&u.st=='ok'?u:null};
 const own=()=>{const u=cur();if(!u||u.role!='OWNER')throw new Error('Acesso negado: apenas o OWNER.');return u};
 const toast=m=>{S.note();const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',3200)};
@@ -531,7 +534,7 @@ const clearAU=()=>{AU=null;try{SS.removeItem('vxa')}catch(e){}LGB.clear()};
 const saveAU=()=>{try{SS.setItem('vxa',JSON.stringify(AU))}catch(e){}LGB.save(AU)};
 const TKV=()=>AU&&AU.ex-Date.now()>6e4?AU.tk:null;
 const fbf=(u,i)=>{const w=t=>fetch(t?u+(u.includes('?')?'&':'?')+'auth='+encodeURIComponent(t):u,i);if(!AU)return w();const t=TKV();return t?w(t):tokp().then(w)};
-const tokp=()=>RFP||(RFP=(async()=>{try{const x=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}),j=await x.json().catch(()=>({}));if(!x.ok){const em=String(j&&j.error&&j.error.message||'');if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|MISSING_REFRESH_TOKEN/.test(em))throw new Error('refresh');throw new Error('Falha temporária ao renovar o login ('+x.status+').')}AU={tk:j.id_token,rt:j.refresh_token,ex:Date.now()+(+j.expires_in)*1000,uid:j.user_id};saveAU();return AU.tk}catch(e){if(e&&e.message=='refresh'){clearAU();delete SS.vx;setTimeout(()=>{toast('Sessão expirada. Entre de novo.');location.hash='#login';go()},0)}throw e}finally{RFP=0}})());
+const tokp=()=>RFP||(RFP=(async()=>{try{const x=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}),j=await x.json().catch(()=>({}));if(!x.ok){const em=String(j&&j.error&&j.error.message||'');if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|MISSING_REFRESH_TOKEN/.test(em))throw new Error('refresh');throw new Error('Falha temporária ao renovar o login ('+x.status+').')}AU={tk:j.id_token,rt:j.refresh_token,ex:Date.now()+(+j.expires_in)*1000,uid:j.user_id};saveAU();return AU.tk}catch(e){if(e&&e.message=='refresh'){let n=null;try{n=JSON.parse(SS.vxa||'null')}catch(x){}if(n&&n.rt&&AU&&n.rt!=AU.rt){AU=n;throw new Error('Login atualizado em outra aba.')}clearAU();SS.removeItem('vx');setTimeout(()=>{toast('Sessão expirada. Entre de novo.');location.hash='#login';go()},0)}throw e}finally{RFP=0}})());
 const AUE={EMAIL_EXISTS:'Esse email já está cadastrado.',INVALID_LOGIN_CREDENTIALS:'Email ou senha incorretos.',INVALID_PASSWORD:'Email ou senha incorretos.',EMAIL_NOT_FOUND:'Email ou senha incorretos.',WEAK_PASSWORD:'A senha precisa de 8+ caracteres.',INVALID_EMAIL:'Email inválido.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muitas tentativas. Aguarde um pouco.',USER_DISABLED:'Conta desativada.',OPERATION_NOT_ALLOWED:'Ative Email/Senha no Firebase Authentication.'};
 async function authCall(m,b){if(!FBKEY||FBKEY.startsWith('COLE'))throw new Error('Falta colocar a API key do Firebase no site (FBKEY).');let x;try{x=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+encodeURIComponent(FBKEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){throw new Error('Sem conexão com o servidor.')}const j=await x.json().catch(()=>({}));if(!x.ok){const c=((j.error&&j.error.message)||'').split(' ')[0];throw new Error(AUE[c]||'Erro de autenticação ('+(c||x.status)+').')}return j}
 function setAU(a){AU={tk:a.idToken,rt:a.refreshToken,ex:Date.now()+(+a.expiresIn)*1000,uid:a.localId};saveAU()}
@@ -673,7 +676,7 @@ async function doReg(){try{const name=V('nm'),email=V('em').toLowerCase(),pw=$('
  await reload();SS.vx=id;log(name,'Novo membro cadastrado');sv();location.hash='#prof';go()}catch(e){toast(e.message)}}
 async function doRec(){try{const email=V('em').toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Email inválido.');await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email});toast('Se esse email tem conta, enviamos o link para redefinir a senha.');location.hash='#login'}catch(e){toast(e.message)}}
 function out(){if($('#outc'))return;const d=document.createElement('div');d.id='outc';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.style.cssText='position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:60;padding:20px';d.innerHTML='<div class="c" style="max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">Sair da conta?</h3><p class="m" style="margin:0 0 18px">Você vai precisar entrar de novo com email e senha para voltar.</p><div class="row" style="justify-content:center"><button type="button" class="btn o" id="outn">Cancelar</button><button type="button" class="btn" id="outy">Sim, sair</button></div></div>';document.body.appendChild(d);const cl=()=>{d.remove();document.removeEventListener('keydown',kd)},kd=e=>{if(e.key=='Escape')cl()};document.addEventListener('keydown',kd);$('#outn').onclick=cl;$('#outy').onclick=()=>{cl();outNow()};d.onclick=e=>{if(e.target==d)cl()};$('#outn').focus()}
-function outNow(){clearAU();delete SS.vx;['h','p','fr','l','r','cr'].forEach(k=>DB[k]=[]);SNAP=mksnap();location.hash='#home';go()}
+function outNow(){clearAU();SS.removeItem('vx');['h','p','fr','l','r','cr'].forEach(k=>DB[k]=[]);SNAP=mksnap();location.hash='#home';go()}
 // páginas
 const stat=()=>{const m=DB.u.filter(u=>u.role=='MEMBER');return[m.length,m.reduce((s,u)=>s+u.pts,0),DB.m.filter(x=>x.s=='CONCLUÍDA').length]};
 const PH=(e,t,d)=>`<div class="ph"><span class="eb">${e}</span><h2>${t}</h2>${d?`<p class="m">${d}</p>`:''}</div>`;
@@ -1028,7 +1031,7 @@ const vxCount=()=>Object.values(VXQ).reduce((a,b)=>a+b,0),vxN=n=>n>99?'99+':n;
 const vxNb=()=>{const n=vxCount();return n?`<span class="nb nbn">${vxN(n)}</span>`:''};
 // contador "1" no app: menu Chat, lista de conversas, título da aba e ícone do app instalado
 function vxBadge(){const n=vxCount(),t=(n?'('+vxN(n)+') ':'')+'VØRTEX';if(document.title!=t){document.title=t;try{n?navigator.setAppBadge&&navigator.setAppBadge(n):navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}}
- const a=document.querySelector('#nav a[href="#chat"]');if(a){const h='Chat'+vxNb();if(a.innerHTML!=h)a.innerHTML=h}
+ const a=document.querySelector('#nav a[href="#chat"]');if(a){let e=a.querySelector('.vxb');if(!n){e&&e.remove()}else{if(!e){e=document.createElement('b');e.className='vxb';a.appendChild(e)}const v=String(vxN(n));if(e.textContent!=v)e.textContent=v}}
  document.querySelectorAll('.cl a[data-r]').forEach(el=>{const c=VXQ[el.dataset.r]||0;let x=el.querySelector('.nb');if(!c){x&&x.remove();return}if(!x){x=document.createElement('span');x.className='nb';el.appendChild(x)}const v=String(vxN(c));if(x.textContent!=v)x.textContent=v})}
 function vxClear(){const r=CH.room;if(!r||!VXQ[r]||!vxFocus())return;delete VXQ[r];const u=cur();u&&vxLS('vxu'+u.id,VXQ);vxCloseN('msg-'+r);vxBadge()}
 setInterval(()=>{vxClear();vxBadge()},1000);addEventListener('focus',vxClear);document.addEventListener('visibilitychange',vxClear);
@@ -1304,6 +1307,7 @@ Object.assign(SUP,{
 });
 
 function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=cur();if(!P[p])p='home';
+ if(AU&&!SYNCED&&p!='rules'){$('#app').innerHTML='<div class="c" style="text-align:center"><h3>Reconectando à sua conta…</h3><p class="m">Você continua conectado. Aguarde a internet voltar.</p></div>';return}
  const me=AU&&DB.u.find(x=>x.id==SS.vx);let lk='';
  if(me&&me.st!='ok')lk=banHTML(me);
  else if(DB.mt&&DB.mt.on&&!(u&&(u.role=='OWNER'||u.adm))&&!(LK.pass&&p=='login'))lk=mtHTML();
@@ -1315,8 +1319,8 @@ function go(keep){let[p,a]=(location.hash.slice(1)||'home').split('/');const u=c
  ensureM();seedT();ensureAll();const f=document.activeElement.id=='sq'?[document.activeElement.selectionStart]:0;
  $('#app').innerHTML=P[p](a);S3h=p=='home';keep||pgfx();p=='chat'&&chatMount(a);if(supChatOn(p,a,u)){chatMount('sup'+(p=='sup'?SUS.ct:SUS.ac));!keep&&document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}if(keep&&f){const s=$('#sq');s.focus();s.setSelectionRange(f[0],f[0])}
  const L=[['home','Início'],['rank','Ranking'],['hier','Hierarquia'],['miss','Missões'],['games','Minigames'+(typeof mgNb=='function'?mgNb():'')],['rules','Regulamento'],['sup','Suporte'+suNb()]];vxStd()||L.push(['app','📲 Baixar app']);
- if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(window.vxNb?vxNb():'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
- const nsl=$('#nav').scrollLeft;$('#nav').innerHTML=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');{const nv=$('#nav'),on=nv.querySelector('a.on');nv.scrollLeft=keep?nsl:on?Math.max(0,on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2):0}u&&(fxm(u),fnt(u))}
+ if(u){const n=DB.fr.filter(f=>f.b==u.id&&f.s=='pend').length;L.push(['chat','Chat'+(vxCount()?' ('+vxN(vxCount())+')':'')],['friends','Amigos'+(n?' ('+n+')':'')],['prof','Perfil']);(u.role=='OWNER'||u.adm)&&L.push(['admin','Administração'+suAn()])}else L.push(['login','Login'],['reg','Cadastro']);
+ const nsl=$('#nav').scrollLeft;const nh=L.map(([k,n])=>`<a href="#${k}" class="${k==p?'on':''}">${n}</a>`).join('')+(u?'<a href="#" onclick="out();return false">Sair</a>':'');if($('#nav').dataset.h!==nh){$('#nav').dataset.h=nh;$('#nav').innerHTML=nh}{const nv=$('#nav'),on=nv.querySelector('a.on');nv.scrollLeft=keep?nsl:on?Math.max(0,on.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-on.offsetWidth)/2):0}u&&(fxm(u),fnt(u))}
 addEventListener('hashchange',()=>go());
 let PB=0,PQ=0,SYNCED=0,LV=null,HT=false,SNAP={},PRT=0,LAI=Date.now();['pointerdown','keydown','touchstart','scroll'].forEach(e=>addEventListener(e,()=>{LAI=Date.now()},{passive:true,capture:true}));const idle=()=>Date.now()-LAI;
 const COLL=['u','h','m','l','p','fr','r','cr','bd','sp'],SING=['t','mt','cfg'];
@@ -1835,6 +1839,7 @@ header nav a svg{width:24px;height:24px}
 .ad .sb>.vxab .sbl{display:flex;align-items:center;gap:8px}
 header.vxo nav a,.sb.vxo>a{animation:vxpop .35s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*30ms)}
 }
+.ad:not(.bd) .sb.vxo.vxq>a{animation:none}
 @keyframes vxpop{from{opacity:0;transform:perspective(500px) rotateX(-70deg) translateY(10px)}}
 @media(prefers-reduced-motion:reduce){header nav a,.sb>a,.vxr{animation:none!important;transition:none!important}.vxr{display:none}}
 
@@ -1885,7 +1890,7 @@ function fix(){
   if(s.querySelector('.vxab'))return;
   var b=document.createElement('button'),a=s.querySelector('a.on');b.type='button';b.className='vxab';
   function t(){var o=s.classList.contains('vxo'),l=a&&a.querySelector('.sbl');b.innerHTML='<span class="sbl">'+(l?l.innerHTML:'Painel')+'</span><span class="vxc'+(o?' up':'')+'">'+ico('chev',18)+'</span>';b.setAttribute('aria-expanded',o)}
-  s.classList.toggle('vxo',open);t();b.onclick=function(){open=s.classList.toggle('vxo');snd(open);t()};s.querySelectorAll('a').forEach(function(x,i){x.style.setProperty('--i',i)});s.prepend(b)});
+  s.classList.toggle('vxo',open);s.classList.toggle('vxq',open);t();b.onclick=function(){s.classList.remove('vxq');open=s.classList.toggle('vxo');snd(open);t()};s.querySelectorAll('a').forEach(function(x,i){x.style.setProperty('--i',i)});s.prepend(b)});
  app.querySelectorAll('table').forEach(function(tb){
   var th=tb.rows[0]?tb.rows[0].querySelectorAll('th'):[];if(!th.length)return;tb.classList.add('vxt');
   Array.from(tb.rows).slice(1).forEach(function(r){Array.from(r.cells).forEach(function(c,i){c.dataset.l=th[i]?th[i].textContent.trim():''})})});
@@ -2002,7 +2007,7 @@ main .how{grid-template-columns:repeat(3,1fr);gap:18px}
 }
 </style>
 <style>@media(min-width:761px) and (max-height:820px){header{padding:12px 10px;gap:6px}header nav{gap:5px}header nav a{min-height:34px;padding-block:2px}header nav a .vxg{width:24px;height:24px}header nav h6{margin-top:4px}header .snd{position:absolute;top:10px;right:8px}}</style>
-<meta name="vx-versao" content="2026.12.25.3">
+<meta name="vx-versao" content="2026.12.25.4">
 <style>
 #vxup{position:fixed;inset:0;z-index:2147483646;background:#000e;display:grid;place-items:center;padding:20px;overflow:auto}
 #vxup .vxi svg{animation:vxgira 2.4s linear infinite}@keyframes vxgira{to{rotate:360deg}}
